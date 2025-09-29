@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="pos_order_return.RefundOptionsDialog">
+        <Dialog size="'lg'" title="'Refund Order - ' + props.order.name">
+            <div class="refund-options-dialog">
+                <!-- Order Info Header -->
+                <div class="order-info-header bg-light p-3 mb-3 rounded">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>Order:</strong> <t t-esc="props.order.name"/>
+                            <br/>
+                            <strong>Receipt:</strong> <t t-esc="props.order.pos_reference"/>
+                            <br/>
+                            <strong>Date:</strong> <t t-esc="this.getDate()"/>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Customer:</strong> <t t-esc="this.getPartnerName()"/>
+                            <br/>
+                            <strong>Total:</strong> <t t-esc="this.formatCurrency(this.getOrderTotal())"/>
+                            <br/>
+                            <strong>Status:</strong> <t t-esc="props.order.state"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selection Controls -->
+                <div class="selection-controls d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <button class="btn btn-sm btn-outline-primary me-2" t-on-click="onSelectAll" t-att-disabled="statusDisabled">
+                            <i class="fa fa-check-square-o me-1"/>Select All
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary" t-on-click="onDeselectAll">
+                            <i class="fa fa-square-o me-1"/>Deselect All
+                        </button>
+                    </div>
+                    <div class="text-muted">
+                        <strong t-esc="selectedLinesCount"/> items selected
+                    </div>
+                </div>
+
+                <!-- Order Lines Table -->
+                <div class="order-lines">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Discount</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="refundableLines" t-as="line" t-key="this.getLineId(line)">
+                                <tr>
+                                    <td>
+                                        <input
+                                            type="checkbox"
+                                            t-att-checked="state.selectedLines.has(this.getLineId(line))"
+                                            t-on-change="(ev) => this.onLineSelect(line, ev.target.checked)"
+                                            t-att-disabled="this.onCheckDisabledInput(line)"
+                                        />
+                                    </td>
+                                    <td style="width: 35%;"><t t-esc="this.getProductName(line)"/></td>
+                                    <td style="width: 20%;">
+                                        <input
+                                            type="number"
+                                            class="form-control form-control-sm"
+                                            t-att-value="state.refundQuantities[this.getLineId(line)]"
+                                            t-on-change="(ev) => this.onQuantityChange(line, ev.target.value, ev)"
+                                            t-att-max="this.getMaxRefundQty(line)"
+                                            min="0"
+                                            step="1"
+                                            t-att-disabled="this.onCheckDisabledInput(line)"
+                                        />
+                                        <div style="display: grid;">
+                                            <small class="text-muted">
+                                                Tổng: <t t-esc="this.formatProductQty(line.qty)"/>
+                                            </small>
+                                            <small class="text-muted">
+                                                Có thể hoàn: <t t-esc="this.formatProductQty(this.getMaxRefundQty(line))"/>
+                                            </small>
+                                            <small class="text-muted">
+                                                Đã hoàn: <t t-esc="this.formatProductQty(line.refunded_qty)"/>
+                                            </small>
+                                        </div>
+                                    </td>
+                                    <td><t t-esc="this.formatCurrency(this.getLinePrice(line))"/></td>
+                                    <td><t t-esc="this.getLineDiscount(line)"/>%</td>
+                                    <td><t t-esc="this.formatCurrency(this.calculateLineSubtotal(line))"/></td>
+                                </tr>
+                            </t>
+                            <t t-if="!refundableLines.length">
+                                <tr>
+                                    <td colspan="6" class="text-center">
+                                        No refundable items available.
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Total Refund Amount -->
+                <div class="total-refunded mt-3 p-2 bg-light rounded">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <strong>Total Refund Amount:</strong>
+                        <span class="h5 mb-0 text-primary">
+                            <t t-esc="this.formatCurrency(totalRefundAmount)"/>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Footer Buttons -->
+                <t t-set-slot="footer">
+                    <button class="btn btn-secondary" t-on-click="onViewDetails">
+                        <i class="fa fa-eye me-1"/>View Details
+                    </button>
+                    <button
+                        class="btn btn-primary"
+                        t-on-click="onConfirmRefund"
+                        t-att-disabled="selectedLinesCount === 0"
+                    >
+                        <i class="fa fa-check me-1"/>Confirm Refund
+                    </button>
+                    <button class="btn btn-outline-secondary" t-on-click="props.close">
+                        <i class="fa fa-times me-1"/>Cancel
+                    </button>
+                </t>
+            </div>
+        </Dialog>
+    </t>
+</templates>

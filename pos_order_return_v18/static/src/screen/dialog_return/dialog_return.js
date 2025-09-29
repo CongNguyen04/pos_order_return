@@ -1,0 +1,342 @@
+import { Component, useState } from "@odoo/owl";
+import { Dialog } from "@web/core/dialog/dialog";
+import { _t } from "@web/core/l10n/translation";
+import { useService } from "@web/core/utils/hooks";
+import { usePos } from "@point_of_sale/app/store/pos_hook";
+import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
+import { parseUTCString } from "@point_of_sale/utils";
+import { formatDateTime } from "@web/core/l10n/dates";
+
+export class RefundOptionsDialog extends Component {
+    static template = "pos_order_return.RefundOptionsDialog";
+    static components = { Dialog };
+    static props = {
+        order: Object,
+        onViewDetails: Function,
+        close: Function,
+    };
+
+    setup() {
+        this.pos = usePos();
+        this.dialog = useService("dialog");
+        
+        this.state = useState({
+            selectedLines: new Set(),
+            refundQuantities: {},
+        });
+
+        // Initialize refund quantities
+        const lines = this.getOrderLines();
+        for (const line of lines) {
+            const lineId = this.getLineId(line);
+            this.state.refundQuantities[lineId] = 0;
+        }
+    }
+
+    // Helper methods for data compatibility
+    getOrderLines() {
+        // Support both backend order structure and POS order model
+        if (this.props?.order?.get_orderlines) {
+            return this.props.order?.get_orderlines();
+        }
+        return [];
+    }
+
+    getLineId(line) {
+        return line.uuid || line.id;
+    }
+
+    getLineQty(line) {
+        return line.qty || 0;
+    }
+
+    getRefundedQty(line) {
+        return line.refunded_qty || 0;
+    }
+
+    getLinePrice(line) {
+        return line.price_unit || 0;
+    }
+
+    getLineDiscount(line) {
+        return line.discount || line.discount_custom || 0;
+    }
+
+    getProductName(line) {
+        if (line.product_id) {
+            return line?.product_barcode == false ? line?.full_product_name : `[${line.product_barcode}] - ${line.full_product_name}`;
+        }
+        return 'Unknown Product';
+    }
+    
+    getDate() {
+        return formatDateTime(parseUTCString(this.props.order.date_order));
+    }
+
+    getPartnerName() {
+        if (this.props.order.get_partner_name) {
+            return this.props.order.get_partner_name();
+        }
+        return 'Guest';
+    }
+
+    getOrderTotal() {
+        if (this.props.order.get_total_with_tax) {
+            return this.props.order.get_total_with_tax();
+        }
+        return this.props.order.amount_total || 0;
+    }
+
+    get refundableLines() {
+        return this.getOrderLines().filter(line => this.canRefundLine(line));
+    }
+
+    canRefundLine(line) {
+        if (line.is_reward_line && line.program_type !== "buy_x_get_y") {
+            return false;
+        }
+        return true;
+    }
+
+    get statusDisabled(){
+        // return this.getOrderLines().some(line => this.onCheckDisabledInput(line))
+        return this.getOrderLines().every(line => this.onCheckDisabledInput(line))
+    }
+
+    onCheckDisabledInput(line){
+        if (line.qty <= 0 || this.getMaxRefundQty(line) == 0){
+            return true
+        }
+        return false
+    }
+
+    getMaxRefundQty(line) {
+        const qty = this.getLineQty(line);
+        const refundedQty = this.getRefundedQty(line);
+        return qty - refundedQty;
+    }
+
+    onLineSelect(line, isSelected) {
+        const lineId = this.getLineId(line);
+        if (isSelected) {
+            this.state.selectedLines.add(lineId);
+            // Set default quantity to max refundable
+            this.state.refundQuantities[lineId] = this.getMaxRefundQty(line);
+        } else {
+            this.state.selectedLines.delete(lineId);
+            this.state.refundQuantities[lineId] = 0;
+        }
+    }
+
+    onQuantityChange(line, quantity, ev) {
+        const lineId = this.getLineId(line);
+        const maxQty = this.getMaxRefundQty(line);
+        const rawQty = parseFloat(quantity);
+        const qty = Math.min(Math.max(0, isNaN(rawQty) ? 0 : rawQty), maxQty);
+
+        // force update state để re-render
+        this.state.refundQuantities = {
+            ...this.state.refundQuantities,
+            [lineId]: qty,
+        };
+
+        // đồng bộ lại input hiển thị
+        if (ev) {
+            ev.target.value = qty;
+        }
+
+        // update selectedLines
+        if (qty > 0) {
+            this.state.selectedLines.add(lineId);
+        } else {
+            this.state.selectedLines.delete(lineId);
+        }
+    }
+
+    onSelectAll() {
+        this.state.selectedLines.clear();
+        for (const line of this.refundableLines) {
+            if (!this.onCheckDisabledInput(line)) {
+                const lineId = this.getLineId(line);
+                this.state.selectedLines.add(lineId);
+                this.state.refundQuantities[lineId] = this.getMaxRefundQty(line);
+            }
+        }
+    }
+
+    onDeselectAll() {
+        this.state.selectedLines.clear();
+        for (const line of this.refundableLines) {
+            const lineId = this.getLineId(line);
+            this.state.refundQuantities[lineId] = 0;
+        }
+    }
+
+    get selectedLinesCount() {
+        return this.state.selectedLines.size;
+    }
+
+    get totalRefundAmount() {
+        let total = 0;
+        for (const line of this.refundableLines) {
+            const lineId = this.getLineId(line);
+            const qty = this.state.refundQuantities[lineId] || 0;
+            if (qty > 0) {
+                const price = this.getLinePrice(line);
+                const discount = this.getLineDiscount(line);
+                total += qty * price * (1 - discount / 100);
+            }
+        }
+        return total;
+    }
+
+    calculateLineSubtotal(line) {
+        const lineId = this.getLineId(line);
+        const qty = this.state.refundQuantities[lineId] || 0;
+        const price = this.getLinePrice(line);
+        const discount = this.getLineDiscount(line);
+        return qty * price * (1 - discount / 100);
+    }
+
+    async onConfirmRefund() {
+        if (this.selectedLinesCount === 0) {
+            return;
+        }
+
+        try {
+            // Prepare refund data
+            const refundData = [];
+            for (const line of this.refundableLines) {
+                const lineId = this.getLineId(line);
+                const qty = this.state.refundQuantities[lineId] || 0;
+                if (qty > 0) {
+                    refundData.push({
+                        originalLine: line,  // Keep reference to original line
+                        line_id: line.id,
+                        product_id: line.product_id,
+                        qty: qty,
+                        price_unit: this.getLinePrice(line),
+                        discount: this.getLineDiscount(line),
+                        tax_ids: line.tax_ids || []
+                    });
+                }
+            }
+
+            // Create refund order directly
+            await this.createRefundOrder(refundData);
+            this.props.close();
+
+        } catch (error) {
+            console.error("Refund error:", error);
+            this.dialog.add(AlertDialog, {
+                title: _t("Refund Error"),
+                body: _t("An error occurred while processing the refund: ") + error.message,
+            });
+        }
+    }
+
+    async createRefundOrder(refundData) {
+        // Get partner from original order
+        const order = this.props?.order;
+        const partner = order?.get_partner();
+        
+        // Find or create empty order
+        const destinationOrder = this.getEmptyOrder(partner);
+        
+        // Set order properties
+        if (this.props.order.fiscal_position_id) {
+            destinationOrder.update({ 
+                fiscal_position_id: this.props.order.fiscal_position_id 
+            });
+        }
+        
+        destinationOrder.takeaway = this.props.order.takeaway || false;
+
+        // Add refund lines with proper linking
+        for (const refundItem of refundData) {
+            // Find the original orderline in POS models
+            const originalLine = this.findOriginalOrderLine(refundItem.originalLine);
+            
+            this.pos.models["pos.order.line"].create({
+                qty: -refundItem.qty, // Negative quantity for refund
+                price_unit: refundItem.price_unit,
+                product_id: refundItem.product_id,
+                order_id: destinationOrder,
+                discount: refundItem.discount,
+                tax_ids: refundItem.tax_ids.map((tax) => ["link", tax]),
+                refunded_orderline_id: originalLine, // CRITICAL: Link to original line
+                pack_lot_ids: originalLine?.pack_lot_ids?.map((packLot) => ["link", packLot]) || [],
+                price_type: "automatic",
+            });
+        }
+
+        // Set partner if needed
+        if (partner && !destinationOrder.get_partner()) {
+            destinationOrder.set_partner(partner);
+        }
+
+        // Set as current order
+        if (this.pos.get_order().uuid !== destinationOrder.uuid) {
+            this.pos.set_order(destinationOrder);
+        }
+
+        // Close system orders screen and go to product screen
+        // this.pos.showScreen('ProductScreen');
+        this.pos.pay();
+    }
+
+    findOriginalOrderLine(lineData) {
+        if (this.props.order?.lines) {
+            return this.props.order.lines.find(l =>
+                l.id === lineData.id || l.uuid === lineData.uuid
+            );
+        }
+        return null;
+    }
+
+    getEmptyOrder(partner) {
+        let emptyOrderForPartner = null;
+        let emptyOrder = null;
+        
+        for (const order of this.pos.models["pos.order"].filter((order) => !order.finalized)) {
+            if (order?.lines?.length === 0 && order.payment_ids.length === 0) {
+                if (order.get_partner() === partner) {
+                    emptyOrderForPartner = order;
+                    break;
+                } else if (!order.get_partner() && emptyOrder === null) {
+                    emptyOrder = order;
+                }
+            }
+        }
+        return emptyOrderForPartner || emptyOrder || this.pos.add_new_order();
+    }
+
+    onViewDetails() {
+        this.props.onViewDetails(this.props.order);
+        this.props.close();
+    }
+
+    formatCurrency(amount) {
+        // Try multiple formatting methods
+        if (this.env.utils?.formatCurrency) {
+            return this.env.utils.formatCurrency(amount);
+        }
+        if (this.pos?.format_currency) {
+            return this.pos.format_currency(amount);
+        }
+        // Fallback to simple formatting
+        return new Intl.NumberFormat('vi-VN', {
+            style: 'currency',
+            currency: 'VND'
+        }).format(amount);
+    }
+
+    formatProductQty(qty) {
+        // Try multiple formatting methods
+        if (this.env.utils?.formatProductQty) {
+            return this.env.utils.formatProductQty(qty);
+        }
+        // Fallback to simple number formatting
+        return qty.toFixed(2);
+    }
+}

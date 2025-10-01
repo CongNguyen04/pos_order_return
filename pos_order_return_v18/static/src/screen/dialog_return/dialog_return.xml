@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates>
-    <t t-name="pos_order_return.RefundOptionsDialog">
+    <t t-name="pos_order_return_v18.RefundOptionsDialog">
         <Dialog size="'lg'" title="'Refund Order - ' + props.order.name">
             <div class="refund-options-dialog">
                 <!-- Order Info Header -->

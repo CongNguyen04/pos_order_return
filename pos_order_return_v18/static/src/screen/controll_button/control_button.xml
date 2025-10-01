@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates id="template" xml:space="preserve">
-    <t t-name="support_pos_order_return.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+    <t t-name="pos_order_return_v18.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
         <!-- Di chuyển các nút đến vị trí mới -->
         <xpath expr="//t[@t-if='!props.showRemainingButtons || (ui.isSmall and props.showRemainingButtons)']/OrderlineNoteButton" position="after">
             <button accesskey='4' class="control-button loyalty-button btn btn-light btn-lg lh-lg" t-on-click="() => this.clickAllOrder()">
-                
                 All Order
             </button>
         </xpath>

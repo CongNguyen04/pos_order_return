@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates id="template" xml:space="preserve">
 
-    <t t-name="pos_order_return.SystemOrdersScreen">
+    <t t-name="pos_order_return_v18.SystemOrdersScreen">
         <t t-set="_filteredOrderList" t-value="getFilteredOrderList()" />
         <div class="system-orders-screen screen h-100 bg-100">
             <div class="screen-full-width d-flex w-100 h-100">
@@ -117,20 +117,10 @@
                             class="'h-100'"/>
 
                         <!-- Empty state -->
-                        <!-- <CenteredIcon
+                        <CenteredIcon
                             t-elif="_filteredOrderList.length === 0"
                             icon="'fa-shopping-cart fa-4x'"
                             text="'No paid orders found'"
-                            class="'h-100'"/> -->
-                        <CenteredIcon
-                            t-elif="!state.loading and !_filteredOrderList.length and !state.search.searchTerm"
-                            icon="'fa-inbox fa-4x'"
-                            text="'Please enter a search term to find orders'"
-                            class="'h-100'"/>
-                        <CenteredIcon
-                            t-elif="!state.loading and !_filteredOrderList.length and !state.search.searchTerm"
-                            icon="'fa-search'"
-                            text="'Please enter a search term to find orders'"
                             class="'h-100'"/>
                     </div>
 

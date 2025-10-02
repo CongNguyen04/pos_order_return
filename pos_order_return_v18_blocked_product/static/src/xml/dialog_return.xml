@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<template id="template" xml:space='preserve'>
+    
+    <t t-name="pos_order_return_v18_blocked_product.RefundOptionsDialogInherit" t-inherit='pos_order_return_v18.RefundOptionsDialog' t-inherit-mode='extension'>
+        <xpath expr="//div[@class='order-lines']/table/thead/tr/th[normalize-space(text())='Subtotal']" position="before">
+            <th>Note</th>
+        </xpath>
+        <xpath expr="(//tbody/t/tr/td)[6]" position="after">
+            <td><t t-esc="this.getTextBlockedProductCategory(line)"/> hehe</td>
+        </xpath>
+    </t>
+    
+</template>

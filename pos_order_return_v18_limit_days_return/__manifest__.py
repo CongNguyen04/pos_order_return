@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "POS Limit Days Return",
+    'name': "POS Order Return - Limit Days Return",
 
     'summary': "Giới hạn số ngày được phép hoàn trả đơn hàng trong POS",
 

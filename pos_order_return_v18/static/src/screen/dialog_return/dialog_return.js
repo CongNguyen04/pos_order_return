@@ -19,7 +19,7 @@ export class RefundOptionsDialog extends Component {
     setup() {
         this.pos = usePos();
         this.dialog = useService("dialog");
-        
+
         this.state = useState({
             selectedLines: new Set(),
             refundQuantities: {},
@@ -68,7 +68,7 @@ export class RefundOptionsDialog extends Component {
         }
         return 'Unknown Product';
     }
-    
+
     getDate() {
         return formatDateTime(parseUTCString(this.props.order.date_order));
     }
@@ -98,13 +98,13 @@ export class RefundOptionsDialog extends Component {
         return true;
     }
 
-    get statusDisabled(){
+    get statusDisabled() {
         // return this.getOrderLines().some(line => this.onCheckDisabledInput(line))
         return this.getOrderLines().every(line => this.onCheckDisabledInput(line))
     }
 
-    onCheckDisabledInput(line){
-        if (line.qty <= 0 || this.getMaxRefundQty(line) == 0){
+    onCheckDisabledInput(line) {
+        if (line.qty <= 0 || this.getMaxRefundQty(line) == 0) {
             return true
         }
         return false
@@ -239,24 +239,24 @@ export class RefundOptionsDialog extends Component {
         // Get partner from original order
         const order = this.props?.order;
         const partner = order?.get_partner();
-        
+
         // Find or create empty order
         const destinationOrder = this.getEmptyOrder(partner);
-        
+
         // Set order properties
         if (this.props.order.fiscal_position_id) {
-            destinationOrder.update({ 
-                fiscal_position_id: this.props.order.fiscal_position_id 
+            destinationOrder.update({
+                fiscal_position_id: this.props.order.fiscal_position_id
             });
         }
-        
+
         destinationOrder.takeaway = this.props.order.takeaway || false;
 
         // Add refund lines with proper linking
         for (const refundItem of refundData) {
             // Find the original orderline in POS models
             const originalLine = this.findOriginalOrderLine(refundItem.originalLine);
-            
+
             this.pos.models["pos.order.line"].create({
                 qty: -refundItem.qty, // Negative quantity for refund
                 price_unit: refundItem.price_unit,
@@ -297,7 +297,7 @@ export class RefundOptionsDialog extends Component {
     getEmptyOrder(partner) {
         let emptyOrderForPartner = null;
         let emptyOrder = null;
-        
+
         for (const order of this.pos.models["pos.order"].filter((order) => !order.finalized)) {
             if (order?.lines?.length === 0 && order.payment_ids.length === 0) {
                 if (order.get_partner() === partner) {
@@ -309,6 +309,10 @@ export class RefundOptionsDialog extends Component {
             }
         }
         return emptyOrderForPartner || emptyOrder || this.pos.add_new_order();
+    }
+
+    getTextBlockedProductCategory(line) {
+        return ""
     }
 
     onViewDetails() {

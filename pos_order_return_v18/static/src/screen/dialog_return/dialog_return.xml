@@ -49,6 +49,7 @@
                                 <th>Unit Price</th>
                                 <th>Discount</th>
                                 <th>Subtotal</th>
+                                <th>Note</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -89,6 +90,7 @@
                                     <td><t t-esc="this.formatCurrency(this.getLinePrice(line))"/></td>
                                     <td><t t-esc="this.getLineDiscount(line)"/>%</td>
                                     <td><t t-esc="this.formatCurrency(this.calculateLineSubtotal(line))"/></td>
+                                    <td><t t-esc="this.getTextBlockedProductCategory(line)"/></td>
                                 </tr>
                             </t>
                             <t t-if="!refundableLines.length">

@@ -20,7 +20,7 @@ patch(RefundOptionsDialog.prototype, {
         if (is_blocked_return_pos === true) {
             return "Sản phẩm bị chặn không thể hoàn"
         }
-        return ""
+        return super.getTextBlockedProductCategory(line)
     }
 
 })

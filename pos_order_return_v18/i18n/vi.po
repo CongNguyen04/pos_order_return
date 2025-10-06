@@ -1,0 +1,405 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_order_return_v18
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e-20241007\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-06 02:19+0000\n"
+"PO-Revision-Date: 2025-10-06 02:19+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Actions"
+msgstr "Hành động"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+msgid "An error occurred while processing the refund: "
+msgstr "Đã xảy ra lỗi khi xử lý hoàn tiền: "
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Back"
+msgstr "Quay lại"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,field_description:pos_order_return_v18.field_pos_order_line__product_barcode
+msgid "Barcode"
+msgstr "Mã vạch"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Cancelled"
+msgstr "Đã hủy"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Cashier"
+msgstr "Nhân viên thu ngân"
+
+#. module: pos_order_return_v18
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18.res_config_settings_view_form_inherit_
+msgid "Config Return Order in POS"
+msgstr "Cấu hình đơn hàng trả lại trong POS"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Confirm Refund"
+msgstr "Xác nhận hoàn tiền"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Could not fetch orders from the system."
+msgstr "Không thể tải đơn hàng từ hệ thống."
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Could not load order details."
+msgstr "Không thể tải chi tiết đơn hàng."
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,field_description:pos_order_return_v18.field_pos_order_line__discount_custom
+msgid "Custom Discount"
+msgstr "Giảm giá tùy chỉnh"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,help:pos_order_return_v18.field_pos_order_line__discount_custom
+msgid "Custom discount applied to the line."
+msgstr "Giảm giá tùy chỉnh được áp dụng cho dòng."
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Customer"
+msgstr "Khách hàng"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Customer:"
+msgstr "Khách hàng:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Date"
+msgstr "Ngày"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Date:"
+msgstr "Ngày:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Deselect All"
+msgstr "Bỏ chọn tất cả"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Details"
+msgstr "Chi tiết"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Discount"
+msgstr "Giảm giá"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,field_description:pos_order_return_v18.field_pos_order_line__discount_product_id
+msgid "Discount Product"
+msgstr "Sản phẩm giảm giá"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,field_description:pos_order_return_v18.field_pos_order_line__discount_product_ids
+msgid "Discount Products"
+msgstr "Sản phẩm được giảm giá"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Error"
+msgstr "Lỗi"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,help:pos_order_return_v18.field_pos_order_line__product_barcode
+msgid "International Article Number used for product identification."
+msgstr "Mã số bài báo quốc tế dùng để nhận diện sản phẩm."
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Invoiced"
+msgstr "Đã lập hóa đơn"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,help:pos_order_return_v18.field_pos_order_line__is_global_discount
+msgid "Is Global Discount applied to the line."
+msgstr "Giảm giá toàn cục có được áp dụng cho dòng không."
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "New"
+msgstr "Mới"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Next Order List"
+msgstr "Danh sách đơn hàng tiếp theo"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "No refundable items available."
+msgstr "Không có mặt hàng nào có thể hoàn tiền."
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Note"
+msgstr "Ghi chú"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Order Number"
+msgstr "Số đơn hàng"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Order:"
+msgstr "Đơn hàng:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Paid"
+msgstr "Đã thanh toán"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Point of Sale"
+msgstr "Điểm bán hàng"
+
+#. module: pos_order_return_v18
+#: model:ir.model,name:pos_order_return_v18.model_pos_order_line
+msgid "Point of Sale Order Lines"
+msgstr "Dòng đơn hàng điểm bán hàng"
+
+#. module: pos_order_return_v18
+#: model:ir.model,name:pos_order_return_v18.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Đơn hàng điểm bán hàng"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Posted"
+msgstr "Đã đăng"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Previous Order List"
+msgstr "Danh sách đơn hàng trước đó"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Product"
+msgstr "Sản phẩm"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,help:pos_order_return_v18.field_pos_order_line__discount_product_id
+msgid "Product that receives the discount from reward program"
+msgstr "Sản phẩm nhận được giảm giá từ chương trình thưởng"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,help:pos_order_return_v18.field_pos_order_line__discount_product_ids
+msgid "Products that receive discounts from reward program"
+msgstr "Sản phẩm nhận được giảm giá từ chương trình thưởng"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Quantity"
+msgstr "Số lượng"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Receipt Number"
+msgstr "Số biên lai"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Receipt:"
+msgstr "Biên lai:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/controll_button/control_button.xml:0
+msgid "Refund"
+msgstr "Hoàn tiền"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+msgid "Refund Error"
+msgstr "Lỗi hoàn tiền"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+msgid "Refund Order"
+msgstr "Đơn hàng hoàn tiền"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Refundable:"
+msgstr "Có thể hoàn tiền:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Refunded:"
+msgstr "Đã hoàn tiền:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Search System Orders..."
+msgstr "Tìm kiếm đơn hàng hệ thống..."
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Selected:"
+msgstr "Đã chọn:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Showing"
+msgstr "Đang hiển thị"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Status:"
+msgstr "Trạng thái:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Subtotal"
+msgstr "Tổng phụ"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Total"
+msgstr "Tổng cộng"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Total Refund Amount:"
+msgstr "Tổng số tiền hoàn lại:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Total:"
+msgstr "Tổng cộng:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Unit Price"
+msgstr "Đơn giá"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "View Details"
+msgstr "Xem chi tiết"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,field_description:pos_order_return_v18.field_pos_order_line__is_global_discount
+msgid "is_global_discount"
+msgstr "là_giảm_giá_toàn_cục"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "items selected"
+msgstr "mặt hàng đã chọn"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "of"
+msgstr "của"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "orders"
+msgstr "đơn hàng"

@@ -38,7 +38,7 @@ class PosOrderLine(models.Model):
     )
 
     is_global_discount = fields.Boolean(
-        string="is_global_discount", help="Is Global Discount applied to the line."
+        string="Is Global Discount", help="Is Global Discount applied to the line."
     )
 
     @api.model_create_multi

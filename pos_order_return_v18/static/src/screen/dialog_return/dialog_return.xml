@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates>
     <t t-name="pos_order_return_v18.RefundOptionsDialog">
-        <Dialog size="'lg'" title="'Refund Order - ' + props.order.name">
+        <Dialog size="'lg'" title="title_dialog + ' - ' + props.order.name">
             <div class="refund-options-dialog">
                 <!-- Order Info Header -->
                 <div class="order-info-header bg-light p-3 mb-3 rounded">
@@ -18,7 +18,7 @@
                             <br/>
                             <strong>Total:</strong> <t t-esc="this.formatCurrency(this.getOrderTotal())"/>
                             <br/>
-                            <strong>Status:</strong> <t t-esc="props.order.state"/>
+                            <strong>Status:</strong> <t t-esc="getStatus(props.order)"/>
                         </div>
                     </div>
                 </div>
@@ -76,14 +76,14 @@
                                             t-att-disabled="this.onCheckDisabledInput(line)"
                                         />
                                         <div style="display: grid;">
-                                            <small class="text-muted">
-                                                Tổng: <t t-esc="this.formatProductQty(line.qty)"/>
+                                           <small class="text-muted">
+                                                Total: <t t-esc="this.formatProductQty(line.qty)"/>
                                             </small>
                                             <small class="text-muted">
-                                                Có thể hoàn: <t t-esc="this.formatProductQty(this.getMaxRefundQty(line))"/>
+                                                Refundable: <t t-esc="this.formatProductQty(this.getMaxRefundQty(line))"/>
                                             </small>
                                             <small class="text-muted">
-                                                Đã hoàn: <t t-esc="this.formatProductQty(line.refunded_qty)"/>
+                                                Refunded: <t t-esc="this.formatProductQty(line.refunded_qty)"/>
                                             </small>
                                         </div>
                                     </td>

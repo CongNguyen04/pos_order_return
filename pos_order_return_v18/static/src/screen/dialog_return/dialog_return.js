@@ -33,6 +33,21 @@ export class RefundOptionsDialog extends Component {
         }
     }
 
+    get title_dialog() {
+        return _t('Refund Order')
+    }
+
+    getStatus(order) {
+        const statusMap = {
+            'draft': _t("New"),
+            'paid': _t("Paid"),
+            'done': _t("Posted"),
+            'invoiced': _t("Invoiced"),
+            'cancel': _t("Cancelled")
+        };
+        return statusMap[order.state] || order.state;
+    }
+    
     // Helper methods for data compatibility
     getOrderLines() {
         // Support both backend order structure and POS order model

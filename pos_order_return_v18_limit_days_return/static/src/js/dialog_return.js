@@ -98,7 +98,7 @@ patch(RefundOptionsDialog.prototype, {
                 days: 0,
                 daysPassed,
                 deadline,
-                message: _t(`Today is the last day to request a refund$`) + `${deadlineText}`,
+                message: _t(`Today is the last day to request a refund`) + `${deadlineText}`,
             };
         } else {
             const expiredDays = Math.abs(remainingDays);

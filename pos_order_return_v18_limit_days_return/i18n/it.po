@@ -128,8 +128,8 @@ msgstr "L'ordine ha superato la scadenza per il rimborso di 1 giorno"
 #. module: pos_order_return_v18_limit_days_return
 #. odoo-javascript
 #: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
-msgid "Today is the last day to request a refund$"
-msgstr "Oggi è l'ultimo giorno per richiedere un rimborso$"
+msgid "Today is the last day to request a refund"
+msgstr "Oggi è l'ultimo giorno per richiedere un rimborso"
 
 #. module: pos_order_return_v18_limit_days_return
 #. odoo-javascript

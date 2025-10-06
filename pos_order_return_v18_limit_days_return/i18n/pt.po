@@ -128,8 +128,8 @@ msgstr "O pedido está 1 dia após o prazo de reembolso"
 #. module: pos_order_return_v18_limit_days_return
 #. odoo-javascript
 #: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
-msgid "Today is the last day to request a refund$"
-msgstr "Hoje é o último dia para solicitar um reembolso$"
+msgid "Today is the last day to request a refund"
+msgstr "Hoje é o último dia para solicitar um reembolso"
 
 #. module: pos_order_return_v18_limit_days_return
 #. odoo-javascript

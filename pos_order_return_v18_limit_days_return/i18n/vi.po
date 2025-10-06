@@ -134,8 +134,8 @@ msgstr "Đơn hàng đã quá hạn hoàn tiền 1 ngày"
 #. module: pos_order_return_v18_limit_days_return
 #. odoo-javascript
 #: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
-msgid "Today is the last day to request a refund$"
-msgstr "Hôm nay là ngày cuối cùng để yêu cầu hoàn tiền$"
+msgid "Today is the last day to request a refund"
+msgstr "Hôm nay là ngày cuối cùng để yêu cầu hoàn tiền"
 
 #. module: pos_order_return_v18_limit_days_return
 #. odoo-javascript

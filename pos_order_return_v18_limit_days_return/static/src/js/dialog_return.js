@@ -1,5 +1,6 @@
 import { patch } from "@web/core/utils/patch";
 import { RefundOptionsDialog } from "@pos_order_return_v18/screen/dialog_return/dialog_return";
+import { _t } from "@web/core/l10n/translation";
 
 patch(RefundOptionsDialog, {
     props: {
@@ -11,13 +12,13 @@ patch(RefundOptionsDialog, {
 patch(RefundOptionsDialog.prototype, {
 
     setup() {
-        super.setup()
+        super.setup();
     },
 
     /**
-     * Tính số ngày từ khi đặt hàng đến hiện tại
+     * Calculate the number of days since the order was placed
      * @param {Object} order - Order object
-     * @returns {number} Số ngày đã trôi qua
+     * @returns {number} Number of days passed
      */
     getDaysFromOrder(order) {
         if (!order.date_order) {
@@ -27,7 +28,7 @@ patch(RefundOptionsDialog.prototype, {
         const today = new Date();
         const orderDate = new Date(order.date_order);
 
-        // Reset time để so sánh chỉ theo ngày
+        // Reset time to compare only by date
         today.setHours(0, 0, 0, 0);
         orderDate.setHours(0, 0, 0, 0);
 
@@ -40,32 +41,32 @@ patch(RefundOptionsDialog.prototype, {
         }
         const orderDate = new Date(order.date_order);
         orderDate.setHours(0, 0, 0, 0);
-        // hạn cuối = ngày đặt hàng + số ngày giới hạn
+        // Deadline = order date + limited days
         orderDate.setDate(orderDate.getDate() + order.limit_day);
         return orderDate;
     },
 
     /**
-     * Tính số ngày còn lại hoặc đã quá hạn
+     * Calculate remaining or expired days
      * @param {Object} order - Order object
-     * @returns {Object} Thông tin về thời hạn
+     * @returns {Object} Time limit information
      */
     getRefundTimeInfo(order) {
-        // Nếu đã có đơn hoàn rồi => ghi đè luôn
+        // If the order has already been refunded => override
         if (order.refunded_order_id) {
             return {
                 type: 'refunded',
                 days: 0,
                 daysPassed: this.getDaysFromOrder(order),
                 deadline: null,
-                message: 'Đơn hàng hoàn'
+                message: _t('Refunded order'),
             };
         }
 
         const limitDay = order.limit_day || 0;
         const deadline = this.getDeadlineDate(order);
         const deadlineText = deadline
-            ? ` (hạn cuối: ${deadline.toLocaleDateString("vi-VN")})`
+            ? _t(' (deadline: ') + `${deadline.toLocaleDateString("vi-VN")})`
             : '';
 
         if (limitDay === 0) {
@@ -73,7 +74,7 @@ patch(RefundOptionsDialog.prototype, {
                 type: 'no_limit',
                 days: 0,
                 deadline: null,
-                message: ''
+                message: '',
             };
         }
 
@@ -86,9 +87,10 @@ patch(RefundOptionsDialog.prototype, {
                 days: remainingDays,
                 daysPassed,
                 deadline,
-                message: remainingDays === 1
-                    ? `Còn 1 ngày để hoàn trả${deadlineText}`
-                    : `Còn ${remainingDays} ngày để hoàn trả${deadlineText}`
+                message:
+                    remainingDays === 1
+                        ? _t('1 day left to request a refund') + `${deadlineText}`
+                        : `${remainingDays}` + _t('days left to request a refund') + `${deadlineText}`,
             };
         } else if (remainingDays === 0) {
             return {
@@ -96,7 +98,7 @@ patch(RefundOptionsDialog.prototype, {
                 days: 0,
                 daysPassed,
                 deadline,
-                message: `Hôm nay là ngày cuối cùng có thể hoàn trả${deadlineText}`
+                message: _t(`Today is the last day to request a refund$`) + `${deadlineText}`,
             };
         } else {
             const expiredDays = Math.abs(remainingDays);
@@ -105,22 +107,23 @@ patch(RefundOptionsDialog.prototype, {
                 days: expiredDays,
                 daysPassed,
                 deadline,
-                message: expiredDays === 1
-                    ? `Đơn hàng đã quá hạn 1 ngày${deadlineText} - Không thể hoàn trả`
-                    : `Đơn hàng đã quá hạn ${expiredDays} ngày${deadlineText} - Không thể hoàn trả`
+                message:
+                    expiredDays === 1
+                        ? _t(`The order is 1 day past the refund deadline`) + `${deadlineText}` + _t(` - Refund not allowed`)
+                        : _t(`The order is `) + `${expiredDays}` + _t(' day') + `${deadlineText}` + _t(' - Refund not allowed'),
             };
         }
     },
 
     /**
-    * Lấy text cảnh báo cho order - LUÔN hiển thị thông tin thời hạn
-    * @param {Object} order - Order object  
-    * @returns {string} Warning text
-    */
+     * Get the refund warning message for the order - ALWAYS show the time info
+     * @param {Object} order - Order object  
+     * @returns {string} Warning text
+     */
     getOrderWarningText(order) {
         const timeInfo = this.getRefundTimeInfo(order);
 
-        // Không có giới hạn thời gian
+        // No time limit
         if (timeInfo.type === 'no_limit') {
             return '';
         }
@@ -129,29 +132,29 @@ patch(RefundOptionsDialog.prototype, {
     },
 
     /**
-    * Lấy type cảnh báo cho order
-    * @param {Object} order - Order object  
-    * @returns {string} Warning text
-    */
+     * Get the refund warning type for the order
+     * @param {Object} order - Order object  
+     * @returns {string} Warning type
+     */
     getOrderWarningType(order) {
         const timeInfo = this.getRefundTimeInfo(order);
         return timeInfo.type;
     },
 
     get get_order_warning_text() {
-        return this.getOrderWarningText(this?.props?.order_limit_infor)
+        return this.getOrderWarningText(this?.props?.order_limit_infor);
     },
 
     get get_order_waring_type() {
-        return this.getOrderWarningType(this?.props?.order_limit_infor)
+        return this.getOrderWarningType(this?.props?.order_limit_infor);
     },
 
     onCheckDisabledInput(line) {
-        const type_order = this.get_order_waring_type
+        const type_order = this.get_order_waring_type;
         if (type_order === 'expired') {
-            return true
+            return true;
         }
-        return super.onCheckDisabledInput(line)
-    }
+        return super.onCheckDisabledInput(line);
+    },
 
-})
+});

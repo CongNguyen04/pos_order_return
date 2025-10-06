@@ -4,7 +4,7 @@
         <!-- Di chuyển các nút đến vị trí mới -->
         <xpath expr="//t[@t-if='!props.showRemainingButtons || (ui.isSmall and props.showRemainingButtons)']/OrderlineNoteButton" position="after">
             <button accesskey='4' class="control-button loyalty-button btn btn-light btn-lg lh-lg" t-on-click="() => this.clickAllOrder()">
-                All Order
+                Refund
             </button>
         </xpath>
     </t>

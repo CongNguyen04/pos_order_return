@@ -1,0 +1,405 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_order_return_v18
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e-20241007\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-06 02:19+0000\n"
+"PO-Revision-Date: 2025-10-06 02:19+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Actions"
+msgstr "Aktionen"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+msgid "An error occurred while processing the refund: "
+msgstr "Ein Fehler ist bei der Bearbeitung der Rückerstattung aufgetreten: "
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Back"
+msgstr "Zurück"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,field_description:pos_order_return_v18.field_pos_order_line__product_barcode
+msgid "Barcode"
+msgstr "Strichcode"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Cancelled"
+msgstr "Storniert"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Cashier"
+msgstr "Kassierer"
+
+#. module: pos_order_return_v18
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18.res_config_settings_view_form_inherit_
+msgid "Config Return Order in POS"
+msgstr "Rückgabeauftrag in POS konfigurieren"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Confirm Refund"
+msgstr "Rückerstattung bestätigen"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Could not fetch orders from the system."
+msgstr "Aufträge konnten nicht aus dem System abgerufen werden."
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Could not load order details."
+msgstr "Auftragsdetails konnten nicht geladen werden."
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,field_description:pos_order_return_v18.field_pos_order_line__discount_custom
+msgid "Custom Discount"
+msgstr "Individueller Rabatt"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,help:pos_order_return_v18.field_pos_order_line__discount_custom
+msgid "Custom discount applied to the line."
+msgstr "Individueller Rabatt, der auf die Zeile angewendet wurde."
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Customer"
+msgstr "Kunde"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Customer:"
+msgstr "Kunde:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Date"
+msgstr "Datum"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Date:"
+msgstr "Datum:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Deselect All"
+msgstr "Alle abwählen"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Details"
+msgstr "Details"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Discount"
+msgstr "Rabatt"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,field_description:pos_order_return_v18.field_pos_order_line__discount_product_id
+msgid "Discount Product"
+msgstr "Rabattprodukt"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,field_description:pos_order_return_v18.field_pos_order_line__discount_product_ids
+msgid "Discount Products"
+msgstr "Rabattprodukte"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Error"
+msgstr "Fehler"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,help:pos_order_return_v18.field_pos_order_line__product_barcode
+msgid "International Article Number used for product identification."
+msgstr "Internationale Artikelnummer, die zur Produktidentifikation verwendet wird."
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Invoiced"
+msgstr "Fakturiert"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,help:pos_order_return_v18.field_pos_order_line__is_global_discount
+msgid "Is Global Discount applied to the line."
+msgstr "Wurde ein globaler Rabatt auf die Zeile angewendet."
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "New"
+msgstr "Neu"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Next Order List"
+msgstr "Nächste Auftragsliste"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "No refundable items available."
+msgstr "Keine erstattungsfähigen Artikel verfügbar."
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Note"
+msgstr "Notiz"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Order Number"
+msgstr "Auftragsnummer"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Order:"
+msgstr "Auftrag:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Paid"
+msgstr "Bezahlt"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Point of Sale"
+msgstr "Kassensystem"
+
+#. module: pos_order_return_v18
+#: model:ir.model,name:pos_order_return_v18.model_pos_order_line
+msgid "Point of Sale Order Lines"
+msgstr "Kassenauftragszeilen"
+
+#. module: pos_order_return_v18
+#: model:ir.model,name:pos_order_return_v18.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Kassenaufträge"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+msgid "Posted"
+msgstr "Gebucht"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Previous Order List"
+msgstr "Vorherige Auftragsliste"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Product"
+msgstr "Produkt"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,help:pos_order_return_v18.field_pos_order_line__discount_product_id
+msgid "Product that receives the discount from reward program"
+msgstr "Produkt, das den Rabatt aus dem Belohnungsprogramm erhält"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,help:pos_order_return_v18.field_pos_order_line__discount_product_ids
+msgid "Products that receive discounts from reward program"
+msgstr "Produkte, die Rabatte aus dem Belohnungsprogramm erhalten"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Quantity"
+msgstr "Menge"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.js:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Receipt Number"
+msgstr "Belegnummer"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Receipt:"
+msgstr "Beleg:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/controll_button/control_button.xml:0
+msgid "Refund"
+msgstr "Rückerstattung"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+msgid "Refund Error"
+msgstr "Rückerstattungsfehler"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
+msgid "Refund Order"
+msgstr "Rückerstattungsauftrag"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Refundable:"
+msgstr "Erstattungsfähig:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Refunded:"
+msgstr "Erstattet:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Search System Orders..."
+msgstr "Systemaufträge suchen..."
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Select All"
+msgstr "Alle auswählen"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Selected:"
+msgstr "Ausgewählt:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Showing"
+msgstr "Anzeigen"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Status"
+msgstr "Status"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Status:"
+msgstr "Status:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Subtotal"
+msgstr "Zwischensumme"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "Total"
+msgstr "Gesamt"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Total Refund Amount:"
+msgstr "Gesamter Rückerstattungsbetrag:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Total:"
+msgstr "Gesamt:"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Unit Price"
+msgstr "Einzelpreis"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "View Details"
+msgstr "Details anzeigen"
+
+#. module: pos_order_return_v18
+#: model:ir.model.fields,field_description:pos_order_return_v18.field_pos_order_line__is_global_discount
+msgid "is_global_discount"
+msgstr "ist_globaler_rabatt"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "items selected"
+msgstr "ausgewählte Artikel"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "of"
+msgstr "von"
+
+#. module: pos_order_return_v18
+#. odoo-javascript
+#: code:addons/pos_order_return_v18/static/src/screen/return_order_screen/return_order_screen.xml:0
+msgid "orders"
+msgstr "Aufträge"

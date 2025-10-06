@@ -1,9 +1,10 @@
 import { patch } from "@web/core/utils/patch";
 import { RefundOptionsDialog } from "@pos_order_return_v18/screen/dialog_return/dialog_return";
+import { _t } from "@web/core/l10n/translation";
 
-patch(RefundOptionsDialog.prototype,{
+patch(RefundOptionsDialog.prototype, {
 
-    setup(){
+    setup() {
         super.setup()
         console.log(5);
     },
@@ -16,11 +17,11 @@ patch(RefundOptionsDialog.prototype,{
         return super.onCheckDisabledInput(line)
     },
 
-    getTextBlockedProductCategory(line){
+    getTextBlockedProductCategory(line) {
         const is_blocked_return_pos = line?.product_id?.categ_id?.is_blocked_return_pos
         console.log(is_blocked_return_pos);
         if (is_blocked_return_pos === true) {
-            return "Sản phẩm nằm trong nhóm ngành hàng bị chặn không thể hoàn"
+            return _t("The product belongs to a restricted category and cannot be refunded.")
         }
         return super.getTextBlockedProductCategory(line)
     }

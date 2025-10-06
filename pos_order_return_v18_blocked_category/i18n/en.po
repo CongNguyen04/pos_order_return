@@ -1,0 +1,55 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_order_return_v18_blocked_category
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e-20241007\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-06 05:16+0000\n"
+"PO-Revision-Date: 2025-10-06 05:16+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pos_order_return_v18_blocked_category
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_category.res_config_setting_inherit_pos_order_return_v18_blocked_category
+msgid "Blocked category"
+msgstr ""
+
+#. module: pos_order_return_v18_blocked_category
+#: model:ir.model.fields,field_description:pos_order_return_v18_blocked_category.field_product_category__is_blocked_return_pos
+#: model:ir.model.fields,help:pos_order_return_v18_blocked_category.field_product_category__is_blocked_return_pos
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_category.res_config_setting_inherit_pos_order_return_v18_blocked_category
+msgid "Blocked category return order in POS"
+msgstr ""
+
+#. module: pos_order_return_v18_blocked_category
+#: model:ir.model.fields,field_description:pos_order_return_v18_blocked_category.field_res_config_settings__blocked_category_return_order_pos
+#: model:ir.model.fields,help:pos_order_return_v18_blocked_category.field_res_config_settings__blocked_category_return_order_pos
+msgid "Blocked product category return order in POS"
+msgstr ""
+
+#. module: pos_order_return_v18_blocked_category
+#: model:ir.model,name:pos_order_return_v18_blocked_category.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: pos_order_return_v18_blocked_category
+#: model:ir.model,name:pos_order_return_v18_blocked_category.model_product_category
+msgid "Product Category"
+msgstr ""
+
+#. module: pos_order_return_v18_blocked_category
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_category.res_config_setting_inherit_pos_order_return_v18_blocked_category
+msgid "Select category blocked return in POS"
+msgstr ""
+
+#. module: pos_order_return_v18_blocked_category
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_blocked_category/static/src/js/dialog_return.js:0
+msgid "The product belongs to a restricted category and cannot be refunded."
+msgstr ""

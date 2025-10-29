@@ -14,13 +14,11 @@
                                 <span t-if="!ui.isSmall" class="ms-2">Back</span>
                             </button>
                         </div>
-                        <SearchBar
-                            config="getSearchBarConfig()"
-                            placeholder.translate="Search System Orders..."
-                            onSearch.bind="onSearch"
-                            onFilterSelected.bind="onFilterSelected" />
+                        <SearchBar config="getSearchBarConfig()" placeholder.translate="Search System Orders..." onSearch.bind="onSearch" onFilterSelected.bind="onFilterSelected" />
                         <div class="item d-flex align-items-center justify-content-end">
-                            <span class="page me-2"><t t-esc="getPageNumber()" /></span>
+                            <span class="page me-2">
+                                <t t-esc="getPageNumber()" />
+                            </span>
                             <div class="page-controls d-flex align-items-center gap-1">
                                 <button class="previous btn btn-light btn-lg" t-on-click="() => this.onPrevPage()">
                                     <i class="fa fa-fw fa-caret-left" role="img" aria-label="Previous Order List" title="Previous Order List"></i>
@@ -50,31 +48,46 @@
 
                             <!-- Desktop rows -->
                             <t t-if="!ui.isSmall" t-foreach="_filteredOrderList" t-as="order" t-key="order.id">
-                                <div class="order-row" t-att-class="{ 'highlight bg-primary text-white': isHighlighted(order) }"
-                                    t-on-click="() => this.onClickOrder(order)">
+                                <div class="order-row" t-att-class="{ 'highlight bg-primary text-white': isHighlighted(order) }" t-on-click="() => this.onClickOrder(order)">
                                     <div class="col wide p-2">
-                                        <div><t t-esc="getDate(order)"></t></div>
-                                    </div>
-                                    <div class="col wide p-2">
-                                        <div><t t-esc="order.pos_reference or order.name"></t></div>
+                                        <div>
+                                            <t t-esc="getDate(order)"></t>
+                                        </div>
                                     </div>
                                     <div class="col wide p-2">
-                                        <div><t t-esc="order.tracking_number"></t></div>
+                                        <div>
+                                            <t t-esc="order.pos_reference or order.name"></t>
+                                        </div>
+                                    </div>
+                                    <div class="col wide p-2">
+                                        <div>
+                                            <t t-esc="order.tracking_number"></t>
+                                        </div>
                                     </div>
                                     <div class="col p-2">
-                                        <div><t t-esc="getPartner(order)"></t></div>
+                                        <div>
+                                            <t t-esc="getPartner(order)"></t>
+                                        </div>
                                     </div>
                                     <div class="col p-2">
-                                        <div><t t-esc="getConfig(order)"></t></div>
+                                        <div>
+                                            <t t-esc="getConfig(order)"></t>
+                                        </div>
                                     </div>
                                     <div class="col p-2">
-                                        <div><t t-esc="getCashier(order)"></t></div>
+                                        <div>
+                                            <t t-esc="getCashier(order)"></t>
+                                        </div>
                                     </div>
                                     <div class="col end p-2">
-                                        <div><t t-esc="getTotal(order)"></t></div>
+                                        <div>
+                                            <t t-esc="getTotal(order)"></t>
+                                        </div>
                                     </div>
                                     <div class="col narrow p-2">
-                                        <div><t t-esc="getStatus(order)"></t></div>
+                                        <div>
+                                            <t t-esc="getStatus(order)"></t>
+                                        </div>
                                     </div>
                                     <div class="col very-narrow p-2">
                                         <button class="btn btn-sm btn-light" t-on-click.stop="() => this.viewOrderDetail(order)" title="View Details">
@@ -86,19 +99,30 @@
 
                             <!-- Mobile rows -->
                             <t t-if="ui.isSmall" t-foreach="_filteredOrderList" t-as="order" t-key="order.id">
-                                <div class="mobileOrderList order-row rounded-3 mb-2" t-att-class="{ 'highlight bg-primary text-white': isHighlighted(order) }"
-                                    t-on-click="() => this.onClickOrder(order)">
+                                <div class="mobileOrderList order-row rounded-3 mb-2" t-att-class="{ 'highlight bg-primary text-white': isHighlighted(order) }" t-on-click="() => this.onClickOrder(order)">
                                     <div class="col p-2 d-flex justify-content-between align-items-center">
-                                        <div><t t-esc="order.pos_reference or order.name"></t></div>
-                                        <div><t t-esc="getTotal(order)"></t></div>
+                                        <div>
+                                            <t t-esc="order.pos_reference or order.name"></t>
+                                        </div>
+                                        <div>
+                                            <t t-esc="getTotal(order)"></t>
+                                        </div>
                                     </div>
                                     <div class="col p-2 d-flex justify-content-between align-items-center">
-                                        <div><t t-esc="getDate(order)"></t></div>
-                                        <div class="orderStatus"><t t-esc="getStatus(order)"></t></div>
+                                        <div>
+                                            <t t-esc="getDate(order)"></t>
+                                        </div>
+                                        <div class="orderStatus">
+                                            <t t-esc="getStatus(order)"></t>
+                                        </div>
                                     </div>
                                     <div class="col p-2 d-flex justify-content-between align-items-center">
-                                        <div><t t-esc="getPartner(order)"></t></div>
-                                        <div><t t-esc="getConfig(order)"></t></div>
+                                        <div>
+                                            <t t-esc="getPartner(order)"></t>
+                                        </div>
+                                        <div>
+                                            <t t-esc="getConfig(order)"></t>
+                                        </div>
                                     </div>
                                     <div class="col p-2 text-end">
                                         <button class="btn btn-sm btn-light" t-on-click.stop="() => this.viewOrderDetail(order)">
@@ -110,18 +134,10 @@
                         </t>
 
                         <!-- Loading state -->
-                        <CenteredIcon
-                            t-if="state.loading"
-                            icon="'fa-spinner fa-spin'"
-                            text="'Loading system orders...'"
-                            class="'h-100'"/>
+                        <CenteredIcon t-if="state.loading" icon="'fa-spinner fa-spin'" text="'Loading system orders...'" class="'h-100'"/>
 
                         <!-- Empty state -->
-                        <CenteredIcon
-                            t-elif="_filteredOrderList.length === 0"
-                            icon="'fa-shopping-cart fa-4x'"
-                            text="'No paid orders found'"
-                            class="'h-100'"/>
+                        <CenteredIcon t-elif="_filteredOrderList.length === 0" icon="'fa-shopping-cart fa-4x'" text="'No paid orders found'" class="'h-100'"/>
                     </div>
 
                     <!-- Summary footer -->

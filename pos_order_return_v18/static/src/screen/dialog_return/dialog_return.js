@@ -47,7 +47,7 @@ export class RefundOptionsDialog extends Component {
         };
         return statusMap[order.state] || order.state;
     }
-    
+
     // Helper methods for data compatibility
     getOrderLines() {
         // Support both backend order structure and POS order model

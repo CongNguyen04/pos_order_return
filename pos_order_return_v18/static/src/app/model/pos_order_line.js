@@ -11,6 +11,7 @@ patch(Orderline, {
             ...Orderline.props.line,
             shape: {
                 ...Orderline.props.line.shape,
+                price_subtotal_incl: { type: Number, optional: true },
                 discount_amount_on_specific_product: { type: Number, optional: true },
                 discount_cash_amount_on_cheapest_product: { type: Number, optional: true },
                 discount_cash_amount_on_specific_product: { type: Number, optional: true },

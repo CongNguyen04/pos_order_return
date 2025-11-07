@@ -40,7 +40,7 @@
                         </button>
                     </div>
                     <div class="text-muted">
-                        <strong t-esc="selectedLinesCount"/>items selected
+                        <strong t-esc="selectedLinesCount"/> items selected
                     </div>
                 </div>
 

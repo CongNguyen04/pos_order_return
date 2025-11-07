@@ -12,14 +12,12 @@ class PosOrder(models.Model):
         store=True,
         digits=(16, 2),
     )
-
     global_discount_amount = fields.Float(
         string="Global Discount Amount",
         help="Global discount amount applied to entire order",
         store=True,
         digits="Product Price",
     )
-
     # % Giảm thẳng trên pos trong tác vụ chiết khấu (Chiết khấu tay cho đơn hàng trực tiếp trên pos)
     pos_global_discount_percent = fields.Float(
         string="POS Global Discount Percent",
@@ -27,17 +25,24 @@ class PosOrder(models.Model):
         store=True,
         digits="Product Price",
     )
+    # Tổng tiền được giảm cho tổng đơn hàng từ cskm và ck trực tiếp trên pos cho cả đơn hàng
+    global_discount_cash_amount_total = fields.Float(
+        string='Global discount cash amount total',
+        help='Total amount discount pos and discount percent'
+    )
 
     def _update_global_discount(self, reward_line, reward):
-        _logger.info(f"reward line: {reward_line}")
-        _logger.info(f"reward: {reward}")
-        if reward_line and reward:
-            if reward.discount_mode == "percent":
-                self.global_discount_percent = reward.discount
-            elif reward.discount_mode == "per_order":
-                self.global_discount_amount = abs(
-                    reward_line.get("price_subtotal_incl")
-                )
+        if reward_line or reward:
+            if reward.discount_mode == 'percent' or reward_line.get('pos_global_discount'): 
+                if reward.discount_max_amount > 0:
+                    self.global_discount_amount += abs(reward_line.get('price_subtotal_incl', 0))
+                    _logger.info(f'{self.global_discount_amount}')
+                else:
+                    self.global_discount_percent = reward.discount
+                    self.global_discount_cash_amount_total += abs(reward_line.get('price_subtotal_incl', 0))
+                    _logger.info(f'{self.global_discount_cash_amount_total}')
+            elif reward.discount_mode == 'per_order':
+                self.global_discount_amount = abs(reward_line.get('price_subtotal_incl'))
 
     @api.model
     def search_system_paid_orders_full(self, domain=None, limit=30, offset=0):

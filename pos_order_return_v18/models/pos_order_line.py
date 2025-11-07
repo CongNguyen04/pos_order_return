@@ -44,7 +44,6 @@ class PosOrderLine(models.Model):
         digits="Product Price",
         help="Price unit without tax, used for displaying in POS order lines.",
     )
-
     # Giảm giá theo % - áp dụng cho: product-specific, category
     discount_custom = fields.Float(
         string="Custom Discount (%)",
@@ -52,7 +51,6 @@ class PosOrderLine(models.Model):
         compute="_compute_custom_discount",
         store=True,
     )
-
     # Tiền được giảm của % sản phẩm cụ thể (luôn là tiền)
     discount_amount_on_specific_product = fields.Float(
         string="Specific Percent Product Discount",
@@ -61,7 +59,6 @@ class PosOrderLine(models.Model):
         store=True,
         digits="Product Price",
     )
-
     # Giảm giá bằng TIỀN cho sản phẩm cụ thể
     discount_cash_amount_on_specific_product = fields.Float(
         string="Specific Amount Discount",
@@ -70,7 +67,6 @@ class PosOrderLine(models.Model):
         store=True,
         digits="Product Price",
     )
-
     # Giảm giá cho sản phẩm RẺ NHẤT (luôn là tiền)
     discount_cash_amount_on_cheapest_product = fields.Float(
         string="Cheapest Product Discount",
@@ -79,7 +75,10 @@ class PosOrderLine(models.Model):
         store=True,
         digits="Product Price",
     )
-
+    pos_global_discount = fields.Boolean(
+        string='Là dòng giảm giá cho toàn bộ đơn hàng được chiết khấu trực tiếp trên POS',
+        default=False
+    )
     # Trường mới để lưu ID sản phẩm được giảm giá
     discount_product_id = fields.Many2one(
         "product.product",
@@ -88,7 +87,6 @@ class PosOrderLine(models.Model):
         compute="_compute_custom_discount",
         store=True,
     )
-
     discount_product_ids = fields.Many2many(
         "product.product",
         string="Discount Products",
@@ -96,11 +94,9 @@ class PosOrderLine(models.Model):
         compute="_compute_custom_discount",
         store=True,
     )
-
     is_global_discount = fields.Boolean(
         string="is_global_discount", help="Is Global Discount applied to the line."
     )
-
     product_barcode = fields.Char(
         string="Barcode", related="product_id.barcode", store=True, readonly=True
     )
@@ -108,15 +104,15 @@ class PosOrderLine(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if vals.get("reward_id"):
+            if vals.get("reward_id") or vals.get('pos_global_discount'):
                 reward = self.env["loyalty.reward"].browse(vals["reward_id"])
-                if reward.program_type == "gift_card":
+                if reward.program_type == 'gift_card':
                     vals["is_global_discount"] = True
                 else:
                     vals["is_global_discount"] = reward.is_global_discount
-                    if reward.is_global_discount:
+                    if reward.is_global_discount or vals.get('pos_global_discount'):
                         order = self.env["pos.order"].browse(vals["order_id"])
-                        if order:
+                        if order: 
                             order._update_global_discount(vals, reward)
 
         return super().create(vals_list)
@@ -146,6 +142,7 @@ class PosOrderLine(models.Model):
                 "discount_product_ids",
                 "is_global_discount",
                 "product_barcode",
+                "pos_global_discount"
             ]
         )
         return fields_list

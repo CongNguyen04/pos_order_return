@@ -76,8 +76,8 @@ class PosOrderLine(models.Model):
         digits="Product Price",
     )
     pos_global_discount = fields.Boolean(
-        string='Là dòng giảm giá cho toàn bộ đơn hàng được chiết khấu trực tiếp trên POS',
-        default=False
+        string="Là dòng giảm giá cho toàn bộ đơn hàng được chiết khấu trực tiếp trên POS",
+        default=False,
     )
     # Trường mới để lưu ID sản phẩm được giảm giá
     discount_product_id = fields.Many2one(
@@ -104,15 +104,15 @@ class PosOrderLine(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if vals.get("reward_id") or vals.get('pos_global_discount'):
+            if vals.get("reward_id") or vals.get("pos_global_discount"):
                 reward = self.env["loyalty.reward"].browse(vals["reward_id"])
-                if reward.program_type == 'gift_card':
+                if reward.program_type == "gift_card":
                     vals["is_global_discount"] = True
                 else:
                     vals["is_global_discount"] = reward.is_global_discount
-                    if reward.is_global_discount or vals.get('pos_global_discount'):
+                    if reward.is_global_discount or vals.get("pos_global_discount"):
                         order = self.env["pos.order"].browse(vals["order_id"])
-                        if order: 
+                        if order:
                             order._update_global_discount(vals, reward)
 
         return super().create(vals_list)

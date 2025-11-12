@@ -59,7 +59,14 @@ export class RefundOptionsDialog extends Component {
     }
 
     isRewardOrderLine(line) {
-        if ((line.is_reward_line && line.is_global_discount == true) || line.pos_global_discount == true) {
+        if (
+            (
+                line.is_reward_line && 
+                line.is_global_discount == true && 
+                line?.reward_id?.program_id?.program_type !== "gift_card"
+            ) ||
+            line.pos_global_discount == true
+        ) {
             return true
         }
         return false

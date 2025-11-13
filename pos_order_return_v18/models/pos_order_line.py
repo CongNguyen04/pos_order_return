@@ -2,22 +2,82 @@
 
 from odoo import models, fields, api
 import logging
+from typing import Dict, List
+from pydantic import BaseModel, Field, ConfigDict
 
 _logger = logging.getLogger(__name__)
+
+CHEAPEST = "cheapest"
+PER_ORDER = "per_order"
+FIXED_AMOUNT = "fixed_amount"
+PERCENTAGE = "percentage"
+FIXED = "fixed"
+
+
+class OrderLineDiscountCalculationResult(BaseModel):
+    """
+    Pydantic model để chứa kết quả tính toán discount cho một order line
+    """
+
+    model_config = ConfigDict(arbitrary_types_allowed=True)  # Pydantic V2 syntax
+    line_id: int = Field(description="ID của order line")
+    line: object = Field(
+        description="Odoo order line object"
+    )  # Không validate Odoo object
+    percentage: float = Field(default=0.0, description="Discount percentage (%)")
+    percentage_amount: float = Field(
+        default=0.0, description="Discount amount from percentage (money)"
+    )
+    fixed: float = Field(default=0.0, description="Fixed amount discount")
+    cheapest: float = Field(default=0.0, description="Cheapest product discount amount")
+    reward_id: int = Field(description="ID của reward")
+    source: str = Field(default="", description="Description of discount source")
 
 
 class PosOrderLine(models.Model):
     _inherit = "pos.order.line"
 
-
+    price_unit_not_tax = fields.Float(
+        string="Price Unit (Not Tax)",
+        compute="_compute_price_unit_not_tax",
+        store=True,
+        digits="Product Price",
+        help="Price unit without tax, used for displaying in POS order lines.",
+    )
+    # Giảm giá theo % - áp dụng cho: product-specific, category
     discount_custom = fields.Float(
-        string="Custom Discount",
-        help="Custom discount applied to the line.",
+        string="Custom Discount (%)",
+        help="Discount percentage applied to the line.",
         compute="_compute_custom_discount",
         store=True,
     )
-    product_barcode = fields.Char(
-        string="Barcode", related="product_id.barcode", store=True, readonly=True
+    # Tiền được giảm của % sản phẩm cụ thể (luôn là tiền)
+    discount_amount_on_specific_product = fields.Float(
+        string="Specific Percent Product Discount",
+        help="Discount amount for the specific percent product",
+        compute="_compute_custom_discount",
+        store=True,
+        digits="Product Price",
+    )
+    # Giảm giá bằng TIỀN cho sản phẩm cụ thể
+    discount_cash_amount_on_specific_product = fields.Float(
+        string="Specific Amount Discount",
+        help="Fixed amount discount for specific product per order",
+        compute="_compute_custom_discount",
+        store=True,
+        digits="Product Price",
+    )
+    # Giảm giá cho sản phẩm RẺ NHẤT (luôn là tiền)
+    discount_cash_amount_on_cheapest_product = fields.Float(
+        string="Cheapest Product Discount",
+        help="Discount amount for the cheapest product",
+        compute="_compute_custom_discount",
+        store=True,
+        digits="Product Price",
+    )
+    pos_global_discount = fields.Boolean(
+        string="Là dòng giảm giá cho toàn bộ đơn hàng được chiết khấu trực tiếp trên POS",
+        default=False,
     )
     # Trường mới để lưu ID sản phẩm được giảm giá
     discount_product_id = fields.Many2one(
@@ -27,8 +87,6 @@ class PosOrderLine(models.Model):
         compute="_compute_custom_discount",
         store=True,
     )
-
-    # Hoặc nếu muốn lưu nhiều sản phẩm
     discount_product_ids = fields.Many2many(
         "product.product",
         string="Discount Products",
@@ -36,34 +94,58 @@ class PosOrderLine(models.Model):
         compute="_compute_custom_discount",
         store=True,
     )
-
     is_global_discount = fields.Boolean(
         string="is_global_discount", help="Is Global Discount applied to the line."
+    )
+    product_barcode = fields.Char(
+        string="Barcode", related="product_id.barcode", store=True, readonly=True
     )
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if vals.get("reward_id"):
+            if vals.get("reward_id") or vals.get("pos_global_discount"):
                 reward = self.env["loyalty.reward"].browse(vals["reward_id"])
-                # Nếu là gift_card thì luôn True
-                if reward.program_type == 'gift_card':
+                if reward.program_type == "gift_card":
                     vals["is_global_discount"] = True
                 else:
                     vals["is_global_discount"] = reward.is_global_discount
+                    if reward.is_global_discount or vals.get("pos_global_discount"):
+                        order = self.env["pos.order"].browse(vals["order_id"])
+                        if order:
+                            order._update_global_discount(vals, reward)
 
         return super().create(vals_list)
+
+    @api.depends("price_unit", "tax_ids.amount")
+    def _compute_price_unit_not_tax(self):
+        for line in self:
+            if line.price_unit and line.tax_ids:
+                tax_amount = sum(tax.amount for tax in line.tax_ids)
+                line.price_unit_not_tax = line.price_unit / (1 + tax_amount / 100)
+            else:
+                line.price_unit_not_tax = line.price_unit
 
     @api.model
     def _load_pos_data_fields(self, config_id):
         fields_list = super()._load_pos_data_fields(config_id)
-        fields_list.append("discount_custom")
-        fields_list.append("discount_product_id")
-        fields_list.append("discount_product_ids")
-        fields_list.append("is_global_discount")
-        fields_list.append("product_barcode")
+        fields_list.extend(
+            [
+                "price_unit_not_tax",
+                "tax_ids_after_fiscal_position",
+                "is_reward_line",
+                "discount_custom",
+                "discount_amount_on_specific_product",  # NEW FIELD
+                "discount_cash_amount_on_specific_product",
+                "discount_cash_amount_on_cheapest_product",
+                "discount_product_id",
+                "discount_product_ids",
+                "is_global_discount",
+                "product_barcode",
+                "pos_global_discount"
+            ]
+        )
         return fields_list
-
 
     @api.depends(
         "price_unit",
@@ -74,17 +156,13 @@ class PosOrderLine(models.Model):
         "order_id.lines",
     )
     def _compute_custom_discount(self):
-        """
-        Calculate custom discount and link reward lines with product ID or category in the same POS order
-        """
-        # Process by order to ensure consistency
+        """Calculate custom discount with enhanced type safety using Pydantic"""
         orders = self.mapped("order_id")
 
         for order in orders:
-            # Get all lines of this order, sorted by sequence or ID to ensure order
             order_lines = order.lines.sorted("id")
 
-            # Reset all discounts before calculation
+            # Reset all discount fields
             self._reset_discount_fields(order_lines)
 
             # Get all reward lines
@@ -95,32 +173,33 @@ class PosOrderLine(models.Model):
             if not reward_lines:
                 continue
 
-            # Collect information about all rewards and their targets
+            # Collect reward information
             reward_mappings = self._collect_reward_mappings(reward_lines, order_lines)
-            
+
             # Apply discounts based on mappings
             self._apply_discounts_from_mappings(reward_mappings, order_lines)
 
-    def _reset_discount_fields(self, order_lines):
+    def _reset_discount_fields(self, order_lines: models.BaseModel):
         """Reset all discount fields before recalculation"""
         for line in order_lines:
             line.discount_custom = 0.0
+            line.discount_amount_on_specific_product = 0.0  # NEW FIELD
+            line.discount_cash_amount_on_specific_product = 0.0
+            line.discount_cash_amount_on_cheapest_product = 0.0
             line.discount_product_id = False
             line.discount_product_ids = [(5, 0, 0)]
-            # line.is_global_discount = False
-            if not getattr(line, 'is_reward_line', False):
+            if not getattr(line, "is_reward_line", False):
                 line.is_global_discount = False
 
-    def _collect_reward_mappings(self, reward_lines, order_lines):
-        """
-        Collect mapping between rewards and their target lines
-        IMPROVED: Better logic for handling global discount
-        """
+    def _collect_reward_mappings(
+        self, reward_lines: models.BaseModel, order_lines: models.BaseModel
+    ) -> Dict[int, dict]:
+        """Collect mapping between rewards and their target lines"""
         reward_mappings = {}
-        
+
         for reward_line in reward_lines:
             reward = reward_line.reward_id
-            
+
             try:
                 _logger.info(
                     "Analyzing reward %s in POS order %s",
@@ -128,37 +207,68 @@ class PosOrderLine(models.Model):
                     reward_line.order_id.name,
                 )
 
+                # Identify discount type
+                discount_type = self._identify_discount_type(reward)
+
+                # Get discount value based on type
+                if discount_type == "percentage":
+                    discount_value = reward.discount
+                    discount_amount = abs(reward_line.price_subtotal_incl)
+                else:
+                    discount_value = abs(reward_line.price_subtotal_incl)
+                    discount_amount = discount_value
+
                 mapping_info = {
-                    'reward_line': reward_line,
-                    'target_lines': self.env['pos.order.line'],  # Empty recordset
-                    'discount': reward.discount,
-                    'is_global': reward.is_global_discount,
+                    "reward_line": reward_line,
+                    "target_lines": self.env["pos.order.line"],
+                    "discount": discount_value,
+                    "discount_amount": discount_amount,
+                    "discount_type": discount_type,
+                    "is_global": reward.is_global_discount,
                 }
 
                 if reward.is_global_discount:
-                    # GLOBAL DISCOUNT: For reference only, not applied to individual product lines
-                    mapping_info['target_lines'] = order_lines.filtered(
+                    mapping_info["target_lines"] = order_lines.filtered(
                         lambda l: not l.is_reward_line and l.product_id
                     )
-                    
-                    # Set flag for reward line
+
                     reward_line.is_global_discount = True
                     reward_line.discount_product_id = False
-                    reward_line.discount_product_ids = [(5, 0, 0)]  # Clear products
-                    
+                    reward_line.discount_product_ids = [(5, 0, 0)]
+
                     _logger.info(
-                        "Reward %s is GLOBAL DISCOUNT %s%%, applied only on reward line (references %d products)",
+                        "Reward %s is GLOBAL DISCOUNT (type: %s, percent: %s, amount: %s)",
                         reward.display_name,
+                        discount_type,
                         reward.discount,
-                        len(mapping_info['target_lines'])
+                        discount_amount,
                     )
+                elif discount_type == CHEAPEST:
+                    all_product_lines = order_lines.filtered(
+                        lambda l: not l.is_reward_line and l.product_id
+                    )
+                    mapping_info["target_lines"] = all_product_lines
+
+                    if all_product_lines:
+                        target_product_ids = all_product_lines.mapped("product_id").ids
+                        reward_line.discount_product_ids = [(6, 0, target_product_ids)]
+                        reward_line.discount_product_id = False
+                        reward_line.is_global_discount = False
+
+                        _logger.info(
+                            "Reward %s is CHEAPEST DISCOUNT: value=%s, amount=%s, will apply to cheapest among %d products",
+                            reward.display_name,
+                            reward.discount,
+                            discount_amount,
+                            len(all_product_lines),
+                        )
                 else:
-                    # PRODUCT/CATEGORY SPECIFIC DISCOUNT
-                    target_lines = self._get_target_lines_for_reward(reward, order_lines)
-                    mapping_info['target_lines'] = target_lines
+                    target_lines = self._get_target_lines_for_reward(
+                        reward, order_lines
+                    )
+                    mapping_info["target_lines"] = target_lines
 
                     if target_lines:
-                        # Set information for reward line
                         target_product_ids = target_lines.mapped("product_id").ids
                         reward_line.discount_product_ids = [(6, 0, target_product_ids)]
                         if len(target_product_ids) == 1:
@@ -166,302 +276,393 @@ class PosOrderLine(models.Model):
                         reward_line.is_global_discount = False
 
                         _logger.info(
-                            "Reward %s is PRODUCT DISCOUNT %s%%, applied to %d products",
+                            "Reward %s: type=%s, percent=%s, amount=%s, targets=%d products",
                             reward.display_name,
+                            discount_type,
                             reward.discount,
-                            len(target_lines)
+                            discount_amount,
+                            len(target_lines),
                         )
                     else:
                         _logger.warning(
-                            "No target products found for reward %s in POS order %s",
+                            "No target products found for reward %s",
                             reward.display_name,
-                            reward_line.order_id.name,
                         )
 
                 reward_mappings[reward.id] = mapping_info
 
             except Exception as e:
-                _logger.error("Error analyzing reward %s: %s", reward.id, str(e))
-                # Set default values for error reward line
+                _logger.error(
+                    "Error analyzing reward %s: %s", reward.id, str(e), exc_info=True
+                )
                 self._set_default_reward_values(reward_line)
 
         return reward_mappings
 
-    def _set_default_reward_values(self, reward_line):
+    def _identify_discount_type(self, reward: models.BaseModel):
+        """Identify the discount type based on reward configuration"""
+        if (
+            hasattr(reward, "discount_applicability")
+            and reward.discount_applicability == CHEAPEST
+        ):
+            return CHEAPEST
+
+        if hasattr(reward, "discount_mode") and reward.discount_mode == PER_ORDER:
+            return FIXED_AMOUNT
+
+        if hasattr(reward, "discount_type"):
+            if reward.discount_type == FIXED:
+                return FIXED_AMOUNT
+            elif reward.discount_type == PERCENTAGE:
+                return PERCENTAGE
+
+        # Default: if discount looks like percentage (0-100)
+        if reward.discount <= 100:
+            return PERCENTAGE
+        else:
+            return FIXED_AMOUNT
+
+    def _set_default_reward_values(self, reward_line: models.BaseModel):
         """Set default values for reward line in case of error"""
         reward_line.discount_custom = 0.0
+        reward_line.discount_amount_on_specific_product = 0.0  # NEW FIELD
+        reward_line.discount_cash_amount_on_specific_product = 0.0
+        reward_line.discount_cash_amount_on_cheapest_product = 0.0
         reward_line.discount_product_id = False
         reward_line.discount_product_ids = [(5, 0, 0)]
         reward_line.is_global_discount = False
 
-    def _apply_discounts_from_mappings(self, reward_mappings, order_lines):
-        """
-        Apply discounts based on reward mappings
-        IMPROVED: Clear distinction between global discount vs product-specific discount
-        """
-        # Dictionary to track discount for product-specific lines
-        product_line_discounts = {}  # {line_id: {'discount': float, 'reward_id': int, 'source': str}}
-        
-        # Iterate through all reward mappings
-        for reward_id, mapping in reward_mappings.items():
-            reward_line = mapping['reward_line']
-            target_lines = mapping['target_lines']
-            discount = mapping['discount']
-            is_global = mapping['is_global']
-            
-            # IMPORTANT: Reward lines always have discount_custom = 0
-            reward_line.discount_custom = 0.0
-            
-            if is_global:
-                # GLOBAL DISCOUNT: NOT applied to individual product lines
-                _logger.info(
-                    "Global discount %s%%: Applied through reward line pricing '%s', discount_custom remains 0",
-                    discount,
-                    reward_line.display_name
-                )
-                
-                # Clear any existing discount on product lines (if any)
-                self._clear_global_discount_from_products(target_lines)
-            
-            else:
-                # PRODUCT/CATEGORY SPECIFIC DISCOUNT: Apply to individual lines
-                self._process_product_specific_discount(
-                    target_lines, discount, reward_id, reward_line, product_line_discounts
-                )
+    def _apply_discounts_from_mappings(
+        self, reward_mappings: Dict[int, dict], order_lines: models.BaseModel
+    ):
+        """Apply discounts using Pydantic-typed results"""
+        product_line_discounts: Dict[int, OrderLineDiscountCalculationResult] = {}
 
-        # Apply final PRODUCT-SPECIFIC discounts
+        for reward_id, mapping in reward_mappings.items():
+            reward_line = mapping["reward_line"]
+            target_lines = mapping["target_lines"]
+            discount = mapping["discount"]
+            discount_amount = mapping["discount_amount"]  # NEW: actual money amount
+            discount_type = mapping["discount_type"]
+            is_global = mapping["is_global"]
+
+            # Reset reward line discounts
+            reward_line.discount_custom = 0.0
+            reward_line.discount_amount_on_specific_product = 0.0  # NEW FIELD
+            reward_line.discount_cash_amount_on_specific_product = 0.0
+            reward_line.discount_cash_amount_on_cheapest_product = 0.0
+
+            if is_global:
+                # Global discount - not applied to individual lines
+                _logger.info(
+                    "Global discount %s (type: %s): Applied through reward line pricing",
+                    discount,
+                    discount_type,
+                )
+                self._clear_global_discount_from_products(target_lines)
+            else:
+                # PURE FUNCTIONS - return new data instead of mutating
+                if discount_type == CHEAPEST:
+                    new_discounts = self._process_cheapest_discount(
+                        target_lines, discount, discount_amount, reward_id, reward_line
+                    )
+                    product_line_discounts = self._merge_discounts(
+                        product_line_discounts, new_discounts
+                    )
+
+                elif discount_type == FIXED_AMOUNT:
+                    new_discounts = self._process_fixed_amount_discount(
+                        target_lines, discount, discount_amount, reward_id, reward_line
+                    )
+                    product_line_discounts = self._merge_discounts(
+                        product_line_discounts, new_discounts
+                    )
+
+                else:  # percentage
+                    new_discounts = self._process_percentage_discount(
+                        target_lines, discount, discount_amount, reward_id, reward_line
+                    )
+                    product_line_discounts = self._merge_discounts(
+                        product_line_discounts, new_discounts
+                    )
+
+        # Apply final discounts to product lines
         self._apply_final_product_discounts(product_line_discounts)
 
-    def _clear_global_discount_from_products(self, target_lines):
-        """Clear global discount from product lines if previously applied"""
+    def _clear_global_discount_from_products(self, target_lines: models.BaseModel):
+        """Clear global discount from product lines"""
         for target_line in target_lines:
-            if hasattr(target_line, 'discount_custom'):
-                # Only clear if this discount was from previous global discount
-                if getattr(target_line, 'is_global_discount', False):
-                    target_line.discount_custom = 0.0
-                    target_line.discount_product_id = False
-                    target_line.is_global_discount = False
+            if getattr(target_line, "is_global_discount", False):
+                target_line.discount_custom = 0.0
+                target_line.discount_amount_on_specific_product = 0.0  # NEW FIELD
+                target_line.discount_cash_amount_on_specific_product = 0.0
+                target_line.discount_cash_amount_on_cheapest_product = 0.0
+                target_line.discount_product_id = False
+                target_line.is_global_discount = False
 
-    def _process_product_specific_discount(self, target_lines, discount, reward_id, reward_line, product_line_discounts):
-        """Process product-specific discount for target lines"""
+    def _process_percentage_discount(
+        self,
+        target_lines: models.BaseModel,
+        discount: float,
+        discount_amount: float,
+        reward_id: int,
+        reward_line: models.BaseModel,
+    ) -> Dict[int, OrderLineDiscountCalculationResult]:
+        """
+        PURE FUNCTION with Pydantic type safety
+        """
+        if not target_lines:
+            return {}
+
+        result: Dict[int, OrderLineDiscountCalculationResult] = {}
+        total_price = sum(line.price_unit * line.qty for line in target_lines)
+
+        if total_price == 0:
+            _logger.warning("Total price is 0 for percentage discount distribution")
+            return {}
+
         for target_line in target_lines:
             line_id = target_line.id
-            source = f"Product/Category discount from reward {reward_line.reward_id.display_name}"
-            
-            # Check if this line already has product-specific discount
-            if line_id not in product_line_discounts:
-                product_line_discounts[line_id] = {
-                    'discount': discount,
-                    'reward_id': reward_id,
-                    'source': source,
-                    'line': target_line
-                }
+            line_total = target_line.price_unit * target_line.qty
+            line_discount_amount = (line_total / total_price) * discount_amount
+
+            result[line_id] = OrderLineDiscountCalculationResult(
+                line_id=line_id,
+                line=target_line,
+                percentage=discount,
+                percentage_amount=line_discount_amount,
+                fixed=0.0,
+                cheapest=0.0,
+                reward_id=reward_id,
+                source=f"Percentage discount {discount}% = {line_discount_amount} from {reward_line.reward_id.display_name}",
+            )
+
+            _logger.info(
+                "Calculated percentage discount for %s: %s%% = %s (line total: %s, proportion: %.2f%%)",
+                target_line.product_id.display_name,
+                discount,
+                line_discount_amount,
+                line_total,
+                (line_total / total_price) * 100,
+            )
+
+        return result
+
+    def _process_fixed_amount_discount(
+        self,
+        target_lines: models.BaseModel,
+        discount: float,
+        discount_amount: float,
+        reward_id: int,
+        reward_line: models.BaseModel,
+    ) -> Dict[int, OrderLineDiscountCalculationResult]:
+        """
+        PURE FUNCTION with Pydantic type safety
+        """
+        result: Dict[int, OrderLineDiscountCalculationResult] = {}
+
+        for target_line in target_lines:
+            line_id = target_line.id
+            result[line_id] = OrderLineDiscountCalculationResult(
+                line_id=line_id,
+                line=target_line,
+                percentage=0.0,
+                percentage_amount=0.0,
+                fixed=discount_amount,
+                cheapest=0.0,
+                reward_id=reward_id,
+                source=f"Fixed amount discount {discount_amount} from {reward_line.reward_id.display_name}",
+            )
+
+            _logger.info(
+                "Calculated fixed discount for %s: %s",
+                target_line.product_id.display_name,
+                discount_amount,
+            )
+
+        return result
+
+    def _process_cheapest_discount(
+        self,
+        target_lines: models.BaseModel,
+        discount: float,
+        discount_amount: float,
+        reward_id: int,
+        reward_line: models.BaseModel,
+    ) -> Dict[int, OrderLineDiscountCalculationResult]:
+        """
+        PURE FUNCTION with Pydantic type safety
+        """
+        if not target_lines:
+            _logger.warning("No target lines found for cheapest discount")
+            return {}
+
+        # Find the cheapest product line
+        cheapest_line = min(target_lines, key=lambda l: l.price_unit)
+        line_id = cheapest_line.id
+
+        _logger.info(
+            "Found cheapest product: %s with price %s among %d products",
+            cheapest_line.product_id.display_name,
+            cheapest_line.price_unit,
+            len(target_lines),
+        )
+
+        # Determine discount amount
+        final_discount_amount = discount_amount
+        if discount <= 100:
+            discount_source = f"Cheapest product discount {discount}% = {final_discount_amount} (on price {cheapest_line.price_unit})"
+        else:
+            discount_source = (
+                f"Cheapest product discount (fixed) {final_discount_amount}"
+            )
+
+        # Update reward line to point to cheapest product
+        reward_line.discount_product_id = cheapest_line.product_id.id
+
+        _logger.info(
+            "Calculated cheapest product discount %s for '%s' (price: %s, qty: %s)",
+            final_discount_amount,
+            cheapest_line.product_id.display_name,
+            cheapest_line.price_unit,
+            cheapest_line.qty,
+        )
+
+        # Return new discount dictionary
+        return {
+            line_id: OrderLineDiscountCalculationResult(
+                line_id=line_id,
+                line=cheapest_line,
+                percentage=0.0,
+                percentage_amount=0.0,
+                fixed=0.0,
+                cheapest=final_discount_amount,
+                reward_id=reward_id,
+                source=discount_source,
+            )
+        }
+
+    def _merge_discounts(
+        self,
+        existing_discounts: Dict[int, OrderLineDiscountCalculationResult],
+        new_discounts: Dict[int, OrderLineDiscountCalculationResult],
+    ) -> Dict[int, OrderLineDiscountCalculationResult]:
+        """
+        PURE FUNCTION: Merge two Pydantic-typed discount dictionaries
+        """
+        result = existing_discounts.copy()
+
+        for line_id, new_result in new_discounts.items():
+            if line_id not in result:
+                result[line_id] = new_result.model_copy()
             else:
-                # Compare with current discount (only with product-specific discount)
-                self._compare_and_update_discount(
-                    product_line_discounts[line_id], discount, reward_id, source, target_line
+                # Existing line - merge discounts
+                existing = result[line_id]
+
+                # Keep higher percentage
+                if new_result.percentage > existing.percentage:
+                    updated_percentage = new_result.percentage
+                    updated_percentage_amount = new_result.percentage_amount
+                else:
+                    updated_percentage = existing.percentage
+                    updated_percentage_amount = existing.percentage_amount
+
+                # Create new Pydantic object with merged values
+                result[line_id] = OrderLineDiscountCalculationResult(
+                    line_id=line_id,
+                    line=existing.line,
+                    percentage=updated_percentage,
+                    percentage_amount=updated_percentage_amount,
+                    fixed=existing.fixed + new_result.fixed,
+                    cheapest=existing.cheapest + new_result.cheapest,
+                    reward_id=new_result.reward_id,
+                    source=f"{existing.source}; {new_result.source}",
                 )
 
-    def _compare_and_update_discount(self, current_info, new_discount, reward_id, source, target_line):
-        """Compare and update discount if new one is higher"""
-        current_discount = current_info['discount']
-        
-        if new_discount > current_discount:
-            current_info.update({
-                'discount': new_discount,
-                'reward_id': reward_id,
-                'source': source
-            })
-            _logger.info(
-                "Updated product discount for product %s from %s%% to %s%%",
-                target_line.product_id.display_name,
-                current_discount,
-                new_discount
-            )
-        else:
-            _logger.info(
-                "Kept existing discount %s%% for product %s (new reward only has %s%%)",
-                current_discount,
-                target_line.product_id.display_name,
-                new_discount
-            )
+        return result
 
-    def _apply_final_product_discounts(self, product_line_discounts):
-        """Apply final product-specific discounts"""
-        for line_id, discount_info in product_line_discounts.items():
-            target_line = discount_info['line']
-            final_discount = discount_info['discount']
-            
-            target_line.discount_custom = final_discount
+    def _apply_final_product_discounts(
+        self, product_line_discounts: Dict[int, OrderLineDiscountCalculationResult]
+    ):
+        """Apply final discounts using Pydantic-typed data"""
+        for line_id, discount_result in product_line_discounts.items():
+            target_line = discount_result.line
+
+            target_line.discount_custom = discount_result.percentage
+            target_line.discount_amount_on_specific_product = (
+                discount_result.percentage_amount
+            )
+            target_line.discount_cash_amount_on_specific_product = discount_result.fixed
+            target_line.discount_cash_amount_on_cheapest_product = (
+                discount_result.cheapest
+            )
             target_line.discount_product_id = target_line.product_id.id
-            target_line.is_global_discount = False  # Mark as product-specific
-            
+            target_line.is_global_discount = False
+
             _logger.info(
-                "Applied final product discount %s%% to product %s (source: %s)",
-                final_discount,
+                "Applied final discounts to %s: percentage=%s%% (amount=%s), fixed=%s, cheapest=%s",
                 target_line.product_id.display_name,
-                discount_info['source']
+                discount_result.percentage,
+                discount_result.percentage_amount,
+                discount_result.fixed,
+                discount_result.cheapest,
             )
 
     def _is_product_in_category(self, product, target_category):
-        """
-        Check if product belongs to specified category
-        Includes checking parent categories
-        """
+        """Check if product belongs to specified category"""
         if not product or not product.categ_id or not target_category:
             return False
-        
-        # Check direct category
+
         if product.categ_id == target_category:
             return True
-        
-        # Traverse up parent categories
+
         current_category = product.categ_id
         while current_category.parent_id:
             current_category = current_category.parent_id
             if current_category == target_category:
                 return True
-        
+
         return False
 
-    def _get_target_lines_for_reward(self, reward, order_lines):
-        """
-        Find POS product lines eligible for discount application for a specific reward
-        Improved version with clearer logging
-        """
-        # Filter lines that are not reward lines and have products
+    def _get_target_lines_for_reward(
+        self, reward: models.BaseModel, order_lines: models.BaseModel
+    ):
+        """Find POS product lines eligible for discount"""
         non_reward_lines = order_lines.filtered(
             lambda l: not l.is_reward_line and l.product_id
         )
-        
-        target_lines = self.env['pos.order.line']  # Empty recordset for POS
-        
-        # Case 1: Discount by specific products
+
+        target_lines = self.env["pos.order.line"]
+
+        # Case 1: Specific products
         if reward.discount_product_ids:
             product_lines = non_reward_lines.filtered(
                 lambda l: l.product_id in reward.discount_product_ids
             )
             target_lines |= product_lines
-            
+
             if product_lines:
                 _logger.info(
-                    "Reward %s: Found %d lines matching specific products: %s",
+                    "Reward %s: Found %d lines matching specific products",
                     reward.display_name,
                     len(product_lines),
-                    ', '.join(product_lines.mapped('product_id.display_name'))
                 )
-        
-        # Case 2: Discount by product category
+
+        # Case 2: Product category
         if reward.discount_product_category_id:
             category_lines = non_reward_lines.filtered(
-                lambda l: self._is_product_in_category(l.product_id, reward.discount_product_category_id)
+                lambda l: self._is_product_in_category(
+                    l.product_id, reward.discount_product_category_id
+                )
             )
             target_lines |= category_lines
-            
+
             if category_lines:
                 _logger.info(
-                    "Reward %s: Found %d lines matching category '%s': %s",
+                    "Reward %s: Found %d lines matching category '%s'",
                     reward.display_name,
                     len(category_lines),
                     reward.discount_product_category_id.display_name,
-                    ', '.join(category_lines.mapped('product_id.display_name'))
                 )
-        
-        # Summary logging
-        if target_lines:
-            _logger.info(
-                "Reward %s: Total %d lines eligible for %s%% discount",
-                reward.display_name,
-                len(target_lines),
-                reward.discount
-            )
-        else:
-            _logger.warning(
-                "Reward %s: No eligible products found",
-                reward.display_name
-            )
-        
+
         return target_lines
-
-    @api.onchange('discount_custom')
-    def _onchange_discount_custom(self):
-        """
-        Automatically update discount when discount_custom changes
-        Ensure discount_custom is applied to price calculation
-        """
-        for line in self:
-            if line.discount_custom:
-                # Trigger recompute for related fields
-                line._compute_amount_line_all()
-
-    def _compute_amount_line_all(self):
-        """
-        Override method to calculate amount properly handling global vs product discount
-        IMPROVED: Distinguish calculation for global discount
-        """
-        for line in self:
-                # If this is REWARD LINE - always keep discount_custom = 0
-            if getattr(line, 'is_reward_line', False):
-                # Reward lines always have discount_custom = 0
-                line.price_subtotal = line.price_unit * line.qty
-                
-                # Calculate tax for reward line (if any)
-                tax_amount = 0
-                if line.tax_ids:
-                    tax_amount = sum(line.tax_ids.mapped('amount'))
-                
-                line.price_subtotal_incl = line.price_subtotal * (1 + tax_amount / 100)
-                
-                _logger.debug(
-                    "Reward line %s: price_unit=%s, subtotal=%s (discount_custom always = 0)",
-                    line.display_name,
-                    line.price_unit,
-                    line.price_subtotal
-                )
-                continue
-            
-            # If this is PRODUCT LINE
-            if not getattr(line, 'is_reward_line', False):
-                price_unit = line.price_unit
-                
-                # Apply PRODUCT-SPECIFIC custom discount only
-                if (hasattr(line, 'discount_custom') and 
-                    line.discount_custom and 
-                    not getattr(line, 'is_global_discount', False)):
-                    
-                    custom_discount_factor = (100 - line.discount_custom) / 100
-                    price_unit = price_unit * custom_discount_factor
-                    _logger.debug(
-                        "Applied product-specific discount %s%% to product %s: %s -> %s",
-                        line.discount_custom,
-                        line.product_id.display_name if line.product_id else 'Unknown',
-                        line.price_unit,
-                        price_unit
-                    )
-                
-                # Apply regular discount (if any)
-                if line.discount:
-                    regular_discount_factor = (100 - line.discount) / 100
-                    price_unit = price_unit * regular_discount_factor
-                    _logger.debug(
-                        "Applied regular discount %s%% to product %s",
-                        line.discount,
-                        line.product_id.display_name if line.product_id else 'Unknown'
-                    )
-                
-                # Calculate final amounts
-                line.price_subtotal = price_unit * line.qty
-                
-                # Calculate tax
-                tax_amount = 0
-                if line.tax_ids:
-                    tax_amount = sum(line.tax_ids.mapped('amount'))
-                
-                line.price_subtotal_incl = line.price_subtotal * (1 + tax_amount / 100)
-                
-                _logger.debug(
-                    "Final result for %s: subtotal=%s, subtotal_incl=%s",
-                    line.product_id.display_name if line.product_id else 'Unknown',
-                    line.price_subtotal,
-                    line.price_subtotal_incl
-                )    

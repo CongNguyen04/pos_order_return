@@ -1,3 +1,4 @@
+/** @odoo-module **/
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { formatDateTime, parseDateTime } from "@web/core/l10n/dates";
@@ -92,7 +93,7 @@ export class SystemOrdersScreen extends Component {
                 const orderId = ordersInfo[0][0];
                 await this.pos.data.read("pos.order", [orderId]);
                 const fullOrderData = this.pos.models["pos.order"].get(orderId);
-                
+
                 if (fullOrderData) {
                     this.state.selectedOrder = fullOrderData;
                     this.showRefundOptions(fullOrderData);
@@ -112,7 +113,7 @@ export class SystemOrdersScreen extends Component {
     }
 
     showRefundOptions(order) {
-        console.log('order show details',order);
+        console.log('order show details', order);
         this.dialog.add(RefundOptionsDialog, {
             order: order,
             onViewDetails: this.onViewOrderDetails.bind(this)
@@ -195,7 +196,7 @@ export class SystemOrdersScreen extends Component {
             },
             ORDER_NUMBER: {
                 repr: (order) => order.name,
-                displayName: _t("Order Number"), 
+                displayName: _t("Order Number"),
                 modelField: "name",
             },
             DATE: {
@@ -235,7 +236,7 @@ export class SystemOrdersScreen extends Component {
         if (!searchTerm) return [];
 
         const searchField = this._getSearchFields()[fieldName];
-        return searchField?.modelField 
+        return searchField?.modelField
             ? [[searchField.modelField, "ilike", `%${searchTerm}%`]]
             : [];
     }
@@ -258,7 +259,7 @@ export class SystemOrdersScreen extends Component {
 
             this.state.orders = result.orders || [];
             this.state.totalCount = result.total_count || 0;
-            
+
             console.log("Fetched system orders:", this.state.orders);
 
         } catch (error) {

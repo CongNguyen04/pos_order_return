@@ -7,4 +7,55 @@ patch(ControlButtons.prototype, {
     clickAllOrder() {
         this.pos.showScreen("SystemOrdersScreen");
     },
+
+    async apply_discount(pc) {
+        const order = this.pos.get_order();
+        const lines = order.get_orderlines();
+        const product = this.pos.config.discount_product_id;
+
+        if (order) {
+            order.pos_global_discount_percent = pc;
+        }
+
+        if (product === undefined) {
+            this.dialog.add(AlertDialog, {
+                title: _t("No discount product found"),
+                body: _t(
+                    "The discount product seems misconfigured. Make sure it is flagged as 'Can be Sold' and 'Available in Point of Sale'."
+                ),
+            });
+            return;
+        }
+        // Remove existing discounts
+        lines.filter((line) => line.get_product() === product).forEach((line) => line.delete());
+
+        // Add one discount line per tax group
+        const linesByTax = order.get_orderlines_grouped_by_tax_ids();
+        for (const [tax_ids, lines] of Object.entries(linesByTax)) {
+            // Note that tax_ids_array is an Array of tax_ids that apply to these lines
+            // That is, the use case of products with more than one tax is supported.
+            const tax_ids_array = tax_ids
+                .split(",")
+                .filter((id) => id !== "")
+                .map((id) => Number(id));
+
+            const baseToDiscount = order.calculate_base_amount(
+                tax_ids_array,
+                lines.filter((ll) => ll.isGlobalDiscountApplicable())
+            );
+
+            const taxes = tax_ids_array
+                .map((taxId) => this.pos.models["account.tax"].get(taxId))
+                .filter(Boolean);
+
+            // We add the price as manually set to avoid recomputation when changing customer.
+            const discount = (-pc / 100.0) * baseToDiscount;
+            if (discount < 0) {
+                await this.pos.addLineToCurrentOrder(
+                    { product_id: product, price_unit: discount, pos_global_discount: true, tax_ids: [["link", ...taxes]] },
+                    { merge: false }
+                );
+            }
+        }
+    },
 });

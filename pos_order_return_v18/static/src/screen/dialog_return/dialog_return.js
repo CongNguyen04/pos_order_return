@@ -1,3 +1,4 @@
+/** @odoo-module **/
 import { Component, useState } from "@odoo/owl";
 import { Dialog } from "@web/core/dialog/dialog";
 import { _t } from "@web/core/l10n/translation";
@@ -57,6 +58,20 @@ export class RefundOptionsDialog extends Component {
         return [];
     }
 
+    isRewardOrderLine(line) {
+        if (
+            (
+                line.is_reward_line && 
+                line.is_global_discount == true && 
+                line?.reward_id?.program_id?.program_type !== "gift_card"
+            ) ||
+            line.pos_global_discount == true
+        ) {
+            return true
+        }
+        return false
+    }
+
     getLineId(line) {
         return line.uuid || line.id;
     }
@@ -70,11 +85,12 @@ export class RefundOptionsDialog extends Component {
     }
 
     getLinePrice(line) {
-        return line.price_unit || 0;
+        return line?.getUnitDisplayPriceBeforeDiscount() || 0;
     }
 
     getLineDiscount(line) {
-        return line.discount || line.discount_custom || 0;
+        const data = this.computeLineDiscountData(line)
+        return data.effective_discount_percent.toFixed(2)
     }
 
     getProductName(line) {
@@ -106,8 +122,12 @@ export class RefundOptionsDialog extends Component {
         return this.getOrderLines().filter(line => this.canRefundLine(line));
     }
 
+    get rewardOrderLine() {
+        return this.getOrderLines().filter(line => this.isRewardOrderLine(line))
+    }
+
     canRefundLine(line) {
-        if (line.is_reward_line && line.program_type !== "buy_x_get_y") {
+        if ((line.is_reward_line && line.program_type !== "buy_x_get_y") || line.pos_global_discount) {
             return false;
         }
         return true;
@@ -198,19 +218,69 @@ export class RefundOptionsDialog extends Component {
             const qty = this.state.refundQuantities[lineId] || 0;
             if (qty > 0) {
                 const price = this.getLinePrice(line);
-                const discount = this.getLineDiscount(line);
-                total += qty * price * (1 - discount / 100);
+                const data = this.computeLineDiscountData(line)
+                total += qty * price * (1 - data.effective_discount_percent / 100);
             }
         }
         return total;
+    }
+
+    totalRewardOrderLine() {
+        return this?.rewardOrderLine?.reduce((total, line) => total + Math.abs(line.price_subtotal_incl), 0)
+    }
+
+    computeLineDiscountData(line) {
+        const qty = line.qty || 0
+        const price_unit = line?.getUnitDisplayPriceBeforeDiscount()
+        const total_global_discount = this.totalRewardOrderLine() || 0
+        const discount_percent = line.discount
+        const discount_amount_on_specific_product = line.discount_amount_on_specific_product
+        const discount_cash_amount_on_cheapest_product = line.discount_cash_amount_on_cheapest_product
+        const discount_cash_amount_on_specific_product = line.discount_cash_amount_on_specific_product
+        const total_discount_product = discount_amount_on_specific_product + discount_cash_amount_on_cheapest_product + discount_cash_amount_on_specific_product
+
+        // Giá sau discount_percent
+        const price_after_discount_product = price_unit * (1 - discount_percent / 100)
+
+        // Tổng giá trị line sau discount_percent
+        const subtotal_after_discount_percent = qty * price_after_discount_product
+
+        // Tính order_subtotal (tổng đơn sau discount_percent của tất cả line)
+        const order_subtotal = this.refundableLines.reduce((total, line) => {
+            const line_price = line?.getUnitDisplayPriceBeforeDiscount() || line.product_id.lst_price
+            const line_discount = line.discount || 0
+            const price_after_discount = line_price * (1 - line_discount / 100)
+            return total + (price_after_discount * line.qty)
+        }, 0)
+
+        // Phân bổ giảm giá toàn đơn
+        const allocated_global_discount = order_subtotal > 0
+            ? (subtotal_after_discount_percent / order_subtotal) * total_global_discount
+            : 0
+
+        // Tổng tiền giảm cho line này
+        const total_line_discount = total_discount_product + allocated_global_discount
+
+        // Giá cuối cùng của line
+        const final_line_price = subtotal_after_discount_percent - total_line_discount
+
+        // % giảm giá cuối cùng (so với giá gốc)
+        const effective_discount_percent = (qty * price_unit) > 0
+            ? ((qty * price_unit - final_line_price) / (qty * price_unit)) * 100
+            : 0
+
+        return {
+            effective_discount_percent,
+            final_line_price,
+        }
     }
 
     calculateLineSubtotal(line) {
         const lineId = this.getLineId(line);
         const qty = this.state.refundQuantities[lineId] || 0;
         const price = this.getLinePrice(line);
-        const discount = this.getLineDiscount(line);
-        return qty * price * (1 - discount / 100);
+        const data = this.computeLineDiscountData(line)
+        return qty * price * (1 - data.effective_discount_percent / 100);
     }
 
     async onConfirmRefund() {

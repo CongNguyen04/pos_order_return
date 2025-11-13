@@ -2,7 +2,7 @@
 <templates>
     <t t-name="pos_order_return_v18.RefundOptionsDialog">
         <Dialog size="'lg'" title="title_dialog + ' - ' + props.order.name">
-            <div class="refund-options-dialog">
+            <div class="refund-options-dialog position-relative">
                 <!-- Order Info Header -->
                 <div class="order-info-header bg-light p-3 mb-3 rounded">
                     <div class="row">
@@ -105,27 +105,31 @@
                     </table>
                 </div>
 
-                <!-- Total Refund Amount -->
-                <div class="total-refunded mt-3 p-2 bg-light rounded">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <strong>Total Refund Amount:</strong>
-                        <span class="h5 mb-0 text-primary">
-                            <t t-esc="this.formatCurrency(totalRefundAmount)"/>
-                        </span>
-                    </div>
-                </div>
-
                 <!-- Footer Buttons -->
                 <t t-set-slot="footer">
-                    <button class="btn btn-secondary" t-on-click="onViewDetails">
-                        <i class="fa fa-eye me-1"/>View Details
-                    </button>
-                    <button class="btn btn-primary" t-on-click="onConfirmRefund" t-att-disabled="selectedLinesCount === 0">
-                        <i class="fa fa-check me-1"/>Confirm Refund
-                    </button>
-                    <button class="btn btn-outline-secondary" t-on-click="props.close">
-                        <i class="fa fa-times me-1"/>Cancel
-                    </button>
+                    <div class="box-container flex-fill">
+                        <!-- Total Refund Amount -->
+                        <div class="total-refunded m-3 p-2 bg-light rounded" style="margin-top: 0 !important;">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong>Total Refund Amount:</strong>
+                                <span class="h5 mb-0 text-primary">
+                                    <t t-esc="this.formatCurrency(totalRefundAmount)"/>
+                                </span>
+                            </div>
+                        </div>
+                        <div style="border-top: 1px solid #d8dadd;margin-left: -1rem;margin-right: -1rem;width: 103.4% !important;" 
+                            class="box-button modal-footer justify-content-around justify-content-md-start flex-wrap gap-1 w-100">
+                            <button class="btn btn-secondary" t-on-click="onViewDetails">
+                                <i class="fa fa-eye me-1"/>View Details
+                            </button>
+                            <button class="btn btn-primary" t-on-click="onConfirmRefund" t-att-disabled="selectedLinesCount === 0">
+                                <i class="fa fa-check me-1"/>Confirm Refund
+                            </button>
+                            <button class="btn btn-outline-secondary" t-on-click="props.close">
+                                <i class="fa fa-times me-1"/>Cancel
+                            </button>
+                        </div>
+                    </div>
                 </t>
             </div>
         </Dialog>

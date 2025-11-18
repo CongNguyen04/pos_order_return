@@ -39,14 +39,18 @@ class ResConfigSetting(models.TransientModel):
 
             product_ids_blocked = []
             category_ids_blocked = []
-            for index in self.blocked_discount_loyalty_return_order_pos:
-                _logger.info(f'index = ${index}')
-                program_type = index.program_type
+            pos_config_ids = []
+            for program in self.blocked_discount_loyalty_return_order_pos:
+                _logger.info(f'program = ${program}')
+                program_type = program.program_type
+                pos_config_active = program.pos_config_ids.filtered(lambda r: r.active)
+                if len(pos_config_active) > 0:
+                    pos_config_ids.extend(pos_config_active.ids)
                 if program_type == 'promotion':
                     product_ids_promotion = []
                     category_ids_promotion = []
-                    discount_product_ids_active = index.reward_ids.discount_product_ids.filtered(lambda r:r.active)
-                    discount_product_category_id = index.reward_ids.discount_product_category_id.ids
+                    discount_product_ids_active = program.reward_ids.discount_product_ids.filtered(lambda r:r.active)
+                    discount_product_category_id = program.reward_ids.discount_product_category_id.ids
                     if len(discount_product_ids_active) > 0:
                         product_ids_promotion.extend(discount_product_ids_active.ids)
                     if len(discount_product_category_id) > 0:
@@ -55,8 +59,8 @@ class ResConfigSetting(models.TransientModel):
                     category_ids_blocked.extend(category_ids_promotion)
                 elif program_type == 'buy_x_get_y':
                     product_ids_xy = []
-                    if len(index.reward_ids.ids) > 0:
-                        reward_active = index.reward_ids.filtered(lambda r:r.active)
+                    if len(program.reward_ids.ids) > 0:
+                        reward_active = program.reward_ids.filtered(lambda r:r.active)
                         reward_product_ids = reward_active.reward_product_ids.ids
                         trigger_product_ids = reward_active.program_id.trigger_product_ids.ids
                         product_ids_xy.extend(reward_product_ids)
@@ -64,20 +68,24 @@ class ResConfigSetting(models.TransientModel):
                     product_ids_blocked.extend(product_ids_xy)
             result_product_ids_blocked = list(dict.fromkeys(product_ids_blocked))
             result_category_ids_blocked = list(dict.fromkeys(category_ids_blocked))
+            pos_config_ids = list(dict.fromkeys(pos_config_ids))
 
-            # Set blocked categories 
-            if len(result_category_ids_blocked) > 0:
-                product_category_ids = self.env['product.category'].sudo().browse(result_category_ids_blocked)
-                product_category_ids.write({'is_blocked_return_pos_promotion':True})
-                _logger.info(f"Blocked {len(result_category_ids_blocked)} categories {result_category_ids_blocked}")
-            if len(result_product_ids_blocked) > 0:
-                product_product_ids = self.env['product.product'].sudo().browse(result_product_ids_blocked)
-                product_product_ids.write({'is_blocked_return_pos_promotion':True})
-                _logger.info(f"Blocked {len(result_product_ids_blocked)} product {result_product_ids_blocked}")
-
+            # Set blocked categories and product
+            if len(pos_config_ids) > 0:
+                pos_config = self.env['pos.config'].sudo().browse(pos_config_ids)
+                if len(result_category_ids_blocked) > 0 or len(result_product_ids_blocked):
+                    pos_config.write({
+                        'blocked_product_ids':[(6, 0, result_product_ids_blocked)],
+                        'blocked_category_ids':[(6, 0, result_category_ids_blocked)]
+                    })
+            else:
+                if len(result_product_ids_blocked) > 0:
+                    product_category_ids = self.env['product.category'].sudo().browse(result_category_ids_blocked)
+                    product_category_ids.write({'is_blocked_return_pos_promotion':True})
+                    _logger.info(f"Blocked {len(result_category_ids_blocked)} categories {result_category_ids_blocked}")
+                if len(result_product_ids_blocked) > 0:
+                    product_product_ids = self.env['product.product'].sudo().browse(result_product_ids_blocked)
+                    product_product_ids.write({'is_blocked_return_pos_promotion':True})
+                    _logger.info(f"Blocked {len(result_product_ids_blocked)} product {result_product_ids_blocked}")
         except Exception as e:
             _logger.error(f"Error updating product status: {e}")
-
-
-
-

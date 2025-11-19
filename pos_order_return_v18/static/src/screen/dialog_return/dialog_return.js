@@ -85,7 +85,8 @@ export class RefundOptionsDialog extends Component {
     }
 
     getLinePrice(line) {
-        return line?.getUnitDisplayPriceBeforeDiscount() || 0;
+        // return line?.getUnitDisplayPriceBeforeDiscount() || 0;
+        return line?.price_unit_with_discount || 0;
     }
 
     getLineDiscount(line) {
@@ -118,8 +119,53 @@ export class RefundOptionsDialog extends Component {
         return this.props.order.amount_total || 0;
     }
 
+    // get refundableLines() {
+    //     return this.getOrderLines().filter(line => this.canRefundLine(line));
+    // }
+
     get refundableLines() {
-        return this.getOrderLines().filter(line => this.canRefundLine(line));
+        let order_lines = this.getOrderLines();
+
+        if (order_lines) {
+            // Clone để tránh mutate object gốc
+            order_lines = order_lines.map(line => {
+                console.log("Clone line:", line);
+                const price_unit_with_discount = line.getUnitDisplayPriceBeforeDiscount()
+                const lst_price = line?.product_id.lst_price
+                const program_type = line?.reward_id?.program_id?.program_type
+                return {
+                    ...line,
+                    price_unit_with_discount: price_unit_with_discount,
+                    lst_price: lst_price,
+                    program_type: program_type,
+                    gift_qty: undefined
+                };
+            });
+
+            for (const line of order_lines) {
+                if (line.program_type === 'buy_x_get_y') {
+                    console.log(line);
+                    const reward_product_ids = line.reward_id?.reward_product_ids
+                    let reward_barcode = undefined
+                    let reward_default_code = undefined
+                    if (reward_product_ids.length > 0) {
+                        reward_barcode = reward_product_ids[0].barcode
+                        reward_default_code = reward_product_ids[0].default_code
+                    }
+                    for (const l of order_lines) {
+                        if (
+                            l?.product_id?.barcode === reward_barcode ||
+                            l?.product_id?.default_code == reward_default_code
+                        ) {
+                            l.program_type = 'buy_x_get_y'
+                            l.gift_qty = line.qty
+                        }
+                    }
+                }
+            }
+        }
+
+        return order_lines.filter(line => this.canRefundLine(line));
     }
 
     get rewardOrderLine() {
@@ -127,7 +173,7 @@ export class RefundOptionsDialog extends Component {
     }
 
     canRefundLine(line) {
-        if ((line.is_reward_line && line.program_type !== "buy_x_get_y") || line.pos_global_discount) {
+        if (line.is_reward_line || line.pos_global_discount) {
             return false;
         }
         return true;
@@ -146,9 +192,16 @@ export class RefundOptionsDialog extends Component {
     }
 
     getMaxRefundQty(line) {
-        const qty = this.getLineQty(line);
-        const refundedQty = this.getRefundedQty(line);
-        return qty - refundedQty;
+        if (line.program_type == 'buy_x_get_y') {
+            const qty = this.getLineQty(line);
+            const refundedQty = this.getRefundedQty(line);
+            const gift_qty = line.gift_qty
+            return qty - gift_qty - refundedQty;
+        } else {
+            const qty = this.getLineQty(line);
+            const refundedQty = this.getRefundedQty(line);
+            return qty - refundedQty;
+        }
     }
 
     onLineSelect(line, isSelected) {
@@ -231,7 +284,8 @@ export class RefundOptionsDialog extends Component {
 
     computeLineDiscountData(line) {
         const qty = line.qty || 0
-        const price_unit = line?.getUnitDisplayPriceBeforeDiscount()
+        // const price_unit = line?.getUnitDisplayPriceBeforeDiscount()
+        const price_unit = line?.price_unit_with_discount
         const total_global_discount = this.totalRewardOrderLine() || 0
         const discount_percent = line.discount
         const discount_amount_on_specific_product = line.discount_amount_on_specific_product
@@ -247,7 +301,7 @@ export class RefundOptionsDialog extends Component {
 
         // Tính order_subtotal (tổng đơn sau discount_percent của tất cả line)
         const order_subtotal = this.refundableLines.reduce((total, line) => {
-            const line_price = line?.getUnitDisplayPriceBeforeDiscount() || line.product_id.lst_price
+            const line_price = line?.price_unit_with_discount || line.product_id.lst_price
             const line_discount = line.discount || 0
             const price_after_discount = line_price * (1 - line_discount / 100)
             return total + (price_after_discount * line.qty)

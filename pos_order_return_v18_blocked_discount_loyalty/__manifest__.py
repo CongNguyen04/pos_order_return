@@ -27,9 +27,10 @@ Module phù hợp cho các mô hình bán lẻ muốn kiểm soát chặt việc
         "pos_loyalty",
     ],
     "data": [
-        "views/views.xml",
+        "views/loyalty_program_views.xml",
+        "views/res_config_setting.xml",
         "views/templates.xml",
-        "views/res_config_setting.xml"
+        "views/views.xml"
     ],
     "assets": {
         "point_of_sale._assets_pos": [

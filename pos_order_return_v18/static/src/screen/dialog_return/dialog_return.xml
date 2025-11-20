@@ -89,7 +89,7 @@
                                     <td>
                                         <t t-esc="this.formatCurrency(this.calculateLineSubtotal(line))"/>
                                     </td>
-                                    <td>
+                                    <td class="narrow" style="width: 14%;">
                                         <t t-esc="this.getTextBlockedProductCategory(line)"/>
                                     </td>
                                 </tr>

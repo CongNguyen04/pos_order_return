@@ -64,10 +64,10 @@
                                     <td>
                                         <input type="checkbox" t-att-checked="state.selectedLines.has(this.getLineId(line))" t-on-change="(ev) => this.onLineSelect(line, ev.target.checked)" t-att-disabled="this.onCheckDisabledInput(line)" />
                                     </td>
-                                    <td style="width: 35%;">
+                                    <td class="narrow" style="width: 28%;">
                                         <t t-esc="this.getProductName(line)"/>
                                     </td>
-                                    <td style="width: 20%;">
+                                    <td class="narrow" style="width: 17%;">
                                         <input type="number" class="form-control form-control-sm" t-att-value="state.refundQuantities[this.getLineId(line)]" t-on-change="(ev) => this.onQuantityChange(line, ev.target.value, ev)" t-att-max="this.getMaxRefundQty(line)" min="0" step="1" t-att-disabled="this.onCheckDisabledInput(line)" />
                                         <div style="display: grid;">
                                             <small class="text-muted">

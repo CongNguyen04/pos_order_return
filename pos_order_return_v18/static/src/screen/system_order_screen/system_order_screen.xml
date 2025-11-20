@@ -35,51 +35,51 @@
                         <t t-if="_filteredOrderList.length !== 0 and !state.loading">
                             <!-- Desktop header -->
                             <div class="header-row d-flex text-bg-700 fw-bolder" t-att-class="{ 'd-none': ui.isSmall }">
-                                <div class="col wide p-2">Date</div>
-                                <div class="col wide p-2">Receipt Number</div>
-                                <div class="col wide p-2">Order Number</div>
-                                <div class="col p-2">Customer</div>
-                                <div class="col p-2">Point of Sale</div>
-                                <div class="col p-2">Cashier</div>
-                                <div class="col end p-2">Total</div>
+                                <div class="col narrow p-2">Date</div>
+                                <div class="col narrow p-2">Receipt Number</div>
+                                <div class="col narrow p-2">Order Number</div>
+                                <div class="col narrow p-2">Customer</div>
+                                <div class="col narrow p-2">Point of Sale</div>
+                                <div class="col narrow p-2">Cashier</div>
+                                <div class="col narrow p-2">Total</div>
                                 <div class="col narrow p-2">Status</div>
-                                <div class="col very-narrow p-2">Actions</div>
+                                <div class="col narrow p-2 text-center">Actions</div>
                             </div>
 
                             <!-- Desktop rows -->
                             <t t-if="!ui.isSmall" t-foreach="_filteredOrderList" t-as="order" t-key="order.id">
                                 <div class="order-row" t-att-class="{ 'highlight bg-primary text-white': isHighlighted(order) }" t-on-click="() => this.onClickOrder(order)">
-                                    <div class="col wide p-2">
+                                    <div class="col narrow p-2">
                                         <div>
                                             <t t-esc="getDate(order)"></t>
                                         </div>
                                     </div>
-                                    <div class="col wide p-2">
+                                    <div class="col narrow p-2">
                                         <div>
                                             <t t-esc="order.pos_reference or order.name"></t>
                                         </div>
                                     </div>
-                                    <div class="col wide p-2">
+                                    <div class="col narrow p-2">
                                         <div>
                                             <t t-esc="order.tracking_number"></t>
                                         </div>
                                     </div>
-                                    <div class="col p-2">
+                                    <div class="col narrow p-2">
                                         <div>
                                             <t t-esc="getPartner(order)"></t>
                                         </div>
                                     </div>
-                                    <div class="col p-2">
+                                    <div class="col narrow p-2">
                                         <div>
                                             <t t-esc="getConfig(order)"></t>
                                         </div>
                                     </div>
-                                    <div class="col p-2">
+                                    <div class="col narrow p-2">
                                         <div>
                                             <t t-esc="getCashier(order)"></t>
                                         </div>
                                     </div>
-                                    <div class="col end p-2">
+                                    <div class="col narrow p-2">
                                         <div>
                                             <t t-esc="getTotal(order)"></t>
                                         </div>
@@ -89,7 +89,7 @@
                                             <t t-esc="getStatus(order)"></t>
                                         </div>
                                     </div>
-                                    <div class="col very-narrow p-2">
+                                    <div class="col narrow p-2 text-center">
                                         <button class="btn btn-sm btn-light" t-on-click.stop="() => this.viewOrderDetail(order)" title="View Details">
                                             <i class="fa fa-eye"></i>
                                         </button>

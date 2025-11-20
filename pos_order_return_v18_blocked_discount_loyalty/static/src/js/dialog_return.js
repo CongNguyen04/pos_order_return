@@ -9,28 +9,39 @@ patch(RefundOptionsDialog.prototype, {
         console.log("Patch thành công module blocked discount loyalty");
     },
 
+    getMaxRefundQty(line) {
+        if (line.program_type == 'buy_x_get_y' && line.is_blocked_reward_limit) {
+            const qty = this.getLineQty(line);
+            const refundedQty = this.getRefundedQty(line);
+            const gift_qty = line.gift_qty
+            return qty - gift_qty - refundedQty;
+        } else {
+            const qty = this.getLineQty(line);
+            const refundedQty = this.getRefundedQty(line);
+            return qty - refundedQty;
+        }
+
+    },
+
     onCheckDisabledInput(line) {
-        console.log(`onCheckDisabledInput line `,line);
-        const is_blocked_product_from_discount = line?.product_id?.is_blocked_return_pos_promotion
-        const is_blocked_category_from_discount = line?.product_id?.categ_id?.is_blocked_return_pos_promotion
-        if (is_blocked_product_from_discount) {
+        if (line.is_blocked_discount_loyalty) {
             return true
         }
-        if (is_blocked_category_from_discount) {
+        if (line.is_blocked_reward) {
             return true
         }
         return super.onCheckDisabledInput(line)
     },
 
     getTextBlockedProductCategory(line) {
-        console.log(`getTextBlockedProductCategory line `,line);
-        const is_blocked_product_from_discount = line?.product_id?.is_blocked_return_pos_promotion
-        const is_blocked_category_from_discount = line?.product_id?.categ_id?.is_blocked_return_pos_promotion
-        if (is_blocked_product_from_discount) {
-            return "Sản phẩm này không được hoàn do khuyến mãi"
+         if (line.is_blocked_discount_loyalty) {
+            return 'Sản phẩm này không được hoàn do khuyến mãi'
         }
-        if (is_blocked_category_from_discount) {
-            return "Sản phẩm này không được hoàn vì danh mục đang có khuyến mãi"
+        if (line.is_blocked_reward) {
+            return 'Sản phẩm này là sản phẩm tặng không hoàn'
+        }
+        if (line.is_blocked_reward_limit) {
+            return 'Sản phẩm này chỉ có thể hoàn phần mua thêm'
         }
         return super.getTextBlockedProductCategory(line)
     }

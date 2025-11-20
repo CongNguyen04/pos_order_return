@@ -49,9 +49,7 @@ export class RefundOptionsDialog extends Component {
         return statusMap[order.state] || order.state;
     }
 
-    // Helper methods for data compatibility
     getOrderLines() {
-        // Support both backend order structure and POS order model
         if (this.props?.order?.get_orderlines) {
             return this.props.order?.get_orderlines();
         }
@@ -61,8 +59,8 @@ export class RefundOptionsDialog extends Component {
     isRewardOrderLine(line) {
         if (
             (
-                line.is_reward_line && 
-                line.is_global_discount == true && 
+                line.is_reward_line &&
+                line.is_global_discount == true &&
                 line?.reward_id?.program_id?.program_type !== "gift_card"
             ) ||
             line.pos_global_discount == true
@@ -85,7 +83,6 @@ export class RefundOptionsDialog extends Component {
     }
 
     getLinePrice(line) {
-        // return line?.getUnitDisplayPriceBeforeDiscount() || 0;
         return line?.price_unit_with_discount || 0;
     }
 
@@ -118,10 +115,6 @@ export class RefundOptionsDialog extends Component {
         }
         return this.props.order.amount_total || 0;
     }
-
-    // get refundableLines() {
-    //     return this.getOrderLines().filter(line => this.canRefundLine(line));
-    // }
 
     get refundableLines() {
         let order_lines = this.getOrderLines();
@@ -180,7 +173,6 @@ export class RefundOptionsDialog extends Component {
     }
 
     get statusDisabled() {
-        // return this.getOrderLines().some(line => this.onCheckDisabledInput(line))
         return this.getOrderLines().every(line => this.onCheckDisabledInput(line))
     }
 
@@ -192,16 +184,9 @@ export class RefundOptionsDialog extends Component {
     }
 
     getMaxRefundQty(line) {
-        if (line.program_type == 'buy_x_get_y') {
-            const qty = this.getLineQty(line);
-            const refundedQty = this.getRefundedQty(line);
-            const gift_qty = line.gift_qty
-            return qty - gift_qty - refundedQty;
-        } else {
-            const qty = this.getLineQty(line);
-            const refundedQty = this.getRefundedQty(line);
-            return qty - refundedQty;
-        }
+        const qty = this.getLineQty(line);
+        const refundedQty = this.getRefundedQty(line);
+        return qty - refundedQty;
     }
 
     onLineSelect(line, isSelected) {
@@ -284,7 +269,6 @@ export class RefundOptionsDialog extends Component {
 
     computeLineDiscountData(line) {
         const qty = line.qty || 0
-        // const price_unit = line?.getUnitDisplayPriceBeforeDiscount()
         const price_unit = line?.price_unit_with_discount
         const total_global_discount = this.totalRewardOrderLine() || 0
         const discount_percent = line.discount

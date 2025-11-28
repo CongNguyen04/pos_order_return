@@ -1,5 +1,5 @@
 import { patch } from '@web/core/utils/patch'
-import { SystemOrdersScreen } from '@pos_order_return_v18/screen/return_order_screen/return_order_screen'
+import { SystemOrdersScreen } from '@pos_order_return_v18/screen/system_order_screen/system_order_screen'
 import { usePos } from "@point_of_sale/app/store/pos_hook" 
 import { useService } from "@web/core/utils/hooks" 
 import { onMounted, useState } from "@odoo/owl" 

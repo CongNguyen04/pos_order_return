@@ -1,7 +1,7 @@
 import { patch } from "@web/core/utils/patch";
-import { SystemOrdersScreen } from '@pos_order_return_v18/screen/return_order_screen/return_order_screen'
 import { RefundOptionsDialog } from '@pos_order_return_v18/screen/dialog_return/dialog_return';
 import {_t} from "@web/core/l10n/translation";
+import { SystemOrdersScreen } from '@pos_order_return_v18/screen/system_order_screen/system_order_screen';
 
 patch(SystemOrdersScreen.prototype, {
     setup() {

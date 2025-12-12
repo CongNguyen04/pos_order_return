@@ -21,6 +21,9 @@ class PosOrder(models.Model):
                 line_orders = lines.filtered(lambda l: l.is_reward_line != True)
                 if line_rewards:
                     product_ids = []
+                    product_ids_blocked = []
+                    product_ids_blocked_reward = []
+                    product_ids_blocked_reward_limit = []
                     line_reward_blocked_order =  line_rewards.filtered(lambda l: l.reward_id.program_id.is_blocked_order_return_in_pos)
                     line_reward_blocked_product =  line_rewards.filtered(
                         lambda l: l.reward_id.program_id.is_blocked_product_return_in_pos or
@@ -30,9 +33,6 @@ class PosOrder(models.Model):
                     if line_reward_blocked_order:
                         order.write({"is_blocked_discount_loyalty": True})
                     elif line_reward_blocked_product: 
-                        product_ids_blocked = []
-                        product_ids_blocked_reward = []
-                        product_ids_blocked_reward_limit = []
                         for reward in line_reward_blocked_product:
                             program_id = reward.reward_id.program_id
                             if program_id.program_type == 'buy_x_get_y':

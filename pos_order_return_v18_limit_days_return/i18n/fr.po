@@ -1,0 +1,138 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_order_return_v18_limit_days_return
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e-20241007\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-06 04:15+0000\n"
+"PO-Revision-Date: 2025-10-06 04:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+msgid " (deadline: "
+msgstr " (échéance : "
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+msgid " - Refund not allowed"
+msgstr " - Remboursement non autorisé"
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+msgid "days past the refund deadline"
+msgstr "jours après la date limite de remboursement"
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+msgid "- Refund not allowed"
+msgstr "- Remboursement non autorisé"
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+msgid "1 day left to request a refund"
+msgstr "Il reste 1 jour pour demander un remboursement"
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/xml/dialog_return.xml:0
+msgid "Cashier:"
+msgstr "Caissier :"
+
+#. module: pos_order_return_v18_limit_days_return
+#: model:ir.model,name:pos_order_return_v18_limit_days_return.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/return_order_screen.js:0
+msgid "Could not load order details."
+msgstr "Impossible de charger les détails de la commande."
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/return_order_screen.js:0
+msgid "Deadline: "
+msgstr "Échéance : "
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/return_order_screen.js:0
+msgid "Error"
+msgstr "Erreur"
+
+#. module: pos_order_return_v18_limit_days_return
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_limit_days_return.res_config_settings_view_form_inherit_pos_order_return_v18
+msgid "Limit day"
+msgstr "Limite de jours"
+
+#. module: pos_order_return_v18_limit_days_return
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_limit_days_return.res_config_settings_view_form_inherit_pos_order_return_v18
+msgid "Limit day return order in POS"
+msgstr "Limite de jours pour le retour de commande dans le point de vente"
+
+#. module: pos_order_return_v18_limit_days_return
+#: model:ir.model.fields,field_description:pos_order_return_v18_limit_days_return.field_res_config_settings__limit_day_return
+msgid "Limit days return"
+msgstr "Limite de jours pour le retour"
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/xml/dialog_return.xml:0
+msgid "Note:"
+msgstr "Note :"
+
+#. module: pos_order_return_v18_limit_days_return
+#: model:ir.model,name:pos_order_return_v18_limit_days_return.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Commandes du point de vente"
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+msgid "Refunded order"
+msgstr "Commande remboursée"
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/xml/return_order_screen.xml:0
+msgid "Return Date"
+msgstr "Date de retour"
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+msgid "The order is "
+msgstr "La commande est "
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+msgid "The order is 1 day past the refund deadline"
+msgstr "La commande a dépassé l'échéance de remboursement d'1 jour"
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+msgid "Today is the last day to request a refund"
+msgstr "Aujourd'hui est le dernier jour pour demander un remboursement"
+
+#. module: pos_order_return_v18_limit_days_return
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+msgid "days left to request a refund"
+msgstr "jours restants pour demander un remboursement"

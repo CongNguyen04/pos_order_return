@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<template id="template" xml:space='preserve'>
+
+    <t t-name="pos_order_return_v18_limit_days_return.RefundOptionsDialogInherit" t-inherit='pos_order_return_v18.RefundOptionsDialog' t-inherit-mode='extension'>
+        <xpath expr="//t[@t-esc='getStatus(props.order)']" position="after">
+            <br/>
+            <strong>Note:</strong> <t t-esc="get_order_warning_text"/>
+        </xpath>
+        <xpath expr="//t[@t-esc='this.getDate()']" position="after">
+            <br/>
+            <strong>Cashier:</strong> <t t-esc="props.order.cashier"/>
+        </xpath>
+    </t>
+
+</template>

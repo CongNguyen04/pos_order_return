@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <template id="template" xml:space='preserve'>
     <t t-name="pos_order_return_v18_limit_days_screen" t-inherit='pos_order_return_v18.SystemOrdersScreen' t-inherit-mode='extension'>
-        <xpath expr="//div[normalize-space(text())='Total']" position="before">
-            <div class="col p-2">Return Date</div>
+        <xpath expr="//div[normalize-space(text())='Total']" position="after">
+            <div class="col narrow p-2">Return Date</div>
         </xpath>
-        <xpath expr="//t[@t-if='!ui.isSmall']/div[@class='order-row']/div[@class='col end p-2']" position="before">
-            <div class="col p-2">
+        <xpath expr="//t[@t-if='!ui.isSmall']/div[@class='order-row']/div[@class='col narrow p-2'][8]" position="before">
+            <div class="col narrow p-2">
                 <div>
                     <t t-esc="get_messages_note(order)"></t>
                 </div>

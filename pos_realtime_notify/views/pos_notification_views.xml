@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- List View với custom js_class -->
+    <record id="view_pos_notification_list" model="ir.ui.view">
+        <field name="name">pos.notification.list</field>
+        <field name="model">pos.notification</field>
+        <field name="arch" type="xml">
+            <!-- Thêm js_class để sử dụng custom controller -->
+            <list js_class="pos_notification_list" decoration-danger="not is_read" default_order="create_date DESC">
+                <field name="create_date"/>
+                <field name="name"/>
+                <field name="sender_id"/>
+                <field name="pos_config_id"/>
+                <field name="message"/>
+                <field name="is_read" widget="boolean"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View (optional - để xem chi tiết) -->
+    <record id="view_pos_notification_form" model="ir.ui.view">
+        <field name="name">pos.notification.form</field>
+        <field name="model">pos.notification</field>
+        <field name="arch" type="xml">
+            <form>
+                <header groups="pos_realtime_notify.group_pos_notification_manager">
+                    <!-- Nút Gửi phản hồi chi tiết -->
+                    <button name="action_send_reply" string="Cho phép hoàn" type="object" class="btn-primary"  />
+                    <button name="action_send_reply_not" string="Không cho phép hoàn" type="object" class="btn-danger"  />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sender_id"/>
+                            <field name="recipient_id"/>
+                        </group>
+                        <group>
+                            <field name="pos_config_id"/>
+                            <field name="session_id"/>
+                            <field name="order_id"/>
+                            <field name="is_read"/>
+                            <field name="create_date"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="message" widget="text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_pos_notification" model="ir.actions.act_window">
+        <field name="name">Thông báo từ POS</field>
+        <field name="res_model">pos.notification</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có thông báo nào!
+            </p>
+            <p>
+                Đây là nơi bạn nhận được các thông báo khẩn từ thu ngân.
+                Danh sách sẽ tự động cập nhật khi có thông báo mới.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem groups="group_pos_notification_manager,group_pos_notification_user" id="menu_pos_notifications" name="Thông báo từ POS" parent="point_of_sale.menu_point_root" action="action_pos_notification" sequence="1000"/>
+</odoo>

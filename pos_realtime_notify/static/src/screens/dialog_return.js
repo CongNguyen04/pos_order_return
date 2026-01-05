@@ -1,0 +1,118 @@
+/** @odoo-module **/
+import { patch } from "@web/core/utils/patch";
+import { RefundOptionsDialog } from "@pos_order_return_v18/screen/dialog_return/dialog_return";
+import { useService } from '@web/core/utils/hooks';
+import { _t } from '@web/core/l10n/translation';
+
+patch(RefundOptionsDialog.prototype, {
+    setup() {
+        super.setup()
+        console.log("PATCH Successfully pos realtime");
+        this.notification = useService("notification");
+        this.orm = useService("orm");
+        this.busService = useService('bus_service')
+        const currenPosId = this.props.order.config_id.id
+        const channelPos = `reply_pos_${currenPosId}`
+        this.busService.subscribe(channelPos, (payload) => {
+            console.log('payload', payload);
+            this.handleApprovalReceived(payload)
+        })
+    },
+
+    onCheckDisabledInput(line) {
+        const order = this.props?.order
+        const refund_cancel = order?.refund_cancel
+        if (refund_cancel) {
+            return true
+        }
+        super.onCheckDisabledInput(line)
+    },
+
+    isRequireRefundApproval() {
+        const order = this.props?.order
+        const config_id = order?.config_id
+        const require_refund_approval = config_id?.require_refund_approval
+        const refund_approved = order?.refund_approved
+        const refund_send = order?.refund_send
+        const refund_cancel = order?.refund_cancel
+        if (require_refund_approval == true && refund_approved == false && refund_send == false && refund_cancel == false) {
+            return true
+        }
+        return false
+    },
+
+    isRefundSend() {
+        const order = this.props?.order
+        const config_id = order?.config_id
+        const require_refund_approval = config_id?.require_refund_approval
+        const refund_send = order?.refund_send
+        const refund_approved = order?.refund_approved
+        const refund_cancel = order?.refund_cancel
+        if (require_refund_approval == true && refund_send == true && refund_approved == false && refund_cancel == false) {
+            return true
+        }
+        return false
+    },
+
+    isRefundCancel() {
+        const order = this.props?.order
+        const config_id = order?.config_id
+        const require_refund_approval = config_id?.require_refund_approval
+        const refund_send = order?.refund_send
+        const refund_approved = order?.refund_approved
+        const refund_cancel = order?.refund_cancel
+        if (require_refund_approval == true && refund_send == true && refund_approved == false && refund_cancel == true) {
+            return true
+        }
+        return false
+    },
+
+    isRefund() {
+        const order = this.props?.order
+        const config_id = order?.config_id
+        const require_refund_approval = config_id?.require_refund_approval
+        const refund_send = order?.refund_send
+        const refund_approved = order?.refund_approved
+        const refund_cancel = order?.refund_cancel
+        if ((require_refund_approval == true && refund_send == true && refund_approved == true) || refund_cancel == true) {
+            return true
+        }
+        return false
+    },
+
+    async sendRefundApproved() {
+        const message = `Yêu cầu hoàn hàng từ ${this.env.services.pos.user.name}. Ở điểm bán hàng ${this.env.services.pos.config.name}`;
+        try {
+            const result = await this.orm.call(
+                "pos.config",
+                "send_pos_alert",
+                [[this.env.services.pos.config.id]],
+                {
+                    title: `[Yêu cầu hoàn hàng] ${this.env.services.pos.config.name}`,
+                    message: message,
+                    order_id: this?.props?.order?.id
+                }
+            );
+
+            console.log('Đã gửi thông báo thành công:', result);
+            this.props.order.refund_send = true
+            this.notification.add(_t("Đã gửi thông báo thành công!"), {
+                type: "success"
+            });
+        } catch (error) {
+            console.error('Lỗi khi gửi yêu cầu hoàn:', error);
+            this.notification.add(_t("Có lỗi xảy ra khi gửi yêu cầu hoàn"), {
+                type: "danger"
+            });
+        }
+    },
+
+    handleApprovalReceived(payload) {
+        if (payload.refund_approved) {
+            this.props.order.refund_approved = payload.refund_approved
+        } else if (payload.refund_cancel) {
+            this.props.order.refund_cancel = payload.refund_cancel
+        }
+        console.log("Yêu cầu hoàn tiền đã được phê duyệt!");
+    },
+})

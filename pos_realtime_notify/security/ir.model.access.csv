@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+hr.access_hr_employee_user,hr.employee user,hr.model_hr_employee,hr.group_hr_user,1,1,0,1
+hr.access_hr_employee_system_user,hr.employee system user,hr.model_hr_employee,base.group_system,1,1,1,1
+access_pos_notification_user,pos_notification_user,model_pos_notification,group_pos_notification_user,1,0,0,0
+access_pos_notification_manager,pos_notification_manager,model_pos_notification,group_pos_notification_manager,1,1,0,0
+access_pos_notification_supper_manager,pos_notification_supper_manager,model_pos_notification,group_pos_notification_supper_manager,1,1,1,1
+access_pos_notification_manager_system,pos_notification_manager_system,model_pos_notification,base.group_system,1,1,0,1
+access_pos_notification_user_system,pos_notification_user_system,model_pos_notification,base.group_user,1,1,0,0

@@ -1,0 +1,118 @@
+from odoo import models, fields, api
+from odoo.osv import expression
+import logging
+
+_logger = logging.getLogger(__name__)
+
+
+class PosNotification(models.Model):
+    _name = "pos.notification"
+    _description = "Thông báo từ POS"
+    _order = "create_date DESC"
+
+    name = fields.Char(string="Tiêu đề", required=True)
+    message = fields.Text(string="Nội dung", required=True)
+    sender_id = fields.Many2one("res.users", string="Từ thu ngân", required=True)
+    recipient_id = fields.Many2many("res.users", string="Gửi đến", required=True)
+    pos_config_id = fields.Many2one("pos.config", string="Quầy")
+    session_id = fields.Many2one("pos.session", string="Ca làm việc")
+    is_read = fields.Boolean(string="Đã đọc", default=False)
+    create_date = fields.Datetime(string="Thời gian", readonly=True)
+    order_id = fields.Many2one(
+        "pos.order",
+        string="Đơn hàng",
+    )
+
+    @api.model
+    def _search(self, domain, offset=0, limit=None, order=None):
+        """Lọc thông báo theo POS mà user quản lý"""
+        user = self.env.user
+        pos_ids = user.pos_config_ids.ids
+        if not user.has_group("base.group_system"):
+            if pos_ids:
+                domain = expression.AND(
+                    [domain or [], [("pos_config_id", "in", pos_ids)]]
+                )
+            else:
+                domain = expression.AND([domain or [], [("id", "=", 0)]])
+        elif user.has_group("base.group_system"):
+            domain = expression.AND([domain or []])
+
+        return super()._search(domain, offset=offset, limit=limit, order=order)
+
+    @api.model
+    def read_group(
+        self, domain, fields, groupby, offset=0, limit=None, orderby=False, lazy=True
+    ):
+        """Lọc read_group theo POS mà user quản lý"""
+        user = self.env.user
+
+        # if not user.has_group('base.group_system'):
+        if user:
+            pos_ids = user.pos_config_ids.ids
+
+            if pos_ids:
+                domain = expression.AND(
+                    [domain or [], [("pos_config_id", "in", pos_ids)]]
+                )
+
+        return super().read_group(
+            domain,
+            fields,
+            groupby,
+            offset=offset,
+            limit=limit,
+            orderby=orderby,
+            lazy=lazy,
+        )
+
+    def action_mark_as_read(self):
+        self.write({"is_read": True})
+
+    def action_send_reply(self):
+        self.ensure_one()
+        active_session = self.env["pos.session"].search(
+            [("config_id", "=", self.pos_config_id.id), ("state", "=", "opened")],
+            limit=1,
+        )
+
+        channel_pos = f"reply_pos_{self.pos_config_id.id}"
+        if active_session and self:
+            for notify in self:
+                notify.recipient_id._bus_send(
+                    channel_pos,
+                    {
+                        "title": "Thông báo !",
+                        "message": "Đã xử lý xong !",
+                        "pos_config_id": self.pos_config_id.id,
+                        "refund_approved": True,
+                    },
+                )
+            if self.order_id:
+                self.order_id.write({"refund_approved": True})
+        else:
+            _logger.warning(f"No active session for POS {self.pos_config_id.name}")
+
+    def action_send_reply_not(self):
+        self.ensure_one()
+        active_session = self.env["pos.session"].search(
+            [("config_id", "=", self.pos_config_id.id), ("state", "=", "opened")],
+            limit=1,
+        )
+
+        channel_pos = f"reply_pos_{self.pos_config_id.id}"
+        if active_session and self:
+            for notify in self:
+                notify.recipient_id._bus_send(
+                    channel_pos,
+                    {
+                        "title": "Thông báo !",
+                        "message": "Đã xử lý xong !",
+                        "pos_config_id": self.pos_config_id.id,
+                        "refund_cancel": True
+                    },
+                )
+            if self.order_id:
+                self.order_id.write({"refund_cancel": True})
+        else:
+            _logger.warning(f"No active session for POS {self.pos_config_id.name}")

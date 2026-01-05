@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<template id="template" xml:space='preserve'>
+
+    <t t-name="pos_order_return_v18_exchange_enhancement.ActionpadWidget" t-inherit='point_of_sale.ActionpadWidget' t-inherit-mode='extension'>
+        <xpath expr="//div[@t-if='props.showActionButton']/button" position="replace">
+            <button class="pay pay-order-button button btn btn-primary btn-lg py-3 d-flex align-items-center justify-content-center flex-fill"
+                t-on-click="props.actionToTrigger"
+                t-esc="props.actionName"
+                t-att-disabled="onChangeDisabledButtonPayment()"
+            />
+        </xpath>
+    </t>
+
+</template>

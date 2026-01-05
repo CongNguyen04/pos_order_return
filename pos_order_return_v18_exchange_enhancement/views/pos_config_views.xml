@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View pos.config form -->
+    <record id="view_pos_config_form" model="ir.ui.view">
+        <field name="name">view.pos.config.form</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='other_devices']" position="after">
+                <setting id="enable_exchange_pos" string="Enable POS Exchange" help="If enabled, this POS allows product exchanges.">
+                    <field name="enable_exchange_pos"/>
+                </setting>
+                <setting id="exchange_allow_equal_or_higher" string="Allow Exchange with Equal or Higher Price" help="If enabled, this POS allows Exchange with Equal or Higher Price" invisible="not enable_exchange_pos">
+                    <field name="exchange_allow_equal_or_higher" invisible='enable_exchange_pos == False'/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

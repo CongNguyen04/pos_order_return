@@ -88,7 +88,7 @@ export class RefundOptionsDialog extends Component {
 
     getLineDiscount(line) {
         const data = this.computeLineDiscountData(line)
-        return data.effective_discount_percent.toFixed(2)
+        return data.effective_discount_percent.toFixed(3)
     }
 
     getProductName(line) {
@@ -318,7 +318,7 @@ export class RefundOptionsDialog extends Component {
         const qty = this.state.refundQuantities[lineId] || 0;
         const price = this.getLinePrice(line);
         const data = this.computeLineDiscountData(line)
-        return qty * price * (1 - data.effective_discount_percent / 100);
+        return qty * price * (1 - data.effective_discount_percent.toFixed(3) / 100);
     }
 
     async onConfirmRefund() {

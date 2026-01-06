@@ -24,17 +24,24 @@ patch(RefundOptionsDialog.prototype, {
     },
 
     onCheckDisabledInput(line) {
+        const order = this?.props?.order
+        const is_order_blocked_discount_loyalty = order?.is_blocked_discount_loyalty
         if (line.is_blocked_discount_loyalty) {
             return true
         }
         if (line.is_blocked_reward) {
             return true
         }
+        if (is_order_blocked_discount_loyalty) {
+            return true
+        }
         return super.onCheckDisabledInput(line)
     },
 
     getTextBlockedProductCategory(line) {
-         if (line.is_blocked_discount_loyalty) {
+        const order = this?.props?.order
+        const is_order_blocked_discount_loyalty = order?.is_blocked_discount_loyalty
+        if (line.is_blocked_discount_loyalty) {
             return 'Sản phẩm này không được hoàn do khuyến mãi'
         }
         if (line.is_blocked_reward) {
@@ -42,6 +49,9 @@ patch(RefundOptionsDialog.prototype, {
         }
         if (line.is_blocked_reward_limit) {
             return 'Sản phẩm này chỉ có thể hoàn phần mua thêm'
+        }
+        if (is_order_blocked_discount_loyalty) {
+            return 'Đơn hàng có chương trình không thể hoàn'
         }
         return super.getTextBlockedProductCategory(line)
     }

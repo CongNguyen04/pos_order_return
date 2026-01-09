@@ -253,7 +253,7 @@ export class RefundOptionsDialog extends Component {
         let total = 0;
         for (const line of this.refundableLines) {
             const lineId = this.getLineId(line);
-            const qty = this.state.refundQuantities[lineId] || 0;
+            const qty = (this.state.refundQuantities[lineId] - (line.is_blocked_reward_limit ? 0 :(line.gift_qty || 0))) || 0;
             if (qty > 0) {
                 const price = this.getLinePrice(line);
                 const data = this.computeLineDiscountData(line)
@@ -268,7 +268,7 @@ export class RefundOptionsDialog extends Component {
     }
 
     computeLineDiscountData(line) {
-        const qty = line.qty || 0
+        const qty = (line.qty - (line.is_blocked_reward_limit ? 0 :(line.gift_qty || 0))) || 0
         const price_unit = line?.price_unit_with_discount
         const total_global_discount = this.totalRewardOrderLine() || 0
         const discount_percent = line.discount
@@ -315,7 +315,7 @@ export class RefundOptionsDialog extends Component {
 
     calculateLineSubtotal(line) {
         const lineId = this.getLineId(line);
-        const qty = this.state.refundQuantities[lineId] || 0;
+        const qty = this.state.refundQuantities[lineId] > 0 ? ((this.state.refundQuantities[lineId] - (line.is_blocked_reward_limit ? 0 :(line.gift_qty || 0))) || 0) : (this.state.refundQuantities[lineId] || 0) ;
         const price = this.getLinePrice(line);
         const data = this.computeLineDiscountData(line)
         return qty * price * (1 - data.effective_discount_percent.toFixed(3) / 100);
@@ -338,6 +338,7 @@ export class RefundOptionsDialog extends Component {
                         line_id: line.id,
                         product_id: line.product_id,
                         qty: qty,
+                        gift_qty: line.gift_qty,
                         price_unit: this.getLinePrice(line),
                         discount: this.getLineDiscount(line),
                         tax_ids: line.tax_ids || []
@@ -379,13 +380,20 @@ export class RefundOptionsDialog extends Component {
         for (const refundItem of refundData) {
             // Find the original orderline in POS models
             const originalLine = this.findOriginalOrderLine(refundItem.originalLine);
+            const qty = refundItem.qty;
+            const giftQty = refundItem.gift_qty || 0;
+            const payableQty = qty - giftQty;
+            const baseDiscount = refundItem.discount || 0;
+
+            const effectiveDiscount =
+                (1 - (1 - baseDiscount / 100) * (payableQty / qty)) * 100;
 
             this.pos.models["pos.order.line"].create({
                 qty: -refundItem.qty, // Negative quantity for refund
                 price_unit: refundItem.price_unit,
                 product_id: refundItem.product_id,
                 order_id: destinationOrder,
-                discount: refundItem.discount,
+                discount: effectiveDiscount.toFixed(3),
                 tax_ids: refundItem.tax_ids.map((tax) => ["link", tax]),
                 refunded_orderline_id: originalLine, // CRITICAL: Link to original line
                 pack_lot_ids: originalLine?.pack_lot_ids?.map((packLot) => ["link", packLot]) || [],

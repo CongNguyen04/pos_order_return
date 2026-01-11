@@ -101,7 +101,14 @@ patch(RefundOptionsDialog.prototype, {
         } else {
             this.pos.pay();
         }
-    }
+    },
 
+    get isShowRefundApproval() {
+        return super.isShowRefundApproval
+    },
+
+    isRefund(){
+        return super.isRefund()
+    }
 
 })

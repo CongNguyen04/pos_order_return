@@ -3,25 +3,33 @@
 
     <t t-name="pos_realtime_notify.RefundOptionsDialogInherit" t-inherit='pos_order_return_v18.RefundOptionsDialog' t-inherit-mode='extension'>
         <xpath expr="//button[@t-on-click='onConfirmRefund']" position="replace">
-            <t t-if="isRequireRefundApproval()">
-                <button class="btn btn-primary" t-on-click='sendRefundApproved' t-att-disabled="selectedLinesCount === 0">
-                    <i class="fa fa-check me-1"/>
-                    Gửi yêu cầu hoàn tiền
+            <t t-if="!isShowRefundApproval">
+                <button class="btn btn-primary" t-on-click="onConfirmRefund" t-att-disabled="selectedLinesCount === 0">
+                    <i class="fa fa-check me-1"/>Confirm Refund
                 </button>
             </t>
-            <!-- Hiển thị trạng thái đang chờ -->
-            <t t-if="isRefundSend()">
-                <button class="btn btn-warning" disabled="disabled">
-                    <i class="fa fa-clock-o me-1"/>
-                    Đang chờ phê duyệt...
-                </button>
+            <t t-else="">
+                <t t-if="isRequireRefundApproval()">
+                    <button class="btn btn-primary" t-on-click='sendRefundApproved' t-att-disabled="selectedLinesCount === 0">
+                        <i class="fa fa-check me-1"/>
+                        Gửi yêu cầu hoàn tiền
+                    </button>
+                </t>
+                <!-- Hiển thị trạng thái đang chờ -->
+                <t t-if="isRefundSend()">
+                    <button class="btn btn-warning" disabled="disabled">
+                        <i class="fa fa-clock-o me-1"/>
+                        Đang chờ phê duyệt...
+                    </button>
+                </t>
+                <t t-if="isRefund()">
+                    <button class="btn btn-success" t-on-click="onConfirmRefund" t-att-disabled="selectedLinesCount === 0">
+                        <i class="fa fa-check me-1"/>
+                        Confirm Refund
+                    </button>
+                </t>
             </t>
-            <t t-if="isRefund()">
-                <button class="btn btn-success" t-on-click="onConfirmRefund" t-att-disabled="selectedLinesCount === 0">
-                    <i class="fa fa-check me-1"/>
-                    Confirm Refund
-                </button>
-            </t>
+            
         </xpath>
         <xpath expr="//div[@style='border-top: 1px solid #d8dadd;margin-left: -1rem;margin-right: -1rem;width: 103.4% !important;']" position="after">
             <t t-if="isRefundCancel()">

@@ -8,6 +8,7 @@ _logger = logging.getLogger(__name__)
 class PosNotification(models.Model):
     _name = "pos.notification"
     _description = "Thông báo từ POS"
+    _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "create_date DESC"
 
     name = fields.Char(string="Tiêu đề", required=True)
@@ -16,7 +17,18 @@ class PosNotification(models.Model):
     recipient_id = fields.Many2many("res.users", string="Gửi đến", required=True)
     pos_config_id = fields.Many2one("pos.config", string="Quầy")
     session_id = fields.Many2one("pos.session", string="Ca làm việc")
-    is_read = fields.Boolean(string="Đã đọc", default=False)
+    state = fields.Selection(
+        [
+            ("pending", "Chờ phê duyệt"),
+            ("approved", "Đã phê duyệt"),
+            ("rejected", "Đã từ chối"),
+        ],
+        default="pending",
+        string="Trạng thái xử lý",
+        tracking=True,
+        index=True,
+    )
+
     create_date = fields.Datetime(string="Thời gian", readonly=True)
     order_id = fields.Many2one(
         "pos.order",
@@ -67,7 +79,7 @@ class PosNotification(models.Model):
         )
 
     def action_mark_as_read(self):
-        self.write({"is_read": True})
+        return
 
     def action_send_reply(self):
         self.ensure_one()
@@ -109,7 +121,7 @@ class PosNotification(models.Model):
                         "title": "Thông báo !",
                         "message": "Đã xử lý xong !",
                         "pos_config_id": self.pos_config_id.id,
-                        "refund_cancel": True
+                        "refund_cancel": True,
                     },
                 )
             if self.order_id:

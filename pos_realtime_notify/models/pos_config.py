@@ -1,5 +1,8 @@
 from odoo import models, api, fields
 from odoo.osv import expression
+import logging
+
+_logger = logging.getLogger(__name__)
 
 
 class PosConfig(models.Model):
@@ -11,32 +14,7 @@ class PosConfig(models.Model):
     )
 
     @api.model
-    def search_read(
-        self, domain=None, fields=None, offset=0, limit=None, order=None, load=True
-    ):
-        if self.env.context.get("from_pos_dashboard") or not self.env.context.get(
-            "allowed_company_ids"
-        ):
-            if (
-                not self.env.user.has_group("base.group_system")
-                and self.env.user.pos_config_ids
-            ):
-                domain = expression.AND(
-                    [domain or [], [("id", "in", self.env.user.pos_config_ids.ids)]]
-                )
-        return super().search_read(
-            domain=domain,
-            fields=fields,
-            offset=offset,
-            limit=limit,
-            order=order,
-            load=load,
-        )
-
-    @api.model
-    def read_group(
-        self, domain, fields, groupby, offset=0, limit=None, orderby=False, lazy=True
-    ):
+    def web_search_read(self, domain=None, specification=None, offset=0, limit=None, order=None, count_limit=None):
         if (
             not self.env.user.has_group("base.group_system")
             and self.env.user.pos_config_ids
@@ -44,15 +22,8 @@ class PosConfig(models.Model):
             domain = expression.AND(
                 [domain or [], [("id", "in", self.env.user.pos_config_ids.ids)]]
             )
-        return super().read_group(
-            domain,
-            fields,
-            groupby,
-            offset=offset,
-            limit=limit,
-            orderby=orderby,
-            lazy=lazy,
-        )
+        
+        return super().web_search_read(domain, specification, offset, limit, order, count_limit)
 
     def send_pos_alert(self, title, message, order_id):
 

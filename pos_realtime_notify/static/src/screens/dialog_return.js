@@ -28,6 +28,16 @@ patch(RefundOptionsDialog.prototype, {
         super.onCheckDisabledInput(line)
     },
 
+    get isShowRefundApproval() {
+        const order = this.props?.order
+        const config_id = order?.config_id
+        const require_refund_approval = config_id?.require_refund_approval
+        if (require_refund_approval) {
+            return true
+        }
+        return false
+    },
+
     isRequireRefundApproval() {
         const order = this.props?.order
         const config_id = order?.config_id

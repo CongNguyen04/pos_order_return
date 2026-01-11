@@ -1,72 +1,177 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <!-- List View với custom js_class -->
     <record id="view_pos_notification_list" model="ir.ui.view">
         <field name="name">pos.notification.list</field>
         <field name="model">pos.notification</field>
         <field name="arch" type="xml">
-            <!-- Thêm js_class để sử dụng custom controller -->
-            <list js_class="pos_notification_list" decoration-danger="not is_read" default_order="create_date DESC">
-                <field name="create_date"/>
-                <field name="name"/>
-                <field name="sender_id"/>
-                <field name="pos_config_id"/>
-                <field name="message"/>
-                <field name="is_read" widget="boolean"/>
+            <list string="Thông báo từ POS" js_class="pos_notification_list" decoration-danger="not state" decoration-muted="state" default_order="create_date desc" sample="1">
+                <header>
+                    <button name="action_mark_as_read" type="object" string="Đánh dấu đã đọc" groups="pos_realtime_notify.group_pos_notification_manager"/>
+                </header>
+                <field name="state" column_invisible="1"/>
+                <field name="create_date" string="Thời gian" widget="relative"/>
+                <field name="name" string="Tiêu đề"/>
+                <field name="sender_id" widget="many2one_avatar_user"/>
+                <field name="pos_config_id" optional="show"/>
+                <field name="order_id" optional="hide" widget="reference"/>
+                <field name="message" string="Nội dung" optional="show"/>
+                <field name="recipient_id" widget="many2many_tags_avatar" optional="hide"/>
             </list>
         </field>
     </record>
 
-    <!-- Form View (optional - để xem chi tiết) -->
     <record id="view_pos_notification_form" model="ir.ui.view">
         <field name="name">pos.notification.form</field>
         <field name="model">pos.notification</field>
         <field name="arch" type="xml">
-            <form>
+            <form string="Chi tiết thông báo">
                 <header groups="pos_realtime_notify.group_pos_notification_manager">
-                    <!-- Nút Gửi phản hồi chi tiết -->
-                    <button name="action_send_reply" string="Cho phép hoàn" type="object" class="btn-primary"  />
-                    <button name="action_send_reply_not" string="Không cho phép hoàn" type="object" class="btn-danger"  />
+                    <button name="action_send_reply" string="Phê duyệt hoàn tiền" type="object" class="oe_highlight" confirm="Bạn có chắc chắn muốn phê duyệt yêu cầu hoàn tiền này?"/>
+                    <button name="action_send_reply_not" string="Từ chối hoàn tiền" type="object" confirm="Bạn có chắc chắn muốn từ chối yêu cầu hoàn tiền này?"/>
+                    <button name="action_mark_as_read" string="Đánh dấu đã đọc" type="object"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved,rejected"/>
                 </header>
                 <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Tiêu đề"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Yêu cầu hoàn tiền"/>
+                        </h1>
+                    </div>
+
                     <group>
-                        <group>
-                            <field name="name"/>
-                            <field name="sender_id"/>
-                            <field name="recipient_id"/>
+                        <group string="Thông tin người gửi">
+                            <field name="sender_id" widget="many2one_avatar_user"/>
+                            <field name="create_date" readonly="1"/>
                         </group>
-                        <group>
-                            <field name="pos_config_id"/>
-                            <field name="session_id"/>
-                            <field name="order_id"/>
-                            <field name="is_read"/>
-                            <field name="create_date"/>
+                        <group string="Thông tin điểm bán">
+                            <field name="pos_config_id" readonly="1"/>
+                            <field name="session_id" readonly="1" context="{'default_config_id': pos_config_id}"/>
+                            <field name="order_id" readonly="1" context="{'default_session_id': session_id}"/>
                         </group>
                     </group>
-                    <group>
-                        <field name="message" widget="text"/>
+
+                    <group string="Nội dung thông báo">
+                        <field name="message" widget="text" nolabel="1" placeholder="Nội dung thông báo từ thu ngân..."/>
+                    </group>
+
+                    <group string="Người nhận">
+                        <field name="recipient_id" widget="many2many_tags_avatar" nolabel="1" placeholder="Gửi đến..."/>
                     </group>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>
 
-    <!-- Action -->
+    <record id="view_pos_notification_kanban" model="ir.ui.view">
+        <field name="name">pos.notification.kanban</field>
+        <field name="model">pos.notification</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" sample="1" default_order="create_date desc">
+                <field name="name"/>
+                <field name="sender_id"/>
+                <field name="create_date"/>
+                <field name="state"/>
+                <field name="message"/>
+                <field name="pos_config_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="name"/>
+                                    </strong>
+                                    <div class="o_kanban_record_subtitle">
+                                        <field name="sender_id" widget="many2one_avatar_user"/>
+                                        <span class="ms-1">-</span>
+                                        <field name="create_date" widget="relative"/>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_top_right">
+                                    <!-- BUSINESS STATE -->
+                                    <span t-if="record.state.raw_value == 'pending'" class="badge text-bg-warning">
+                                        Chờ duyệt
+                                    </span>
+
+                                    <span t-if="record.state.raw_value == 'approved'" class="badge text-bg-success">
+                                        Đã duyệt
+                                    </span>
+
+                                    <span t-if="record.state.raw_value == 'rejected'" class="badge text-bg-secondary">
+                                        Đã từ chối
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <field name="message"/>
+                            </div>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_left">
+                                    <field name="pos_config_id"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_pos_notification_search" model="ir.ui.view">
+        <field name="name">pos.notification.search</field>
+        <field name="model">pos.notification</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm thông báo">
+                <field name="name" string="Tiêu đề/Nội dung" filter_domain="['|', ('name', 'ilike', self), ('message', 'ilike', self)]"/>
+                <field name="sender_id"/>
+                <field name="pos_config_id"/>
+                <field name="order_id"/>
+
+                <!-- <filter string="Chưa đọc" name="unread" domain="[('is_read', '=', False)]"/>
+                <filter string="Đã đọc" name="read" domain="[('is_read', '=', True)]"/> -->
+
+                <separator/>
+                <filter string="Hôm nay" name="today" domain="[('create_date', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))]"/>
+                <filter string="7 ngày qua" name="last_week" domain="[('create_date', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter string="30 ngày qua" name="last_month" domain="[('create_date', '&gt;=', (context_today() - datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+
+                <separator/>
+                <filter string="Có đơn hàng" name="with_order" domain="[('order_id', '!=', False)]"/>
+
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Điểm bán" name="group_pos" context="{'group_by': 'pos_config_id'}"/>
+                    <filter string="Người gửi" name="group_sender" context="{'group_by': 'sender_id'}"/>
+                    <filter string="Ngày tạo" name="group_date" context="{'group_by': 'create_date:day'}"/>
+                </group>
+
+                <searchpanel>
+                    <field name="pos_config_id" icon="fa-desktop" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action với context mặc định -->
     <record id="action_pos_notification" model="ir.actions.act_window">
         <field name="name">Thông báo từ POS</field>
         <field name="res_model">pos.notification</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_unread': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Chưa có thông báo nào!
             </p>
             <p>
-                Đây là nơi bạn nhận được các thông báo khẩn từ thu ngân.
-                Danh sách sẽ tự động cập nhật khi có thông báo mới.
+                Đây là nơi bạn nhận được các yêu cầu phê duyệt từ thu ngân POS.
+            </p>
+            <p>
+                Các thông báo sẽ tự động cập nhật real-time khi có yêu cầu mới.
             </p>
         </field>
     </record>
 
     <!-- Menu -->
-    <menuitem groups="group_pos_notification_manager,group_pos_notification_user" id="menu_pos_notifications" name="Thông báo từ POS" parent="point_of_sale.menu_point_root" action="action_pos_notification" sequence="1000"/>
+    <menuitem id="menu_pos_notifications" name="Thông báo POS" parent="point_of_sale.menu_point_root" action="action_pos_notification" sequence="5" groups="group_pos_notification_manager,group_pos_notification_user"/>
 </odoo>

@@ -3,10 +3,19 @@
 
     <t t-name="pos_order_return_v18_exchange_enhancement.RefundOptionsDialog" t-inherit='pos_order_return_v18.RefundOptionsDialog' t-inherit-mode='extension'>
         <xpath expr="//button[@t-att-disabled='selectedLinesCount === 0']" position="after">
-            <t t-if="enableButtonExchange">
-                <button class="btn btn-primary" t-on-click="onConfirmExchange" t-att-disabled="selectedLinesCount === 0">
-                    <i class="fa fa-exchange me-1"/> Exchange
-                </button>
+            <t t-if="isShowRefundApproval">
+                <t t-if="enableButtonExchange and isRefund()">
+                    <button class="btn btn-primary" t-on-click="onConfirmExchange" t-att-disabled="selectedLinesCount === 0">
+                        <i class="fa fa-exchange me-1"/> Exchange
+                    </button>       
+                </t>
+            </t>
+            <t t-else="">
+                <t t-if="enableButtonExchange">
+                    <button class="btn btn-primary" t-on-click="onConfirmExchange" t-att-disabled="selectedLinesCount === 0">
+                        <i class="fa fa-exchange me-1"/> Exchange
+                    </button>       
+                </t>
             </t>
         </xpath>
     </t>

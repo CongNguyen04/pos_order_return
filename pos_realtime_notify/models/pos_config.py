@@ -26,7 +26,7 @@ class PosConfig(models.Model):
         
         return super().web_search_read(domain, specification, offset, limit, order, count_limit)
 
-    def send_pos_alert(self, title, message, order_id, employee_id):
+    def send_pos_alert(self, title, message, order_id, employee_id, order_line_ids):
         try:
             # Tìm user_id từ employee
             user_ids = []
@@ -66,6 +66,7 @@ class PosConfig(models.Model):
                         "recipient_id": list_user_ids,
                         "pos_config_id": self.id,
                         "order_id": order_id,
+                        "order_line_ids": order_line_ids,
                         "session_id": self.env["pos.session"]
                         .search(
                             [("config_id", "=", self.id), ("state", "=", "opened")], limit=1

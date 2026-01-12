@@ -35,6 +35,7 @@ class PosNotification(models.Model):
         "pos.order",
         string="Đơn hàng",
     )
+    order_line_ids = fields.One2many("pos.order.line", "notification_id", string="Dòng sản phẩm")
 
     @api.model
     def _search(self, domain, offset=0, limit=None, order=None):

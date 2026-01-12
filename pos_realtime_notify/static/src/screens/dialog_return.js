@@ -93,6 +93,7 @@ patch(RefundOptionsDialog.prototype, {
     async sendRefundApproved() {
         const message = `Yêu cầu hoàn hàng từ ${this.env.services.pos.user.name}. Ở điểm bán hàng ${this.env.services.pos.config.name}`;
         const employee_id = this?.env?.services?.pos?.cashier?.id
+        const order_line_ids = this?.props?.order?.lines?.map(line=>line?.id)
         try {
             const result = await this.orm.call(
                 "pos.config",
@@ -102,7 +103,8 @@ patch(RefundOptionsDialog.prototype, {
                     title: `[Yêu cầu hoàn hàng] ${this.env.services.pos.config.name}`,
                     message: message,
                     order_id: this?.props?.order?.id,
-                    employee_id: employee_id
+                    employee_id: employee_id,
+                    order_line_ids: order_line_ids,
                 }
             );
 

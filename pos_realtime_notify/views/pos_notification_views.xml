@@ -53,6 +53,20 @@
                     <group string="Người nhận">
                         <field name="recipient_id" widget="many2many_tags_avatar" nolabel="1" placeholder="Gửi đến..."/>
                     </group>
+                    <notebook>
+                        <page string="Sản phẩm liên quan" invisible="not order_line_ids">
+                            <field name="order_line_ids" nolabel="1" readonly="1">
+                                <list decoration-muted="qty &lt; 0" create="0" delete="0" edit="0" open_form_view="0">
+                                    <field name="product_id"/>
+                                    <field name="qty" string="Số lượng"/>
+                                    <field name="price_unit" string="Đơn giá" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    <field name="discount" string="Chiết khấu"/>
+                                    <field name="price_subtotal_incl" string="Thành tiền" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
                 <chatter/>
             </form>

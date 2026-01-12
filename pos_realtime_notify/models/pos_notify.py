@@ -13,7 +13,8 @@ class PosNotification(models.Model):
 
     name = fields.Char(string="Tiêu đề", required=True)
     message = fields.Text(string="Nội dung", required=True)
-    sender_id = fields.Many2one("res.users", string="Từ thu ngân", required=True)
+    sender_user_id = fields.Many2one("res.users", string="Từ người dùng", required=True)
+    sender_employees_id = fields.Many2one("hr.employee", string="Từ thu ngân")
     recipient_id = fields.Many2many("res.users", string="Gửi đến", required=True)
     pos_config_id = fields.Many2one("pos.config", string="Quầy")
     session_id = fields.Many2one("pos.session", string="Ca làm việc")

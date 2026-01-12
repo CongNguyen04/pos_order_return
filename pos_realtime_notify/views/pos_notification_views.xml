@@ -26,8 +26,8 @@
         <field name="arch" type="xml">
             <form string="Chi tiết thông báo">
                 <header groups="pos_realtime_notify.group_pos_notification_manager">
-                    <button name="action_send_reply" string="Phê duyệt hoàn tiền" type="object" class="oe_highlight" confirm="Bạn có chắc chắn muốn phê duyệt yêu cầu hoàn tiền này?"/>
-                    <button name="action_send_reply_not" string="Từ chối hoàn tiền" type="object" confirm="Bạn có chắc chắn muốn từ chối yêu cầu hoàn tiền này?"/>
+                    <button invisible="state == 'approved' or state == 'rejected'" name="action_send_reply" string="Phê duyệt hoàn tiền" type="object" class="oe_highlight" confirm="Bạn có chắc chắn muốn phê duyệt yêu cầu hoàn tiền này?"/>
+                    <button invisible="state == 'approved' or state == 'rejected'" name="action_send_reply_not" string="Từ chối hoàn tiền" type="object" confirm="Bạn có chắc chắn muốn từ chối yêu cầu hoàn tiền này?"/>
                     <field name="state" widget="statusbar" statusbar_visible="pending,approved,rejected"/>
                 </header>
                 <sheet>

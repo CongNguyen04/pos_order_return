@@ -1,5 +1,6 @@
 from odoo import models, fields, api
 from odoo.osv import expression
+from odoo.exceptions import UserError, ValidationError
 import logging
 
 _logger = logging.getLogger(__name__)
@@ -35,7 +36,9 @@ class PosNotification(models.Model):
         "pos.order",
         string="Đơn hàng",
     )
-    order_line_ids = fields.One2many("pos.order.line", "notification_id", string="Dòng sản phẩm")
+    order_line_ids = fields.One2many(
+        "pos.order.line", "notification_id", string="Dòng sản phẩm"
+    )
 
     @api.model
     def _search(self, domain, offset=0, limit=None, order=None):
@@ -84,49 +87,57 @@ class PosNotification(models.Model):
         return
 
     def action_send_reply(self):
-        self.ensure_one()
-        active_session = self.env["pos.session"].search(
-            [("config_id", "=", self.pos_config_id.id), ("state", "=", "opened")],
-            limit=1,
-        )
+        try:
+            self.ensure_one()
+            active_session = self.env["pos.session"].search(
+                [("config_id", "=", self.pos_config_id.id), ("state", "=", "opened")],
+                limit=1,
+            )
 
-        channel_pos = f"reply_pos_{self.pos_config_id.id}"
-        if active_session and self:
-            for notify in self:
-                notify.recipient_id._bus_send(
-                    channel_pos,
-                    {
-                        "title": "Thông báo !",
-                        "message": "Đã xử lý xong !",
-                        "pos_config_id": self.pos_config_id.id,
-                        "refund_approved": True,
-                    },
-                )
-            if self.order_id:
-                self.order_id.write({"refund_approved": True})
-        else:
-            _logger.warning(f"No active session for POS {self.pos_config_id.name}")
+            channel_pos = f"reply_pos_{self.pos_config_id.id}"
+            if active_session and self:
+                for notify in self:
+                    notify.recipient_id._bus_send(
+                        channel_pos,
+                        {
+                            "title": "Thông báo !",
+                            "message": "Đã xử lý xong !",
+                            "pos_config_id": self.pos_config_id.id,
+                            "refund_approved": True,
+                        },
+                    )
+                if self.order_id:
+                    self.order_id.write({"refund_approved": True})
+            else:
+                _logger.warning(f"No active session for POS {self.pos_config_id.name}")
+            self.write({"state": "approved"})
+        except Exception as e:
+            raise UserError(f"Error send reply {e}")
 
     def action_send_reply_not(self):
-        self.ensure_one()
-        active_session = self.env["pos.session"].search(
-            [("config_id", "=", self.pos_config_id.id), ("state", "=", "opened")],
-            limit=1,
-        )
+        try:
+            self.ensure_one()
+            active_session = self.env["pos.session"].search(
+                [("config_id", "=", self.pos_config_id.id), ("state", "=", "opened")],
+                limit=1,
+            )
 
-        channel_pos = f"reply_pos_{self.pos_config_id.id}"
-        if active_session and self:
-            for notify in self:
-                notify.recipient_id._bus_send(
-                    channel_pos,
-                    {
-                        "title": "Thông báo !",
-                        "message": "Đã xử lý xong !",
-                        "pos_config_id": self.pos_config_id.id,
-                        "refund_cancel": True,
-                    },
-                )
-            if self.order_id:
-                self.order_id.write({"refund_cancel": True})
-        else:
-            _logger.warning(f"No active session for POS {self.pos_config_id.name}")
+            channel_pos = f"reply_pos_{self.pos_config_id.id}"
+            if active_session and self:
+                for notify in self:
+                    notify.recipient_id._bus_send(
+                        channel_pos,
+                        {
+                            "title": "Thông báo !",
+                            "message": "Đã xử lý xong !",
+                            "pos_config_id": self.pos_config_id.id,
+                            "refund_cancel": True,
+                        },
+                    )
+                if self.order_id:
+                    self.order_id.write({"refund_cancel": True})
+            else:
+                _logger.warning(f"No active session for POS {self.pos_config_id.name}")
+            self.write({"state": "rejected"})
+        except Exception as e:
+            raise UserError(f"Error send reply {e}")

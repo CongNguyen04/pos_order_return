@@ -1,6 +1,7 @@
 from odoo import models, fields, api
 from odoo.osv import expression
 from odoo.exceptions import UserError, ValidationError
+from odoo.http import request
 import logging
 
 _logger = logging.getLogger(__name__)
@@ -97,7 +98,7 @@ class PosNotification(models.Model):
             channel_pos = f"reply_pos_{self.pos_config_id.id}"
             if active_session and self:
                 for notify in self:
-                    notify.recipient_id._bus_send(
+                    notify.sender_user_id._bus_send(
                         channel_pos,
                         {
                             "title": "Thông báo !",

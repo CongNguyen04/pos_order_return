@@ -21,6 +21,8 @@ class PosOrder(models.Model):
         default=False,
     )
     reject_reason = fields.Char(string="Lý do từ chối", readonly=True, tracking=True)
+    user_approve = fields.Many2one("res.users", string="Người phê duyệt",index=True)
+    user_reject = fields.Many2one("res.users", string="Người không phê duyệt",index=True)
 
     @api.model
     def _search(self, domain, offset=0, limit=None, order=None):

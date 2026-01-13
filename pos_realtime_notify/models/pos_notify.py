@@ -109,7 +109,12 @@ class PosNotification(models.Model):
                         },
                     )
                 if self.order_id:
-                    self.order_id.write({"refund_approved": True})
+                    self.order_id.write(
+                        {
+                            "refund_approved": True,
+                            "user_approve": self.env.user
+                        }
+                    )
             else:
                 _logger.warning(f"No active session for POS {self.pos_config_id.name}")
             self.write({"state": "approved"})
@@ -139,7 +144,11 @@ class PosNotification(models.Model):
                     )
                 if self.order_id:
                     self.order_id.write(
-                        {"refund_cancel": True, "reject_reason": reason}
+                        {
+                            "refund_cancel": True,
+                            "reject_reason": reason,
+                            "user_reject": self.env.user,
+                        }
                     )
             else:
                 _logger.warning(f"No active session for POS {self.pos_config_id.name}")

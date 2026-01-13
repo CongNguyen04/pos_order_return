@@ -20,6 +20,7 @@
         "views/pos_notification_views.xml",
         "views/res_users_views.xml",
         "views/pos_config_view.xml",
+        "views/pos_order_view.xml",
         "wizard/refund_reply_wizard.xml",
     ],
     "installable": True,

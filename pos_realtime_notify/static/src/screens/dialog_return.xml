@@ -5,7 +5,8 @@
         <xpath expr="//button[@t-on-click='onConfirmRefund']" position="replace">
             <t t-if="!isShowRefundApproval">
                 <button class="btn btn-primary" t-on-click="onConfirmRefund" t-att-disabled="selectedLinesCount === 0">
-                    <i class="fa fa-check me-1"/>Confirm Refund
+                    <i class="fa fa-check me-1"/>
+                    Confirm Refund
                 </button>
             </t>
             <t t-else="">
@@ -23,19 +24,34 @@
                     </button>
                 </t>
                 <t t-if="isRefund()">
-                    <button class="btn btn-success" t-on-click="onConfirmRefund" t-att-disabled="selectedLinesCount === 0">
+                    <button class="btn btn-primary" t-on-click="onConfirmRefund" t-att-disabled="selectedLinesCount === 0">
                         <i class="fa fa-check me-1"/>
                         Confirm Refund
                     </button>
                 </t>
             </t>
-            
         </xpath>
         <xpath expr="//div[@style='border-top: 1px solid #d8dadd;margin-left: -1rem;margin-right: -1rem;width: 103.4% !important;']" position="after">
             <t t-if="isRefundCancel()">
                 <div class="">
-                    <p class="text-danger m-0">
-                    Yêu cầu hoàn hàng của bạn không được phê duyệt
+                    <p class="text-warning m-0">
+                        Yêu cầu hoàn hàng của bạn không được phê duyệt
+                    </p>
+                    <p class="text-warning m-0">
+                        Lý do: 
+                        <t t-if="message_reject_reason">
+                            <span t-esc="message_reject_reason"/>
+                        </t>
+                        <t t-else="">
+                            <span t-esc="refundState.rejectReason"/>
+                        </t>
+                    </p>
+                </div>
+            </t>
+            <t t-if="message_approved_reason">
+                <div class="">
+                    <p class="text-success m-0">
+                        Yêu cầu hoàn hàng của bạn đã được phê duyệt
                     </p>
                 </div>
             </t>

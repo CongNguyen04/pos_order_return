@@ -3,6 +3,7 @@ import { patch } from "@web/core/utils/patch";
 import { RefundOptionsDialog } from "@pos_order_return_v18/screen/dialog_return/dialog_return";
 import { useService } from '@web/core/utils/hooks';
 import { _t } from '@web/core/l10n/translation';
+import { useState } from '@odoo/owl';
 
 patch(RefundOptionsDialog.prototype, {
     setup() {
@@ -13,6 +14,9 @@ patch(RefundOptionsDialog.prototype, {
         this.busService = useService('bus_service')
         const currenPosId = this.props.order.config_id.id
         const channelPos = `reply_pos_${currenPosId}`
+        this.refundState = useState({
+            rejectReason: this.props.order?.reject_reason || "",
+        });
         this.busService.subscribe(channelPos, (payload) => {
             console.log('payload', payload);
             this.handleApprovalReceived(payload)
@@ -25,7 +29,7 @@ patch(RefundOptionsDialog.prototype, {
         if (refund_cancel) {
             return true
         }
-        super.onCheckDisabledInput(line)
+        return super.onCheckDisabledInput(line)
     },
 
     get isShowRefundApproval() {
@@ -90,10 +94,25 @@ patch(RefundOptionsDialog.prototype, {
         return false
     },
 
+    get message_reject_reason() {
+        const order = this.props?.order
+        const messages = order?.reject_reason
+        return messages || ""
+    },
+
+    get message_approved_reason() {
+        const order = this.props?.order
+        const refund_approved = order?.refund_approved
+        if (refund_approved) {
+            return true
+        }
+        return false
+    },
+
     async sendRefundApproved() {
         const message = `Yêu cầu hoàn hàng từ ${this.env.services.pos.user.name}. Ở điểm bán hàng ${this.env.services.pos.config.name}`;
         const employee_id = this?.env?.services?.pos?.cashier?.id
-        const order_line_ids = this?.props?.order?.lines?.map(line=>line?.id)
+        const order_line_ids = this?.props?.order?.lines?.map(line => line?.id)
         try {
             const result = await this.orm.call(
                 "pos.config",
@@ -126,6 +145,7 @@ patch(RefundOptionsDialog.prototype, {
             this.props.order.refund_approved = payload.refund_approved
         } else if (payload.refund_cancel) {
             this.props.order.refund_cancel = payload.refund_cancel
+            this.refundState.rejectReason = payload.reason
         }
         console.log("Yêu cầu hoàn tiền đã được phê duyệt!");
     },

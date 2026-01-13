@@ -40,6 +40,7 @@ class PosNotification(models.Model):
     order_line_ids = fields.One2many(
         "pos.order.line", "notification_id", string="Dòng sản phẩm"
     )
+    reject_reason = fields.Char(string="Lý do từ chối", readonly=True, tracking=True)
 
     @api.model
     def _search(self, domain, offset=0, limit=None, order=None):
@@ -115,7 +116,7 @@ class PosNotification(models.Model):
         except Exception as e:
             raise UserError(f"Error send reply {e}")
 
-    def action_send_reply_not(self):
+    def action_send_reply_not(self, reason: str):
         try:
             self.ensure_one()
             active_session = self.env["pos.session"].search(
@@ -126,19 +127,34 @@ class PosNotification(models.Model):
             channel_pos = f"reply_pos_{self.pos_config_id.id}"
             if active_session and self:
                 for notify in self:
-                    notify.recipient_id._bus_send(
+                    notify.sender_user_id._bus_send(
                         channel_pos,
                         {
                             "title": "Thông báo !",
                             "message": "Đã xử lý xong !",
                             "pos_config_id": self.pos_config_id.id,
                             "refund_cancel": True,
+                            "reason": reason or "",
                         },
                     )
                 if self.order_id:
-                    self.order_id.write({"refund_cancel": True})
+                    self.order_id.write(
+                        {"refund_cancel": True, "reject_reason": reason}
+                    )
             else:
                 _logger.warning(f"No active session for POS {self.pos_config_id.name}")
-            self.write({"state": "rejected"})
+            self.write({"state": "rejected", "reject_reason": reason})
         except Exception as e:
             raise UserError(f"Error send reply {e}")
+
+    def action_send_reply_not_v2(self):
+        return {
+            "name": "Settle Debt Payment",
+            "type": "ir.actions.act_window",
+            "res_model": "refund.reply.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_notification_id": self.id,
+            },
+        }

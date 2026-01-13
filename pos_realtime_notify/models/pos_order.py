@@ -20,6 +20,7 @@ class PosOrder(models.Model):
         help="Indicates the refund request has been sent and the order can be refunded.",
         default=False,
     )
+    reject_reason = fields.Char(string="Lý do từ chối", readonly=True, tracking=True)
 
     @api.model
     def _search(self, domain, offset=0, limit=None, order=None):

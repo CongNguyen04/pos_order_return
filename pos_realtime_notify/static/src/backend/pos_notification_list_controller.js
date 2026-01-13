@@ -4,7 +4,7 @@ import { registry } from "@web/core/registry";
 import { listView } from "@web/views/list/list_view";
 import { ListController } from "@web/views/list/list_controller";
 import { useService } from "@web/core/utils/hooks";
-import { onWillDestroy, onWillStart, onWillUnmount } from '@odoo/owl';
+import { onWillUnmount } from '@odoo/owl';
 
 export class PosNotificationListController extends ListController {
     setup() {
@@ -17,37 +17,22 @@ export class PosNotificationListController extends ListController {
 
         this.isMounted = true;
 
-        // Odoo 18 cách mới: Dùng subscribe thay vì addEventListener
         this.busService.subscribe("pos_alert", (payload) => {
-            // Chỉ xử lý nếu component còn mounted
             if (this.isMounted) {
                 console.log("Received pos_alert:", payload);
                 this._onPosAlert(payload);
             }
         });
 
-        // Start bus service
         this.busService.start();
 
-        // Cleanup khi component bị destroy
         onWillUnmount(() => {
-            console.log("PosNotificationListController unmounting - cleaning up");
+            console.log("PosNotificationListController unmounting");
             this.isMounted = false;
-            
-            // Unsubscribe khỏi bus service
-            if (this.subscription) {
-                // Trong Odoo 18, unsubscribe có thể là:
-                this.busService.unsubscribe(this.subscription);
-                // hoặc không có method unsubscribe thì chỉ cần set flag
-            }
         });
     }
 
-    /**
-     * Xử lý khi nhận được pos alert từ bus
-    */
-    _onPosAlert(payload) {
-        // Double check component vẫn còn active
+    async _onPosAlert(payload) {
         if (!this.isMounted) {
             return;
         }
@@ -55,25 +40,36 @@ export class PosNotificationListController extends ListController {
         try {
             console.log("Processing alert:", payload);
             
-            // Hiển thị notification popup
+            // Hiển thị notification
             this.notification.add(payload.message, {
                 title: payload.title,
                 type: "warning",
                 sticky: false,
             });
             
-            // Tự động reload list để hiển thị record mới
-            // Wrap trong try-catch để tránh lỗi nếu model đã destroy
-            if (this.model && this.model.root && this.model.root.load) {
-                this.model.root.load();
+            // Reload bằng cách trigger search lại
+            // Cách này Odoo sẽ tự động handle nocontent
+            if (this.env.searchModel) {
+                await this.env.searchModel.search();
+            } else {
+                // Fallback: reload model trực tiếp
+                await this.model.root.load();
             }
+            
         } catch (error) {
             console.error("Error processing pos_alert:", error);
+            // Fallback: try basic reload
+            try {
+                if (this.model && this.model.root) {
+                    await this.model.root.load();
+                }
+            } catch (e) {
+                console.error("Fallback reload also failed:", e);
+            }
         }
     }
 }
 
-// Đăng ký view mới
 export const posNotificationListView = {
     ...listView,
     Controller: PosNotificationListController,

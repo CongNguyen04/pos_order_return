@@ -21,6 +21,7 @@
         "views/res_users_views.xml",
         "views/pos_config_view.xml",
         "views/pos_order_view.xml",
+        "views/res_config_setting.xml",
         "wizard/refund_reply_wizard.xml",
     ],
     "installable": True,

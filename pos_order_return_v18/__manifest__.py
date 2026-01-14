@@ -23,6 +23,7 @@
         "views/views.xml",
         "views/templates.xml",
         "views/res_config_setting_view.xml",
+        "views/pos_config_view.xml",
     ],
     "assets": {
         "point_of_sale._assets_pos": [

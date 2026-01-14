@@ -6,7 +6,11 @@
         <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//block[@id='restaurant_section']" position="after">
-                <block title="Config Return Order in POS" id="config_return_pos"></block>
+                <block title="Config Return Order in POS" id="config_return_pos">
+                    <setting id="is_enabled_refund" string="Enabled refund in POS" help="If enabled, this POS enabled refund new in POS">
+                        <field name="is_enabled_refund" />
+                    </setting>
+                </block>
             </xpath>
         </field>
     </record>

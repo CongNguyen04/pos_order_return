@@ -17,7 +17,7 @@ Module phù hợp cho các mô hình bán lẻ muốn kiểm soát chặt việc
 """,
     "author": "Connecta",
     "website": "https://connecta.vn",
-    "category": "Point of Sale",
+    "category": "POS Order Return/Block Discount Loyalty",
     "version": "18.0.1.0.0",
     "depends": [
         "base",

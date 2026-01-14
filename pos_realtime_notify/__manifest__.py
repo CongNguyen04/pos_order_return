@@ -1,7 +1,7 @@
 {
     "name": "POS Realtime Notification System",
     "version": "18.0.1.0.0",
-    "category": "Point of Sale",
+    "category": "POS Order Return/Realtime Notification System",
     "summary": "Realtime notifications in POS + mass send from backend",
     "author": "Connecta",
     "website": "https://connecta.vn",

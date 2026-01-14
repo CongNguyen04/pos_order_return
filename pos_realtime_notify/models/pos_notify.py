@@ -53,7 +53,7 @@ class PosNotification(models.Model):
                     [domain or [], [("pos_config_id", "in", pos_ids)]]
                 )
             else:
-                domain = expression.AND([domain or [], [("id", "=", 0)]])
+                domain = expression.AND([domain or [], []])
         elif user.has_group("base.group_system"):
             domain = expression.AND([domain or []])
 

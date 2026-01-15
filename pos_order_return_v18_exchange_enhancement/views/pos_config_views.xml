@@ -8,10 +8,10 @@
         <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//setting[@id='other_devices']" position="after">
-                <setting id="enable_exchange_pos" string="Enable POS Exchange" help="If enabled, this POS allows product exchanges.">
+                <setting id="enable_exchange_pos" string="Enable Product Exchange" help="If enabled, this POS allows product exchanges.">
                     <field name="enable_exchange_pos"/>
                 </setting>
-                <setting id="exchange_allow_equal_or_higher" string="Allow Exchange with Equal or Higher Price" help="If enabled, this POS allows Exchange with Equal or Higher Price" invisible="not enable_exchange_pos">
+                <setting id="exchange_allow_equal_or_higher" string="Allow Exchange Only with Equal or Higher Priced Products" help="If enabled, this POS allows Exchange with Equal or Higher Price" invisible="not enable_exchange_pos">
                     <field name="exchange_allow_equal_or_higher" invisible='enable_exchange_pos == False'/>
                 </setting>
             </xpath>

@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//setting[2]" position="after">
-                <setting id="is_enabled_refund" string="Enabled refund in POS" help="If enabled, this POS enabled refund new in POS">
+                <setting id="is_enabled_refund" string="Enable POS Refunds" help="If enabled, this POS enabled refund new in POS">
                     <field name="is_enabled_refund" />
                 </setting>
             </xpath>

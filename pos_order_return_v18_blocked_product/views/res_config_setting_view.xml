@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="pos_order_return_v18.res_config_settings_view_form_inherit_"/>
         <field name="arch" type="xml">
             <xpath expr="//block[@id='config_return_pos']" position="inside">
-                <setting string="Blocked product" help="Blocked product return order in POS">
+                <setting string="Non-Returnable Products" help="Non-Returnable Products return order in POS">
                     <field name="blocked_product_return_order_in_pos" widget="many2many_tags" placeholder="Select product blocked return order in POS"/>
                 </setting>
             </xpath>

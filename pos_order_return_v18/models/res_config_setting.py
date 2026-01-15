@@ -10,7 +10,7 @@ class ResConfigSetting(models.TransientModel):
     is_enabled_refund = fields.Boolean(
         related="company_id.is_enabled_refund",
         readonly=False,
-        string="Enabled refund in POS",
+        string="Enable POS Refunds",
         index=True,
     )
 

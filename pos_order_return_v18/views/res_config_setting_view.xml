@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
             <xpath expr="//block[@id='restaurant_section']" position="after">
                 <block title="Config Return Order in POS" id="config_return_pos">
-                    <setting id="is_enabled_refund" string="Enabled refund in POS" help="If enabled, this POS enabled refund new in POS">
+                    <setting id="is_enabled_refund" string="Enable POS Refunds" help="If enabled, this POS enabled refund new in POS">
                         <field name="is_enabled_refund" />
                     </setting>
                 </block>

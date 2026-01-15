@@ -10,28 +10,24 @@ class LoyaltyProgram(models.Model):
         index=True,
     )
     is_blocked_product_return_in_pos = fields.Boolean(
-        string="Chặn sản phẩm",
+        string="Prevent Return of Promoted Lines",
         default=False,
         index=True,
-        help="Chặn sản phẩm không hoàn trên POS",
     )
     is_blocked_order_return_in_pos = fields.Boolean(
-        string="Chặn đơn hàng",
+        string="Prevent Return of Orders with Promotions",
         default=False,
         index=True,
-        help="Chặn đơn hàng không hoàn trên POS",
     )
     is_blocked_product_reward = fields.Boolean(
-        string="Chặn sản phẩm tặng",
+        string="Prevent Return of Gifted Products",
         default=False,
         index=True,
-        help="Chặn sản phẩm tặng không hoàn trên POS",
     )
     is_blocked_product_reward_limit = fields.Boolean(
-        string="Chặn sản phẩm tặng có giới hạn",
+        string="Allow Limited Return of Gifted Products",
         default=False,
         index=True,
-        help="Chặn sản phẩm tặng có giới hạn không hoàn trên POS",
     )
 
     @api.model
@@ -59,17 +55,16 @@ class LoyaltyProgram(models.Model):
             self.is_blocked_product_reward = False
             self.is_blocked_product_reward_limit = False
 
-    @api.onchange('is_blocked_product_reward')
+    @api.onchange("is_blocked_product_reward")
     def onchange_is_blocked_product_reward(self):
         if self.is_blocked_product_reward:
             self.is_blocked_order_return_in_pos = False
             self.is_blocked_product_return_in_pos = False
             self.is_blocked_product_reward_limit = False
 
-    @api.onchange('is_blocked_product_reward_limit')
+    @api.onchange("is_blocked_product_reward_limit")
     def onchange_is_blocked_product_reward_limit(self):
         if self.is_blocked_product_reward_limit:
             self.is_blocked_order_return_in_pos = False
             self.is_blocked_product_return_in_pos = False
             self.is_blocked_product_reward = False
-  

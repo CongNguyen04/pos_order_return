@@ -27,7 +27,8 @@ flows while keeping POS operations fast and reliable.
         "point_of_sale",
     ],
     "data": [
-        "views/pos_config_views.xml"
+        "views/pos_config_views.xml",
+        "views/res_config_settings_view.xml"
     ],
     "assets": {
         "point_of_sale._assets_pos": [

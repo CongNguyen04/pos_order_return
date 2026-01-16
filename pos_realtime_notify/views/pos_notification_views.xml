@@ -4,7 +4,7 @@
         <field name="name">pos.notification.list</field>
         <field name="model">pos.notification</field>
         <field name="arch" type="xml">
-            <list string="Thông báo từ POS" js_class="pos_notification_list" decoration-danger="not state" decoration-muted="state" default_order="create_date desc" sample="1">
+            <list string="POS Return Approvals" js_class="pos_notification_list" decoration-danger="not state" decoration-muted="state" default_order="create_date desc" sample="1">
                 <header>
                     <button name="action_mark_as_read" type="object" string="Đánh dấu đã đọc" groups="pos_realtime_notify.group_pos_notification_manager"/>
                 </header>
@@ -109,7 +109,7 @@
 
     <!-- Action với context mặc định -->
     <record id="action_pos_notification" model="ir.actions.act_window">
-        <field name="name">Thông báo từ POS</field>
+        <field name="name">POS Return Approvals"</field>
         <field name="res_model">pos.notification</field>
         <field name="view_mode">list,form</field>
         <field name="context">{'search_default_unread': 1}</field>
@@ -121,7 +121,7 @@
                 Đây là nơi bạn nhận được các yêu cầu phê duyệt từ thu ngân POS.
             </p>
             <p>
-                Các thông báo sẽ tự động cập nhật real-time khi có yêu cầu mới.
+                Các thông báo sẽ tự động cập nhật khi có yêu cầu mới.
             </p>
         </field>
     </record>

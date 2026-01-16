@@ -127,5 +127,5 @@
     </record>
 
     <!-- Menu -->
-    <menuitem id="menu_pos_notifications" name="Thông báo POS" parent="point_of_sale.menu_point_root" action="action_pos_notification" sequence="5" groups="group_pos_notification_manager,group_pos_notification_user"/>
+    <menuitem id="menu_pos_notifications" name="POS Return Approvals" parent="point_of_sale.menu_point_root" action="action_pos_notification" sequence="5" groups="group_pos_notification_manager,group_pos_notification_user"/>
 </odoo>

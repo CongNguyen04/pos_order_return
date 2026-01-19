@@ -4,16 +4,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0+e-20241007\n"
+"Project-Id-Version: Odoo Server 18.0+e-20251220\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-06 03:04+0000\n"
-"PO-Revision-Date: 2025-10-06 03:04+0000\n"
+"POT-Creation-Date: 2026-01-19 05:24+0000\n"
+"PO-Revision-Date: 2026-01-19 05:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Plural-Forms: \n"
 
 #. module: pos_order_return_v18_hide_list
 #: model:ir.model,name:pos_order_return_v18_hide_list.model_res_company
@@ -23,12 +23,7 @@ msgstr "Công ty"
 #. module: pos_order_return_v18_hide_list
 #: model:ir.model,name:pos_order_return_v18_hide_list.model_res_config_settings
 msgid "Config Settings"
-msgstr "Cấu hình cài đặt"
-
-#. module: pos_order_return_v18_hide_list
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_hide_list.res_config_setting_inherit_pos_order_return_v18_hide_list
-msgid "Hide list order in POS and Search-only for Orders"
-msgstr "Ẩn danh sách đơn hàng trong POS và chỉ tìm kiếm đơn hàng"
+msgstr "Cài đặt cấu hình"
 
 #. module: pos_order_return_v18_hide_list
 #: model:ir.model.fields,field_description:pos_order_return_v18_hide_list.field_res_company__hide_list_order_pos
@@ -42,4 +37,10 @@ msgid ""
 "Hide the order list in POS. Users must search orders by reference or other "
 "criteria instead of browsing the list."
 msgstr ""
-"Ẩn danh sách đơn hàng trong POS. Người dùng phải tìm kiếm đơn hàng theo mã tham chiếu hoặc các tiêu chí khác thay vì duyệt danh sách."
+"Ẩn danh sách đơn hàng trong POS. Người dùng phải tìm kiếm đơn hàng theo mã "
+"tham chiếu hoặc các tiêu chí khác thay vì duyệt danh sách."
+
+#. module: pos_order_return_v18_hide_list
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_hide_list.res_config_setting_inherit_pos_order_return_v18_hide_list
+msgid "Load Orders Only on Search"
+msgstr ""

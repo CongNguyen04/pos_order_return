@@ -9,7 +9,7 @@ class ResConfigSettings(models.TransientModel):
     is_enabled_exchange = fields.Boolean(
         related="company_id.is_enabled_exchange",
         readonly=False,
-        string="Bật tắt tính năng đổi hàng trên POS",
+        string="Enable product exchange feature in POS",
         default=True,
         index=True,
     )

@@ -1,5 +1,6 @@
 import { patch } from "@web/core/utils/patch";
 import { PosOrderline } from "@point_of_sale/app/models/pos_order_line";
+import { _t } from "@web/core/l10n/translation";
 
 patch(PosOrderline.prototype, {
     set_quantity(quantity, keep_price) {
@@ -9,8 +10,8 @@ patch(PosOrderline.prototype, {
 
             if (inputQty > maxQty) {
                 return {
-                    title: "Số lượng không hợp lệ",
-                    body: `Chỉ có thể hoàn tối đa ${maxQty}`,
+                    title: _("Quantity not allowed"),
+                    body: _(`The maximum returnable quantity is `) + `${maxQty}`,
                 }
             }
 

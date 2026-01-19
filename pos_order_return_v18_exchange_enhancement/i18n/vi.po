@@ -1,0 +1,105 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_order_return_v18_exchange_enhancement
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e-20251220\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-19 05:13+0000\n"
+"PO-Revision-Date: 2026-01-19 05:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pos_order_return_v18_exchange_enhancement
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.view_pos_config_form
+msgid "Allow Exchange Only with Equal or Higher Priced Products"
+msgstr ""
+
+#. module: pos_order_return_v18_exchange_enhancement
+#: model:ir.model.fields,field_description:pos_order_return_v18_exchange_enhancement.field_pos_config__exchange_allow_equal_or_higher
+msgid "Allow Exchange with Equal or Higher Price"
+msgstr ""
+
+#. module: pos_order_return_v18_exchange_enhancement
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_exchange_enhancement/static/src/js/dialog_return.js:0
+msgid "An error occurred while processing the refund: "
+msgstr ""
+
+#. module: pos_order_return_v18_exchange_enhancement
+#: model:ir.model,name:pos_order_return_v18_exchange_enhancement.model_res_company
+msgid "Companies"
+msgstr "Công ty"
+
+#. module: pos_order_return_v18_exchange_enhancement
+#: model:ir.model,name:pos_order_return_v18_exchange_enhancement.model_res_config_settings
+msgid "Config Settings"
+msgstr "Cài đặt cấu hình"
+
+#. module: pos_order_return_v18_exchange_enhancement
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.res_config_setting_view_inherit_pos_order_return_v18
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.view_pos_config_form
+msgid "Enable Product Exchange"
+msgstr ""
+
+#. module: pos_order_return_v18_exchange_enhancement
+#: model:ir.model.fields,field_description:pos_order_return_v18_exchange_enhancement.field_pos_config__enable_exchange_pos
+#: model:ir.model.fields,field_description:pos_order_return_v18_exchange_enhancement.field_res_company__is_enabled_exchange
+#: model:ir.model.fields,field_description:pos_order_return_v18_exchange_enhancement.field_res_config_settings__is_enabled_exchange
+msgid "Enable product exchange feature in POS"
+msgstr ""
+
+#. module: pos_order_return_v18_exchange_enhancement
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_exchange_enhancement/static/src/xml/dialog_return.xml:0
+msgid "Exchange"
+msgstr ""
+
+#. module: pos_order_return_v18_exchange_enhancement
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.res_config_setting_view_inherit_pos_order_return_v18
+msgid "If enabled, this POS Enable product Exchange in POS"
+msgstr ""
+
+#. module: pos_order_return_v18_exchange_enhancement
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.view_pos_config_form
+msgid "If enabled, this POS allows Exchange with Equal or Higher Price"
+msgstr ""
+
+#. module: pos_order_return_v18_exchange_enhancement
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.view_pos_config_form
+msgid "If enabled, this POS allows product exchanges."
+msgstr ""
+
+#. module: pos_order_return_v18_exchange_enhancement
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_exchange_enhancement/static/src/xml/product_screen.xml:0
+msgid "Payment"
+msgstr ""
+
+#. module: pos_order_return_v18_exchange_enhancement
+#: model:ir.model,name:pos_order_return_v18_exchange_enhancement.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Cấu hình điểm bán hàng"
+
+#. module: pos_order_return_v18_exchange_enhancement
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_exchange_enhancement/static/src/js/dialog_return.js:0
+msgid "Refund Error"
+msgstr ""
+
+#. module: pos_order_return_v18_exchange_enhancement
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_exchange_enhancement/static/src/xml/payment_screen.xml:0
+msgid "eWallet"
+msgstr ""
+
+#. module: pos_order_return_v18_exchange_enhancement
+#. odoo-javascript
+#: code:addons/pos_order_return_v18_exchange_enhancement/static/src/xml/payment_screen.xml:0
+msgid "eWallet Refund"
+msgstr ""

@@ -5,7 +5,7 @@ class ResCompany(models.Model):
     _inherit = 'res.company'
 
     is_enabled_exchange = fields.Boolean(
-        string="Bật tắt tính năng đổi hàng trên POS",
+        string="Enable product exchange feature in POS",
         default=True,
         index=True,
     )

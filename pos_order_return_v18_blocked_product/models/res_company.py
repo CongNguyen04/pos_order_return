@@ -11,5 +11,5 @@ class ResCompany(models.Model):
         "company_blocked_product_pos_rel",
         "company_id",
         "product_id",
-        string="Blocked Product for POS Return",
+        string="Non-Returnable Products",
     )

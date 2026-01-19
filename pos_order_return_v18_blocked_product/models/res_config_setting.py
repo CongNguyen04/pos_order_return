@@ -12,7 +12,7 @@ class ResConfigSetting(models.TransientModel):
         related="company_id.blocked_product_return_order_in_pos",
         readonly=False,
         index=True,
-        string="Blocked product return order in POS",
+        string="Non-Returnable Products",
     )
 
     def set_values(self):

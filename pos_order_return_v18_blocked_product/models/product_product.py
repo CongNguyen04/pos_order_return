@@ -7,8 +7,8 @@ class ProductProduct(models.Model):
     _inherit = 'product.product'
 
     is_blocked_return_pos = fields.Boolean(
-        string="Blocked for POS Return",
-        help="This product is blocked for return in POS",
+        string="Non-Returnable Products",
+        help="Non-Returnable Products",
         index=True,
     )
 

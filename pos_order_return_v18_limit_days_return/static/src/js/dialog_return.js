@@ -89,8 +89,8 @@ patch(RefundOptionsDialog.prototype, {
                 deadline,
                 message:
                     remainingDays === 1
-                        ? _t('1 day left to request a refund') + `${deadlineText}`
-                        : `${remainingDays}` + _t('days left to request a refund') + `${deadlineText}`,
+                        ? _t('1 day left to request a refund ') + `${deadlineText}`
+                        : `${remainingDays}` + _t(' days left to request a refund ') + `${deadlineText}`,
             };
         } else if (remainingDays === 0) {
             return {
@@ -98,7 +98,7 @@ patch(RefundOptionsDialog.prototype, {
                 days: 0,
                 daysPassed,
                 deadline,
-                message: _t(`Today is the last day to request a refund`) + `${deadlineText}`,
+                message: _t(`Today is the last day to request a refund `) + `${deadlineText}`,
             };
         } else {
             const expiredDays = Math.abs(remainingDays);
@@ -109,8 +109,8 @@ patch(RefundOptionsDialog.prototype, {
                 deadline,
                 message:
                     expiredDays === 1
-                        ? _t(`The order is 1 day past the refund deadline`) + `${deadlineText}` + _t(` - Refund not allowed`)
-                        : _t(`The order is `) + `${expiredDays}` + _t(' day') + `${deadlineText}` + _t(' - Refund not allowed'),
+                        ? _t(`The order is 1 day past the refund deadline `) + `${deadlineText}` + _t(` - Refund not allowed`)
+                        : _t(`The order is `) + `${expiredDays}` + _t(' day ') + `${deadlineText}` + _t(' - Refund not allowed'),
             };
         }
     },

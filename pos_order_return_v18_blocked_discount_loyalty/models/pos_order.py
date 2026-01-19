@@ -8,7 +8,7 @@ class PosOrder(models.Model):
     _inherit = "pos.order"
 
     is_blocked_discount_loyalty = fields.Boolean(
-        string="Không thể hoàn do chương trình khuyễn mãi", index=True
+        string="Order returns are blocked by loyalty promotion rules", index=True
     )
 
     def write(self, vals):

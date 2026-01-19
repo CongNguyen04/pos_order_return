@@ -4,9 +4,9 @@ from odoo import _, api, fields, models
 class PosOrderLine(models.Model):
     _inherit = "pos.order.line"
 
-    is_blocked_discount_loyalty = fields.Boolean(string="Không thể hoàn do chương trình khuyễn mãi", index=True)
-    is_blocked_reward = fields.Boolean(string="Không hoàn sản phẩm tặng", index=True)
-    is_blocked_reward_limit = fields.Boolean(string="Có hoàn sản phẩm tặng nhưng giới hạn", index=True)
+    is_blocked_discount_loyalty = fields.Boolean(string="Returns blocked for loyalty discounts", index=True)
+    is_blocked_reward = fields.Boolean(string="Free reward products cannot be returned", index=True)
+    is_blocked_reward_limit = fields.Boolean(string="Reward products can be returned with limits", index=True)
 
     def _load_pos_data_fields(self, config_id):
         list_fields = super()._load_pos_data_fields(config_id=config_id)

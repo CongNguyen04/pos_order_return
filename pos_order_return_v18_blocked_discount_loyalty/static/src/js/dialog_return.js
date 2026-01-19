@@ -41,17 +41,18 @@ patch(RefundOptionsDialog.prototype, {
     getTextBlockedProductCategory(line) {
         const order = this?.props?.order
         const is_order_blocked_discount_loyalty = order?.is_blocked_discount_loyalty
+
         if (line.is_blocked_discount_loyalty) {
-            return 'Sản phẩm này không được hoàn do khuyến mãi'
+            return 'This product cannot be returned due to promotion'
         }
         if (line.is_blocked_reward) {
-            return 'Sản phẩm này là sản phẩm tặng không hoàn'
+            return 'This product is a free reward and cannot be returned'
         }
         if (line.is_blocked_reward_limit) {
-            return 'Sản phẩm này chỉ có thể hoàn phần mua thêm'
+            return 'Only the purchased quantity of this product can be returned'
         }
         if (is_order_blocked_discount_loyalty) {
-            return 'Đơn hàng có chương trình không thể hoàn'
+            return 'This order cannot be returned due to promotion rules'
         }
         return super.getTextBlockedProductCategory(line)
     }

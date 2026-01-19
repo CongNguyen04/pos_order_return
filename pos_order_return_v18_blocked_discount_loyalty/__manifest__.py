@@ -28,8 +28,6 @@ Module phù hợp cho các mô hình bán lẻ muốn kiểm soát chặt việc
     ],
     "data": [
         "views/loyalty_program_views.xml",
-        "views/templates.xml",
-        "views/views.xml"
     ],
     "assets": {
         "point_of_sale._assets_pos": [

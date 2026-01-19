@@ -11,7 +11,7 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.require_refund_approval",
         readonly=False,
         string="Require Refund Approval",
-        help="If enabled, this POS requires approval from another user to create a refund order.",
+        help="If enabled, refund orders require approval from another user",
         index=True,
     )
 

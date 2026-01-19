@@ -110,7 +110,7 @@ patch(RefundOptionsDialog.prototype, {
     },
 
     async sendRefundApproved() {
-        const message = `Yêu cầu hoàn hàng từ ${this.env.services.pos.user.name}. Ở điểm bán hàng ${this.env.services.pos.config.name}`;
+        const message = _t(`A return request has been submitted by `) + `${this.env.services.pos.user.name}` + _t(` .At POS `) + `${this.env.services.pos.config.name}`;
         const employee_id = this?.env?.services?.pos?.cashier?.id
         const order_line_ids = this?.props?.order?.lines?.map(line => line?.id)
         try {
@@ -119,7 +119,7 @@ patch(RefundOptionsDialog.prototype, {
                 "send_pos_alert",
                 [[this.env.services.pos.config.id]],
                 {
-                    title: `[Yêu cầu hoàn hàng] ${this.env.services.pos.config.name}`,
+                    title: `[Return Request] ` + `${this.env.services.pos.config.name}`,
                     message: message,
                     order_id: this?.props?.order?.id,
                     employee_id: employee_id,
@@ -129,12 +129,12 @@ patch(RefundOptionsDialog.prototype, {
 
             console.log('Đã gửi thông báo thành công:', result);
             this.props.order.refund_send = true
-            this.notification.add(_t("Đã gửi thông báo thành công!"), {
+            this.notification.add(_t("Return request has been sent successfully!"), {
                 type: "success"
             });
         } catch (error) {
             console.error('Lỗi khi gửi yêu cầu hoàn:', error);
-            this.notification.add(_t("Có lỗi xảy ra khi gửi yêu cầu hoàn"), {
+            this.notification.add(_t("An error occurred while sending the return request"), {
                 type: "danger"
             });
         }

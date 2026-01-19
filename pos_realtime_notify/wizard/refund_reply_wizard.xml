@@ -4,13 +4,13 @@
         <field name="name">refund.reply.wizard.form</field>
         <field name="model">refund.reply.wizard</field>
         <field name="arch" type="xml">
-            <form string="Phê duyệt hoàn tiền">
+            <form string="Refund Approval">
                 <group>
                     <field name="note"/>
                 </group>
                 <footer>
-                    <button string="Xác nhận" type="object" name="action_confirm" class="btn-primary"/>
-                    <button string="Hủy" special="cancel"/>
+                    <button string="Confirm" type="object" name="action_confirm" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
                 </footer>
             </form>
         </field>

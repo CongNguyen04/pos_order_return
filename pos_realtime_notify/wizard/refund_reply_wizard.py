@@ -9,7 +9,7 @@ class RefundReplyWizard(models.TransientModel):
     _name = "refund.reply.wizard"
     _description = "Refund Reply Wizard"
 
-    note = fields.Text(string="Ghi chú / Lý do", required=True)
+    note = fields.Text(string="Approval Note / Reason", required=True)
     notification_id = fields.Many2one(
         "pos.notification",
         string="Notification",
@@ -33,7 +33,7 @@ class RefundReplyWizard(models.TransientModel):
         )
 
         if not notification_id or not notification_id.exists():
-            raise UserError("Không tìm thấy thông báo để xử lý!")
+            raise UserError("No pending notification found to process")
 
         notification_id.action_send_reply_not(reason=self.note)
         _logger.info(

@@ -1,44 +1,26 @@
 <?xml version='1.0' encoding='utf-8'?>
 <odoo>
-
-    <!-- Category cho module -->
     <record id="module_category_pos_notification" model="ir.module.category">
         <field name="name">POS Notification Refund</field>
-        <field name="description">Manager POS Notification Refund Permission</field>
+        <field name="description">Manage permissions for POS refund notifications</field>
         <field name="sequence">900</field>
     </record>
-    <!-- Giải thích:
-    <record>: Tạo 1 bản ghi mới trong database id="module_category_pos_notification": ID định danh duy nhất,
-    dùng để tham chiếu sau này model="ir.module.category": Tạo bản ghi trong bảng ir.module.category
-    <field name="name">: Tên danh mục sẽ hiển thị trong Settings → Users → Groups
-    <field name="sequence">: Thứ tự sắp xếp (số càng nhỏ càng lên trên)
-
-    Tác dụng:
-    Tạo 1 danh mục riêng để nhóm các groups liên quan đến POS Notification lại với nhau,
-    giúp dễ quản lý trong giao diện Settings. -->
-
-    <!-- Group User - Quyền cơ bản -->
     <record id="group_pos_notification_user" model="res.groups">
         <field name="name">User</field>
-        <field name="comment">Có thể xem thông báo POS</field>
+        <field name="comment">Can view POS notifications</field>
         <field name="category_id" ref="module_category_pos_notification"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
-
-    <!-- Group Manager - Quyền quản lý -->
     <record id="group_pos_notification_manager" model="res.groups">
         <field name="name">Manager</field>
-        <field name="comment">Có thể xem và phê duyệt thông báo từ POS</field>
+        <field name="comment">Can view and approve POS notifications</field>
         <field name="category_id" ref="module_category_pos_notification"/>
         <field name="implied_ids" eval="[(4, ref('group_pos_notification_user'))]"/>
     </record>
-
-     <!-- Group supper Manager - Quyền quản lý -->
     <record id="group_pos_notification_supper_manager" model="res.groups">
         <field name="name">Supper Manager</field>
-        <field name="comment">Có tất cả các quyền tương tác với thông báo từ POS</field>
+        <field name="comment">Has full access to manage POS notifications</field>
         <field name="category_id" ref="module_category_pos_notification"/>
         <field name="implied_ids" eval="[(4, ref('group_pos_notification_manager')),(4, ref('group_pos_notification_user'))]"/>
     </record>
-    
 </odoo>

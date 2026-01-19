@@ -9,38 +9,38 @@ _logger = logging.getLogger(__name__)
 
 class PosNotification(models.Model):
     _name = "pos.notification"
-    _description = "Thông báo từ POS"
+    _description = "POS Return Notification"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "create_date DESC"
 
-    name = fields.Char(string="Tiêu đề", required=True)
-    message = fields.Text(string="Nội dung", required=True)
-    sender_user_id = fields.Many2one("res.users", string="Từ người dùng", required=True)
-    sender_employees_id = fields.Many2one("hr.employee", string="Từ thu ngân")
-    recipient_id = fields.Many2many("res.users", string="Gửi đến", required=True)
-    pos_config_id = fields.Many2one("pos.config", string="Quầy")
-    session_id = fields.Many2one("pos.session", string="Ca làm việc")
+    name = fields.Char(string="Title", required=True)
+    message = fields.Text(string="Message", required=True)
+    sender_user_id = fields.Many2one("res.users", string="From User", required=True)
+    sender_employees_id = fields.Many2one("hr.employee", string="From Cashier")
+    recipient_id = fields.Many2many("res.users", string="Recipients", required=True)
+    pos_config_id = fields.Many2one("pos.config", string="POS")
+    session_id = fields.Many2one("pos.session", string="POS Session")
     state = fields.Selection(
         [
-            ("pending", "Chờ phê duyệt"),
-            ("approved", "Đã phê duyệt"),
-            ("rejected", "Đã từ chối"),
+            ("pending", "Pending Approval"),
+            ("approved", "Approval"),
+            ("rejected", "Rejected"),
         ],
         default="pending",
-        string="Trạng thái xử lý",
+        string="Processing Status",
         tracking=True,
         index=True,
     )
 
-    create_date = fields.Datetime(string="Thời gian", readonly=True)
+    create_date = fields.Datetime(string="Date", readonly=True)
     order_id = fields.Many2one(
         "pos.order",
-        string="Đơn hàng",
+        string="POS Order",
     )
     order_line_ids = fields.One2many(
-        "pos.order.line", "notification_id", string="Dòng sản phẩm"
+        "pos.order.line", "notification_id", string="Order Lines"
     )
-    reject_reason = fields.Char(string="Lý do từ chối", readonly=True, tracking=True)
+    reject_reason = fields.Char(string="Rejection Reason", readonly=True, tracking=True)
 
     @api.model
     def _search(self, domain, offset=0, limit=None, order=None):
@@ -102,8 +102,8 @@ class PosNotification(models.Model):
                     notify.sender_user_id._bus_send(
                         channel_pos,
                         {
-                            "title": "Thông báo !",
-                            "message": "Đã xử lý xong !",
+                            "title": "Notification",
+                            "message": "The process has been completed successfully",
                             "pos_config_id": self.pos_config_id.id,
                             "refund_approved": True,
                         },
@@ -135,8 +135,8 @@ class PosNotification(models.Model):
                     notify.sender_user_id._bus_send(
                         channel_pos,
                         {
-                            "title": "Thông báo !",
-                            "message": "Đã xử lý xong !",
+                            "title": "Notification",
+                            "message": "The process has been completed successfully",
                             "pos_config_id": self.pos_config_id.id,
                             "refund_cancel": True,
                             "reason": reason or "",

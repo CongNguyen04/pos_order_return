@@ -7,22 +7,22 @@ class PosOrder(models.Model):
 
     refund_approved = fields.Boolean(
         string="Refund Approved",
-        help="Indicates that the refund request has been approved and the order can be refunded.",
+        help="The refund request has been approved.",
         default=False,
     )
     refund_cancel = fields.Boolean(
         string="Refund Cancel",
-        help="Indicates that the refund request has been cancel and the order can be refunded.",
+        help="The refund request has been canceled.",
         default=False,
     )
     refund_send = fields.Boolean(
         string="Refund Sent",
-        help="Indicates the refund request has been sent and the order can be refunded.",
+        help="The refund request has been sent.",
         default=False,
     )
-    reject_reason = fields.Char(string="Lý do từ chối", readonly=True, tracking=True)
-    user_approve = fields.Many2one("res.users", string="Người phê duyệt",index=True)
-    user_reject = fields.Many2one("res.users", string="Người không phê duyệt",index=True)
+    reject_reason = fields.Char(string="Rejection Reason", readonly=True, tracking=True)
+    user_approve = fields.Many2one("res.users", string="Approved By User",index=True)
+    user_reject = fields.Many2one("res.users", string="Rejected By User",index=True)
 
     @api.model
     def _search(self, domain, offset=0, limit=None, order=None):

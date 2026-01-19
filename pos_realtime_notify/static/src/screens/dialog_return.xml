@@ -13,14 +13,14 @@
                 <t t-if="isRequireRefundApproval()">
                     <button class="btn btn-primary" t-on-click='sendRefundApproved' t-att-disabled="selectedLinesCount === 0">
                         <i class="fa fa-check me-1"/>
-                        Gửi yêu cầu hoàn tiền
+                        Send Refund Request
                     </button>
                 </t>
                 <!-- Hiển thị trạng thái đang chờ -->
                 <t t-if="isRefundSend()">
                     <button class="btn btn-warning" disabled="disabled">
                         <i class="fa fa-clock-o me-1"/>
-                        Đang chờ phê duyệt...
+                        Pending Approval...
                     </button>
                 </t>
                 <t t-if="isRefund()">
@@ -35,10 +35,10 @@
             <t t-if="isRefundCancel()">
                 <div class="">
                     <p class="text-warning m-0">
-                        Yêu cầu hoàn hàng của bạn không được phê duyệt
+                        Your return request has been rejected
                     </p>
                     <p class="text-warning m-0">
-                        Lý do: 
+                        Reason: 
                         <t t-if="message_reject_reason">
                             <span t-esc="message_reject_reason"/>
                         </t>
@@ -51,7 +51,7 @@
             <t t-if="message_approved_reason">
                 <div class="">
                     <p class="text-success m-0">
-                        Yêu cầu hoàn hàng của bạn đã được phê duyệt
+                        Your return request has been approved
                     </p>
                 </div>
             </t>

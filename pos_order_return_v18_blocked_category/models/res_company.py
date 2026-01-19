@@ -11,5 +11,5 @@ class ResCompany(models.Model):
         "company_blocked_category_pos_rel",
         "company_id",
         "category_id",
-        string="Blocked Category for POS Return",
+        string="Non-Returnable Product Categories",
     )

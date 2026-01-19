@@ -11,8 +11,8 @@ class ResConfigSetting(models.TransientModel):
         'product.category',
         related='company_id.blocked_category_return_order_pos',
         readonly=False,
-        string='Blocked product category return order in POS',
-        help='Blocked product category return order in POS',
+        string='Non-Returnable Product CategoriesS',
+        help='Non-Returnable Product Categories',
         index=True
     )
 

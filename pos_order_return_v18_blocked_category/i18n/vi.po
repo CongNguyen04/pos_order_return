@@ -4,40 +4,45 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0+e-20241007\n"
+"Project-Id-Version: Odoo Server 18.0+e-20251220\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-06 05:16+0000\n"
-"PO-Revision-Date: 2025-10-06 05:16+0000\n"
+"POT-Creation-Date: 2026-01-19 04:39+0000\n"
+"PO-Revision-Date: 2026-01-19 04:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Plural-Forms: \n"
 
 #. module: pos_order_return_v18_blocked_category
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_category.res_config_setting_inherit_pos_order_return_v18_blocked_category
-msgid "Blocked category"
-msgstr "Danh mục bị chặn"
-
-#. module: pos_order_return_v18_blocked_category
-#: model:ir.model.fields,field_description:pos_order_return_v18_blocked_category.field_product_category__is_blocked_return_pos
-#: model:ir.model.fields,help:pos_order_return_v18_blocked_category.field_product_category__is_blocked_return_pos
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_category.res_config_setting_inherit_pos_order_return_v18_blocked_category
-msgid "Blocked category return order in POS"
-msgstr "Danh mục bị chặn cho việc trả lại đơn hàng trong điểm bán hàng"
-
-#. module: pos_order_return_v18_blocked_category
-#: model:ir.model.fields,field_description:pos_order_return_v18_blocked_category.field_res_config_settings__blocked_category_return_order_pos
-#: model:ir.model.fields,help:pos_order_return_v18_blocked_category.field_res_config_settings__blocked_category_return_order_pos
-msgid "Blocked product category return order in POS"
-msgstr "Danh mục sản phẩm bị chặn cho việc trả lại đơn hàng trong điểm bán hàng"
+#: model:ir.model,name:pos_order_return_v18_blocked_category.model_res_company
+msgid "Companies"
+msgstr "Công ty"
 
 #. module: pos_order_return_v18_blocked_category
 #: model:ir.model,name:pos_order_return_v18_blocked_category.model_res_config_settings
 msgid "Config Settings"
 msgstr "Cài đặt cấu hình"
+
+#. module: pos_order_return_v18_blocked_category
+#: model:ir.model.fields,field_description:pos_order_return_v18_blocked_category.field_product_category__is_blocked_return_pos
+#: model:ir.model.fields,field_description:pos_order_return_v18_blocked_category.field_res_company__blocked_category_return_order_pos
+#: model:ir.model.fields,help:pos_order_return_v18_blocked_category.field_product_category__is_blocked_return_pos
+#: model:ir.model.fields,help:pos_order_return_v18_blocked_category.field_res_config_settings__blocked_category_return_order_pos
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_category.res_config_setting_inherit_pos_order_return_v18_blocked_category
+msgid "Non-Returnable Product Categories"
+msgstr ""
+
+#. module: pos_order_return_v18_blocked_category
+#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_category.res_config_setting_inherit_pos_order_return_v18_blocked_category
+msgid "Non-Returnable Product Categories return order in POS"
+msgstr ""
+
+#. module: pos_order_return_v18_blocked_category
+#: model:ir.model.fields,field_description:pos_order_return_v18_blocked_category.field_res_config_settings__blocked_category_return_order_pos
+msgid "Non-Returnable Product CategoriesS"
+msgstr ""
 
 #. module: pos_order_return_v18_blocked_category
 #: model:ir.model,name:pos_order_return_v18_blocked_category.model_product_category
@@ -47,10 +52,10 @@ msgstr "Danh mục sản phẩm"
 #. module: pos_order_return_v18_blocked_category
 #: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_category.res_config_setting_inherit_pos_order_return_v18_blocked_category
 msgid "Select category blocked return in POS"
-msgstr "Chọn danh mục bị chặn cho việc trả lại trong điểm bán hàng"
+msgstr ""
 
 #. module: pos_order_return_v18_blocked_category
 #. odoo-javascript
 #: code:addons/pos_order_return_v18_blocked_category/static/src/js/dialog_return.js:0
 msgid "The product belongs to a restricted category and cannot be refunded."
-msgstr "Sản phẩm thuộc danh mục bị hạn chế và không thể được hoàn tiền."
+msgstr ""

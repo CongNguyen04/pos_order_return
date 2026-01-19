@@ -5,5 +5,5 @@ class PosConfig(models.Model):
     _inherit = "pos.config"
 
     is_enabled_refund = fields.Boolean(
-        string="Enable POS Refunds", index=True, default=True
+        string=_("Enable POS Refunds"), index=True, default=True
     )

@@ -76,7 +76,7 @@ class PosOrderLine(models.Model):
         digits="Product Price",
     )
     pos_global_discount = fields.Boolean(
-        string="Là dòng giảm giá cho toàn bộ đơn hàng được chiết khấu trực tiếp trên POS",
+        string="This is a discount line applied directly on the POS for the entire order",
         default=False,
     )
     # Trường mới để lưu ID sản phẩm được giảm giá
@@ -95,7 +95,7 @@ class PosOrderLine(models.Model):
         store=True,
     )
     is_global_discount = fields.Boolean(
-        string="is_global_discount", help="Is Global Discount applied to the line."
+        string="Global Discount", help="Is Global Discount applied to the line."
     )
     product_barcode = fields.Char(
         string="Barcode", related="product_id.barcode", store=True, readonly=True

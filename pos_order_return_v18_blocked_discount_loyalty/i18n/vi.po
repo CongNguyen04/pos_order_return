@@ -18,18 +18,18 @@ msgstr ""
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model.fields,field_description:pos_order_return_v18_blocked_discount_loyalty.field_loyalty_program__is_blocked_product_reward_limit
 msgid "Allow Limited Return of Gifted Products"
-msgstr ""
+msgstr "Cho phép hoàn trả có điều kiện đối với sản phẩm khuyến mãi"
 
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model.fields,field_description:pos_order_return_v18_blocked_discount_loyalty.field_loyalty_program__is_blocked_return_in_pos
 #: model:ir.model.fields,help:pos_order_return_v18_blocked_discount_loyalty.field_loyalty_program__is_blocked_return_in_pos
 msgid "Blocked loyalty and discount return in POS"
-msgstr ""
+msgstr "Không cho phép hoàn trả điểm tích lũy và chiết khấu trên POS"
 
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model.fields,field_description:pos_order_return_v18_blocked_discount_loyalty.field_pos_order_line__is_blocked_reward
 msgid "Free reward products cannot be returned"
-msgstr ""
+msgstr "Sản phẩm được tặng kèm không thể bị hoàn trả"
 
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model,name:pos_order_return_v18_blocked_discount_loyalty.model_loyalty_program
@@ -39,7 +39,7 @@ msgstr "Chương trình khách hàng thân thiết"
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model.fields,field_description:pos_order_return_v18_blocked_discount_loyalty.field_pos_order__is_blocked_discount_loyalty
 msgid "Order returns are blocked by loyalty promotion rules"
-msgstr ""
+msgstr "Không thể hoàn trả đơn hàng do quy định chương trình tích điểm"
 
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model,name:pos_order_return_v18_blocked_discount_loyalty.model_pos_order_line
@@ -54,24 +54,24 @@ msgstr "Đơn hàng điểm bán hàng"
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model.fields,field_description:pos_order_return_v18_blocked_discount_loyalty.field_loyalty_program__is_blocked_product_reward
 msgid "Prevent Return of Gifted Products"
-msgstr ""
+msgstr "Không cho phép hoàn trả sản phẩm "
 
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model.fields,field_description:pos_order_return_v18_blocked_discount_loyalty.field_loyalty_program__is_blocked_order_return_in_pos
 msgid "Prevent Return of Orders with Promotions"
-msgstr ""
+msgstr "Không cho phép hoàn trả đơn hàng áp dụng khuyến mãi"
 
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model.fields,field_description:pos_order_return_v18_blocked_discount_loyalty.field_loyalty_program__is_blocked_product_return_in_pos
 msgid "Prevent Return of Promoted Lines"
-msgstr ""
+msgstr "Không cho phép hoàn trả dòng sản phẩm có khuyến mãi"
 
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model.fields,field_description:pos_order_return_v18_blocked_discount_loyalty.field_pos_order_line__is_blocked_discount_loyalty
 msgid "Returns blocked for loyalty discounts"
-msgstr ""
+msgstr "Chiết khấu tích điểm không áp dụng hoàn trả"
 
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model.fields,field_description:pos_order_return_v18_blocked_discount_loyalty.field_pos_order_line__is_blocked_reward_limit
 msgid "Reward products can be returned with limits"
-msgstr ""
+msgstr "Sản phẩm có thể hoàn trả trong phạm vi giới hạn"

@@ -38,9 +38,9 @@ msgid ""
 "criteria instead of browsing the list."
 msgstr ""
 "Ẩn danh sách đơn hàng trong POS. Người dùng phải tìm kiếm đơn hàng theo mã "
-"tham chiếu hoặc các tiêu chí khác thay vì duyệt danh sách."
+"dựa trên tiêu chí thay vì duyệt danh sách."
 
 #. module: pos_order_return_v18_hide_list
 #: model_terms:ir.ui.view,arch_db:pos_order_return_v18_hide_list.res_config_setting_inherit_pos_order_return_v18_hide_list
 msgid "Load Orders Only on Search"
-msgstr ""
+msgstr "Chỉ tải đơn hàng khi thực hiện tìm kiếm"

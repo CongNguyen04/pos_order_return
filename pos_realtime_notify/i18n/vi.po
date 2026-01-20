@@ -19,59 +19,59 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/pos_realtime_notify/static/src/screens/dialog_return.js:0
 msgid " .At POS "
-msgstr ""
+msgstr " .trên POS"
 
 #. module: pos_realtime_notify
 #. odoo-javascript
 #: code:addons/pos_realtime_notify/static/src/screens/dialog_return.js:0
 msgid "A return request has been submitted by "
-msgstr ""
+msgstr "Một yêu cầu hoàn trả đã được gửi bởi"
 
 #. module: pos_realtime_notify
 #. odoo-javascript
 #: code:addons/pos_realtime_notify/static/src/screens/dialog_return.js:0
 msgid "An error occurred while sending the return request"
-msgstr ""
+msgstr "Đã xảy ra lỗi khi gửi yêu cầu hoàn trả"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields.selection,name:pos_realtime_notify.selection__pos_notification__state__approved
 msgid "Approval"
-msgstr ""
+msgstr "phê duyệt"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_refund_reply_wizard__note
 msgid "Approval Note / Reason"
-msgstr ""
+msgstr "Ghi chú phê duyệt / Lý do"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "Approve Refund"
-msgstr ""
+msgstr "Phê duyệt hoàn tiền"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_order__user_approve
 msgid "Approved By User"
-msgstr ""
+msgstr "Được phê duyệt bởi người dùng"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "Are you sure you want to approve this refund request?"
-msgstr ""
+msgstr "Bạn có chắc chắn muốn phê duyệt yêu cầu hoàn tiền này không?"
 
 #. module: pos_realtime_notify
 #: model:res.groups,comment:pos_realtime_notify.group_pos_notification_user
 msgid "Can view POS notifications"
-msgstr ""
+msgstr "Được phép xem thông báo POS"
 
 #. module: pos_realtime_notify
 #: model:res.groups,comment:pos_realtime_notify.group_pos_notification_manager
 msgid "Can view and approve POS notifications"
-msgstr ""
+msgstr "Được phép xem và phê duyệt thông báo POS"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_refund_reply_wizard_form
 msgid "Cancel"
-msgstr ""
+msgstr "Hủy"
 
 #. module: pos_realtime_notify
 #: model:ir.model,name:pos_realtime_notify.model_res_company
@@ -86,87 +86,87 @@ msgstr "Cài đặt cấu hình"
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_refund_reply_wizard_form
 msgid "Confirm"
-msgstr ""
+msgstr "Xác nhận"
 
 #. module: pos_realtime_notify
 #. odoo-javascript
 #: code:addons/pos_realtime_notify/static/src/screens/dialog_return.xml:0
 msgid "Confirm Refund"
-msgstr ""
+msgstr "Xác nhận hoàn tiền"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__create_uid
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_refund_reply_wizard__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Được tạo bời"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_refund_reply_wizard__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Được tạo trên"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_search
 msgid "Creation Date"
-msgstr ""
+msgstr "Ngày tạo"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__create_date
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_list
 msgid "Date"
-msgstr ""
+msgstr "Ngày"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "Discount"
-msgstr ""
+msgstr "Chiết khấu"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__display_name
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_refund_reply_wizard__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Tên hiển thị"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__message_follower_ids
 msgid "Followers"
-msgstr ""
+msgstr "Người theo dõi"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__sender_employees_id
 msgid "From Cashier"
-msgstr ""
+msgstr "Từ thu ngân"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__sender_user_id
 msgid "From User"
-msgstr ""
+msgstr "Từ người dùng"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_search
 msgid "Group By"
-msgstr ""
+msgstr "Nhóm theo"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__has_message
 msgid "Has Message"
-msgstr ""
+msgstr "Có tin nhắn"
 
 #. module: pos_realtime_notify
 #: model:res.groups,comment:pos_realtime_notify.group_pos_notification_supper_manager
 msgid "Has full access to manage POS notifications"
-msgstr ""
+msgstr "Có toàn quyền quản lý thông báo POS"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,help:pos_realtime_notify.field_pos_notification__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Khi bật tùy chọn này, tin nhắn mới sẽ được đánh dấu cần chú ý"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,help:pos_realtime_notify.field_pos_notification__message_has_error
 #: model:ir.model.fields,help:pos_realtime_notify.field_pos_notification__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Khi bật tùy chọn này, một số tin nhắn sẽ có lỗi gửi "
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,help:pos_realtime_notify.field_pos_config__require_refund_approval
@@ -175,80 +175,80 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.pos_config_view_form_inherit_pos_reltime
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.res_config_settings_view_form_inherit_pos_return_v18
 msgid "If enabled, refund orders require approval from another user"
-msgstr ""
+msgstr "Khi bật tùy chọn này, đơn hoàn trả phải được người dùng khác phê duyệt"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_users_form_inherit
 msgid "If left empty, the user can see all POS locations"
-msgstr ""
+msgstr "Nếu để trống, người dùng có thể xem tất cả các điểm bán POS"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__message_is_follower
 msgid "Is Follower"
-msgstr ""
+msgstr "Là người theo dõi"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_search
 msgid "Last 30 Days"
-msgstr ""
+msgstr "30 ngày gần nhất"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_search
 msgid "Last 7 Days"
-msgstr ""
+msgstr "7 ngày gần nhất"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__write_uid
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_refund_reply_wizard__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Cập nhật lần cuối bởi"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__write_date
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_refund_reply_wizard__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Cập nhật lần cuối trên"
 
 #. module: pos_realtime_notify
 #: model:ir.module.category,description:pos_realtime_notify.module_category_pos_notification
 msgid "Manage permissions for POS refund notifications"
-msgstr ""
+msgstr "Quản lý quyền cho thông báo hoàn tiền trên POS"
 
 #. module: pos_realtime_notify
 #: model:res.groups,name:pos_realtime_notify.group_pos_notification_manager
 msgid "Manager"
-msgstr ""
+msgstr "Quản lý"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__message
 msgid "Message"
-msgstr ""
+msgstr "Tin nhắn"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__message_has_error
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Lỗi gửi tin nhắn"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__message_ids
 msgid "Messages"
-msgstr ""
+msgstr "Tin nhắn"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.actions.act_window,help:pos_realtime_notify.action_pos_notification
 msgid "No notifications yet!"
-msgstr ""
+msgstr "Không có thông báo!"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_order_line__notification_id
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_refund_reply_wizard__notification_id
 msgid "Notification"
-msgstr ""
+msgstr "Thông Báo"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "Notification Details"
-msgstr ""
+msgstr "Chi tiết thông báo"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.actions.act_window,help:pos_realtime_notify.action_pos_notification
@@ -258,76 +258,76 @@ msgstr ""
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__message_needaction_counter
 msgid "Number of Actions"
-msgstr ""
+msgstr "Số lượng thao tác"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__message_has_error_counter
 msgid "Number of errors"
-msgstr ""
+msgstr "Số lượng lỗi"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,help:pos_realtime_notify.field_pos_notification__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Số lượng tin nhắn cần xử lý"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,help:pos_realtime_notify.field_pos_notification__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Số lượng tin nhắn bị lỗi gửi"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__order_line_ids
 msgid "Order Lines"
-msgstr ""
+msgstr "Các dòng sản phẩm trong đơn"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__pos_config_id
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_search
 msgid "POS"
-msgstr ""
+msgstr "điểm bán hàng"
 
 #. module: pos_realtime_notify
 #: model:ir.module.category,name:pos_realtime_notify.module_category_pos_notification
 msgid "POS Notification Refund"
-msgstr ""
+msgstr "thông báo hoàn tiền trên POS "
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__order_id
 msgid "POS Order"
-msgstr ""
+msgstr "Đơn hàng POS"
 
 #. module: pos_realtime_notify
 #: model:ir.actions.act_window,name:pos_realtime_notify.action_pos_notification
 #: model:ir.ui.menu,name:pos_realtime_notify.menu_pos_notifications
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_list
 msgid "POS Return Approvals"
-msgstr ""
+msgstr "Phê duyệt trả hàng trên POS"
 
 #. module: pos_realtime_notify
 #: model:ir.model,name:pos_realtime_notify.model_pos_notification
 msgid "POS Return Notification"
-msgstr ""
+msgstr "Thông báo trả hàng trên POS"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__session_id
 msgid "POS Session"
-msgstr ""
+msgstr "Ca bán hàng POS"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields.selection,name:pos_realtime_notify.selection__pos_notification__state__pending
 msgid "Pending Approval"
-msgstr ""
+msgstr "Chờ phê duyệt"
 
 #. module: pos_realtime_notify
 #. odoo-javascript
 #: code:addons/pos_realtime_notify/static/src/screens/dialog_return.xml:0
 msgid "Pending Approval..."
-msgstr ""
+msgstr "Chờ phê duyệt..."
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_res_users__pos_config_ids
 msgid "Point of Sale"
-msgstr ""
+msgstr "Điểm bán hàng"
 
 #. module: pos_realtime_notify
 #: model:ir.model,name:pos_realtime_notify.model_pos_config
@@ -337,7 +337,7 @@ msgstr "Cấu hình điểm bán hàng"
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "Point of Sale Information"
-msgstr ""
+msgstr "Thông tin điểm bán hàng"
 
 #. module: pos_realtime_notify
 #: model:ir.model,name:pos_realtime_notify.model_pos_order_line
@@ -352,85 +352,85 @@ msgstr "Đơn hàng điểm bán hàng"
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__state
 msgid "Processing Status"
-msgstr ""
+msgstr "Trạng thái xử lý"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "Quantity"
-msgstr ""
+msgstr "Số lượng"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__rating_ids
 msgid "Ratings"
-msgstr ""
+msgstr "Đánh giá"
 
 #. module: pos_realtime_notify
 #. odoo-javascript
 #: code:addons/pos_realtime_notify/static/src/screens/dialog_return.xml:0
 msgid "Reason:"
-msgstr ""
+msgstr "Lý do"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__recipient_id
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "Recipients"
-msgstr ""
+msgstr "Người nhận"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_refund_reply_wizard_form
 msgid "Refund Approval"
-msgstr ""
+msgstr "Phê duyệt hoàn tiền"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_order__refund_approved
 msgid "Refund Approved"
-msgstr ""
+msgstr "Hoàn tiền đã được phê duyệt"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_order__refund_cancel
 msgid "Refund Cancel"
-msgstr ""
+msgstr "Hủy hoàn tiền"
 
 #. module: pos_realtime_notify
 #: model:ir.model,name:pos_realtime_notify.model_refund_reply_wizard
 msgid "Refund Reply Wizard"
-msgstr ""
+msgstr "Trình phản hồi yêu cầu hoàn tiền"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_order__refund_send
 msgid "Refund Sent"
-msgstr ""
+msgstr "Hoàn tiền đã gửi"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "Reject Refund"
-msgstr ""
+msgstr "Từ chối hoàn tiền"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields.selection,name:pos_realtime_notify.selection__pos_notification__state__rejected
 msgid "Rejected"
-msgstr ""
+msgstr "Từ chối"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_order__user_reject
 msgid "Rejected By User"
-msgstr ""
+msgstr "Từ chối bởi người dùng"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__reject_reason
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_order__reject_reason
 msgid "Rejection Reason"
-msgstr ""
+msgstr "Lý do từ chối"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "Related Products"
-msgstr ""
+msgstr "Sản phẩm liên quan"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.res_config_settings_view_form_inherit_pos_return_v18
 msgid "Require Manager Approval for Refunds"
-msgstr ""
+msgstr "Yêu cầu quản lý phê duyệt hoàn tiền"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_config__require_refund_approval
@@ -438,101 +438,101 @@ msgstr ""
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_res_config_settings__require_refund_approval
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.pos_config_view_form_inherit_pos_reltime
 msgid "Require Refund Approval"
-msgstr ""
+msgstr "Yêu cầu phê duyệt hoàn tiền"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__activity_user_id
 msgid "Responsible User"
-msgstr ""
+msgstr "Người phụ trách"
 
 #. module: pos_realtime_notify
 #. odoo-javascript
 #: code:addons/pos_realtime_notify/static/src/screens/dialog_return.js:0
 msgid "Return request has been sent successfully!"
-msgstr ""
+msgstr "Yêu cầu trả hàng đã được gửi thành công!"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_search
 msgid "Search Notifications"
-msgstr ""
+msgstr "Tìm kiếm thông báo"
 
 #. module: pos_realtime_notify
 #. odoo-javascript
 #: code:addons/pos_realtime_notify/static/src/screens/dialog_return.xml:0
 msgid "Send Refund Request"
-msgstr ""
+msgstr "Gửi yêu cầu hoàn tiền"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "Send to..."
-msgstr ""
+msgstr "Gửi đến..."
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_search
 msgid "Sender"
-msgstr ""
+msgstr "Người gửi"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "Sender Information"
-msgstr ""
+msgstr "Thông tin người gửi"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "Subtotal"
-msgstr ""
+msgstr "Tạm tính"
 
 #. module: pos_realtime_notify
 #: model:res.groups,name:pos_realtime_notify.group_pos_notification_supper_manager
 msgid "Supper Manager"
-msgstr ""
+msgstr "Quản lý cấp cao"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,help:pos_realtime_notify.field_pos_order__refund_approved
 msgid "The refund request has been approved."
-msgstr ""
+msgstr "Yêu cầu hoàn tiền đã được phê duyệt"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,help:pos_realtime_notify.field_pos_order__refund_cancel
 msgid "The refund request has been canceled."
-msgstr ""
+msgstr "Yêu cầu hoàn tiền đã bị hủy"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,help:pos_realtime_notify.field_pos_order__refund_send
 msgid "The refund request has been sent."
-msgstr ""
+msgstr "Yêu cầu hoàn tiền đã được gửi"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.actions.act_window,help:pos_realtime_notify.action_pos_notification
 msgid "This is where you receive return approval requests from POS cashiers."
-msgstr ""
+msgstr "Đây là nơi bạn nhận các yêu cầu phê duyệt trả hàng từ thu ngân POS."
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__name
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_list
 msgid "Title"
-msgstr ""
+msgstr "Tiêu đề"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_search
 msgid "Title / Message"
-msgstr ""
+msgstr "Tiêu đề / Tin nhắn"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_search
 msgid "Today"
-msgstr ""
+msgstr "Hôm nay"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,help:pos_realtime_notify.field_pos_notification__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Loại hoạt động ngoại lệ của bản ghi"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "Unit Price"
-msgstr ""
+msgstr "Đơn giá"
 
 #. module: pos_realtime_notify
 #: model:ir.model,name:pos_realtime_notify.model_res_users
@@ -543,31 +543,31 @@ msgstr "Người dùng"
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__website_message_ids
 msgid "Website Messages"
-msgstr ""
+msgstr "Tin nhắn trên website"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,help:pos_realtime_notify.field_pos_notification__website_message_ids
 msgid "Website communication history"
-msgstr ""
+msgstr "Lịch sử trao đổi trên website"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_search
 msgid "With Order"
-msgstr ""
+msgstr "kèm theo đơn hàng"
 
 #. module: pos_realtime_notify
 #. odoo-javascript
 #: code:addons/pos_realtime_notify/static/src/screens/dialog_return.xml:0
 msgid "Your return request has been approved"
-msgstr ""
+msgstr "Yêu cầu hoàn trả của bạn đã được phê duyệt"
 
 #. module: pos_realtime_notify
 #. odoo-javascript
 #: code:addons/pos_realtime_notify/static/src/screens/dialog_return.xml:0
 msgid "Your return request has been rejected"
-msgstr ""
+msgstr "Yêu cầu hoàn trả của bạn đã bị từ chối"
 
 #. module: pos_realtime_notify
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_form
 msgid "e.g. Refund Request"
-msgstr ""
+msgstr "VD: Yêu cầu hoàn tiền"

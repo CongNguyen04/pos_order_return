@@ -20,38 +20,38 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Actions"
-msgstr ""
+msgstr "Thao tác"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
 msgid "An error occurred while processing the refund: "
-msgstr ""
+msgstr "Đã xảy ra lỗi trong quá trình xử lý hoàn tiền: "
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Back"
-msgstr ""
+msgstr "Quay lại"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "Cancel"
-msgstr ""
+msgstr "Hủy"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.js:0
 msgid "Cancelled"
-msgstr ""
+msgstr "Đã hủy"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Cashier"
-msgstr ""
+msgstr "Thu ngân"
 
 #. module: pos_order_return_v18
 #: model_terms:ir.ui.view,arch_db:pos_order_return_v18.res_config_settings_view_form_inherit_
@@ -62,63 +62,63 @@ msgstr "Cấu hình đơn hàng trả lại trong POS"
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "Confirm Refund"
-msgstr ""
+msgstr "Xác nhận hoàn tiền"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.js:0
 msgid "Could not fetch orders from the system."
-msgstr ""
+msgstr "Không thể tải đơn hàng từ hệ thống."
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.js:0
 msgid "Could not load order details."
-msgstr ""
+msgstr "Không thể tải chi tiết đơn hàng"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.js:0
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Customer"
-msgstr ""
+msgstr "Khách hàng"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Customer:"
-msgstr ""
+msgid "Customer: "
+msgstr "Khách hàng: "
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.js:0
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Date"
-msgstr ""
+msgstr "Ngày"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Date:"
-msgstr ""
+msgid "Date: "
+msgstr "Ngày: "
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "Deselect All"
-msgstr ""
+msgstr "Bỏ chọn tất cả"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Details"
-msgstr ""
+msgstr "Chi tiết"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "Discount"
-msgstr ""
+msgstr "Chiết khấu"
 
 #. module: pos_order_return_v18
 #: model:ir.model.fields,field_description:pos_order_return_v18.field_pos_order_line__discount_product_id
@@ -136,240 +136,240 @@ msgstr "Sản phẩm được giảm giá"
 #: code:addons/pos_order_return_v18/models/res_company.py:0
 #: code:addons/pos_order_return_v18/models/res_config_setting.py:0
 msgid "Enable POS Refunds"
-msgstr ""
+msgstr "Cho phép hoàn tiền trên POS"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.js:0
 msgid "Error"
-msgstr ""
+msgstr "Lỗi"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.js:0
 msgid "Invoiced"
-msgstr ""
+msgstr "Đã xuất hóa đơn"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.js:0
 msgid "New"
-msgstr ""
+msgstr "Mới"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Next Order List"
-msgstr ""
+msgstr "Danh sách đơn hàng tiếp theo"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/controll_button/contronl_button.js:0
 msgid "No discount product found"
-msgstr ""
+msgstr "Không tìm thấy sản phẩm giảm giá."
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "No refundable items available."
-msgstr ""
+msgstr "Không có sản phẩm nào có thể hoàn tiền."
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "Note"
-msgstr ""
+msgstr "Ghi chú"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.js:0
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Order Number"
-msgstr ""
+msgstr "Sô đơn hàng"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Order:"
-msgstr ""
+msgid "Order: "
+msgstr "Đơn hàng: "
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.js:0
 msgid "Paid"
-msgstr ""
+msgstr "Đã thanh toán"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.js:0
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Point of Sale"
-msgstr ""
+msgstr "Điểm bán hàng"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.js:0
 msgid "Posted"
-msgstr ""
+msgstr "Đã ghi sổ"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Previous Order List"
-msgstr ""
+msgstr "Danh sách đơn hàng trước đó"
 
 #. module: pos_order_return_v18
 #: model:ir.model.fields,field_description:pos_order_return_v18.field_pos_order_line__price_unit_not_tax
 msgid "Price Unit (Not Tax)"
-msgstr ""
+msgstr "Đơn giá"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "Product"
-msgstr ""
+msgstr "Sản phẩm"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "Quantity"
-msgstr ""
+msgstr "Số lượng"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.js:0
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Receipt Number"
-msgstr ""
+msgstr "Số biên lai"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Receipt:"
-msgstr ""
+msgid "Receipt: "
+msgstr "Biên lai: "
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/js/control_buttons/control_buttons.xml:0
 #: code:addons/pos_order_return_v18/static/src/screen/controll_button/control_button.xml:0
 msgid "Refund"
-msgstr ""
+msgstr "Hoàn tiền"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
 msgid "Refund Error"
-msgstr ""
+msgstr "Lỗi hoàn tiền"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.js:0
 msgid "Refund Order"
-msgstr ""
+msgstr "Đơn hoàn trả"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Refundable:"
-msgstr ""
+msgid "Refundable: "
+msgstr "Có thể hoàn tiền: "
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "Refunded:"
-msgstr ""
+msgstr "Đã hoàn tiền: "
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Search System Orders..."
-msgstr ""
+msgstr "Tìm kiếm đơn hàng trong hệ thống..."
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "Select All"
-msgstr ""
+msgstr "Chọn tất cả"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
-msgid "Selected:"
-msgstr ""
+msgid "Selected: "
+msgstr "Đã chọn: "
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Showing"
-msgstr ""
+msgstr "Đang hiển thị"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Status"
-msgstr ""
+msgstr "Trạng thái"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Status:"
-msgstr ""
+msgid "Status: "
+msgstr "Trạng thái: "
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "Subtotal"
-msgstr ""
+msgstr "Tạm tính"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Total"
-msgstr ""
+msgstr "Tổng"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Total Refund Amount:"
-msgstr ""
+msgid "Total Refund Amount: "
+msgstr "Tổng số tiền hoàn: "
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Total:"
-msgstr ""
+msgid "Total: "
+msgstr "Tổng: "
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "Unit Price"
-msgstr ""
+msgstr "Đơn giá"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "View Details"
-msgstr ""
+msgstr "Xem thông tin chi tiết"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "items selected"
-msgstr ""
+msgstr "Các mục đã chọn"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "of"
-msgstr ""
+msgstr "thuộc"
 
 #. module: pos_order_return_v18
 #. odoo-javascript
 #: code:addons/pos_order_return_v18/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "orders"
-msgstr ""
+msgstr "Đơn hàng"

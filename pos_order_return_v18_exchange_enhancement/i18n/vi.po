@@ -18,18 +18,18 @@ msgstr ""
 #. module: pos_order_return_v18_exchange_enhancement
 #: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.view_pos_config_form
 msgid "Allow Exchange Only with Equal or Higher Priced Products"
-msgstr ""
+msgstr "Chỉ cho phép đổi sang sản phẩm mới có giá tương đương hoặc cao hơn"
 
 #. module: pos_order_return_v18_exchange_enhancement
 #: model:ir.model.fields,field_description:pos_order_return_v18_exchange_enhancement.field_pos_config__exchange_allow_equal_or_higher
 msgid "Allow Exchange with Equal or Higher Price"
-msgstr ""
+msgstr "Cho phép đổi hàng với giá tương đương hoặc cao hơn"
 
 #. module: pos_order_return_v18_exchange_enhancement
 #. odoo-javascript
 #: code:addons/pos_order_return_v18_exchange_enhancement/static/src/js/dialog_return.js:0
 msgid "An error occurred while processing the refund: "
-msgstr ""
+msgstr "Đã xảy ra lỗi khi xử lý hoàn trả"
 
 #. module: pos_order_return_v18_exchange_enhancement
 #: model:ir.model,name:pos_order_return_v18_exchange_enhancement.model_res_company
@@ -45,41 +45,41 @@ msgstr "Cài đặt cấu hình"
 #: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.res_config_setting_view_inherit_pos_order_return_v18
 #: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.view_pos_config_form
 msgid "Enable Product Exchange"
-msgstr ""
+msgstr "Cho phép đổi hàng"
 
 #. module: pos_order_return_v18_exchange_enhancement
 #: model:ir.model.fields,field_description:pos_order_return_v18_exchange_enhancement.field_pos_config__enable_exchange_pos
 #: model:ir.model.fields,field_description:pos_order_return_v18_exchange_enhancement.field_res_company__is_enabled_exchange
 #: model:ir.model.fields,field_description:pos_order_return_v18_exchange_enhancement.field_res_config_settings__is_enabled_exchange
 msgid "Enable product exchange feature in POS"
-msgstr ""
+msgstr "Kích hoạt tính năng đổi sản phảm trong POS"
 
 #. module: pos_order_return_v18_exchange_enhancement
 #. odoo-javascript
 #: code:addons/pos_order_return_v18_exchange_enhancement/static/src/xml/dialog_return.xml:0
 msgid "Exchange"
-msgstr ""
+msgstr "Đổi hàng"
 
 #. module: pos_order_return_v18_exchange_enhancement
 #: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.res_config_setting_view_inherit_pos_order_return_v18
 msgid "If enabled, this POS Enable product Exchange in POS"
-msgstr ""
+msgstr "Khi bật tính năng này, POS sẽ cho phép thực hiện đổi hàng"
 
 #. module: pos_order_return_v18_exchange_enhancement
 #: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.view_pos_config_form
 msgid "If enabled, this POS allows Exchange with Equal or Higher Price"
-msgstr ""
+msgstr "Khi bật tinh năng này, POS chỉ cho phép đổi hàng với sản phẩm có giá tương đương hoặc cao hơn"
 
 #. module: pos_order_return_v18_exchange_enhancement
 #: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.view_pos_config_form
 msgid "If enabled, this POS allows product exchanges."
-msgstr ""
+msgstr "Khi bật tính năng này, POS cho phép thực hiện đổi hàng"
 
 #. module: pos_order_return_v18_exchange_enhancement
 #. odoo-javascript
 #: code:addons/pos_order_return_v18_exchange_enhancement/static/src/xml/product_screen.xml:0
 msgid "Payment"
-msgstr ""
+msgstr "Thanh toán"
 
 #. module: pos_order_return_v18_exchange_enhancement
 #: model:ir.model,name:pos_order_return_v18_exchange_enhancement.model_pos_config
@@ -90,16 +90,16 @@ msgstr "Cấu hình điểm bán hàng"
 #. odoo-javascript
 #: code:addons/pos_order_return_v18_exchange_enhancement/static/src/js/dialog_return.js:0
 msgid "Refund Error"
-msgstr ""
+msgstr "Lỗi hoàn tiền"
 
 #. module: pos_order_return_v18_exchange_enhancement
 #. odoo-javascript
 #: code:addons/pos_order_return_v18_exchange_enhancement/static/src/xml/payment_screen.xml:0
 msgid "eWallet"
-msgstr ""
+msgstr "ví điện tử"
 
 #. module: pos_order_return_v18_exchange_enhancement
 #. odoo-javascript
 #: code:addons/pos_order_return_v18_exchange_enhancement/static/src/xml/payment_screen.xml:0
 msgid "eWallet Refund"
-msgstr ""
+msgstr "hoàn tiền qua ví điện tử"

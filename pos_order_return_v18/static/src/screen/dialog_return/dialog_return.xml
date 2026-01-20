@@ -7,23 +7,23 @@
                 <div class="order-info-header bg-light p-3 mb-3 rounded">
                     <div class="row">
                         <div class="col-md-6">
-                            <strong>Order:</strong>
+                            <strong>Order: </strong>
                             <t t-esc="props.order.name"/>
                             <br/>
-                            <strong>Receipt:</strong>
+                            <strong>Receipt: </strong>
                             <t t-esc="props.order.pos_reference"/>
                             <br/>
-                            <strong>Date:</strong>
+                            <strong>Date: </strong>
                             <t t-esc="this.getDate()"/>
                         </div>
                         <div class="col-md-6">
-                            <strong>Customer:</strong>
+                            <strong>Customer: </strong>
                             <t t-esc="this.getPartnerName()"/>
                             <br/>
-                            <strong>Total:</strong>
+                            <strong>Total: </strong>
                             <t t-esc="this.formatCurrency(this.getOrderTotal())"/>
                             <br/>
-                            <strong>Status:</strong>
+                            <strong>Status: </strong>
                             <t t-esc="getStatus(props.order)"/>
                         </div>
                     </div>
@@ -111,7 +111,7 @@
                         <!-- Total Refund Amount -->
                         <div class="total-refunded m-3 p-2 bg-light rounded" style="margin-top: 0 !important;">
                             <div class="d-flex justify-content-between align-items-center">
-                                <strong>Total Refund Amount:</strong>
+                                <strong>Total Refund Amount: </strong>
                                 <span class="h5 mb-0 text-primary">
                                     <t t-esc="this.formatCurrency(totalRefundAmount)"/>
                                 </span>

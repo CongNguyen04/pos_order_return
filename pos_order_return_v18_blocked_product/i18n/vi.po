@@ -38,7 +38,7 @@ msgstr "Bị chặn cho trả hàng tại điểm bán"
 #. module: pos_order_return_v18_blocked_product
 #: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_product.res_config_setting_inherit_pos_order_return_v18_blocked_product
 msgid "Non-Returnable Products return order in POS"
-msgstr ""
+msgstr "Danh mục sản phẩm không áp dụng hoàn trả"
 
 #. module: pos_order_return_v18_blocked_product
 #: model:ir.model,name:pos_order_return_v18_blocked_product.model_product_product
@@ -54,4 +54,4 @@ msgstr "Chọn sản phẩm bị chặn cho trả lại đơn hàng tại điể
 #. odoo-javascript
 #: code:addons/pos_order_return_v18_blocked_product/static/src/js/dialog_return.js:0
 msgid "The product is blocked and cannot be refunded."
-msgstr ""
+msgstr "Sản phẩm này đã bị chặn và không thể hoàn tiền."

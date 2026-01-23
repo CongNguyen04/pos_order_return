@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<template id="template" xml:space='preserve'>
+
+    <t t-name="pos_order_return_v18_blocked_discount_loyalty.RefundOptionsDialog" t-inherit='pos_order_return_v18.RefundOptionsDialog' t-inherit-mode='extension'>
+        <xpath expr="//div[@class='messages-warning-order']" position="inside">
+            <span class='text-warning' t-if='is_show_messages_order_blocked_discount' t-esc='text_messages_order_blocked_discount' />
+        </xpath>
+    </t>
+
+</template>

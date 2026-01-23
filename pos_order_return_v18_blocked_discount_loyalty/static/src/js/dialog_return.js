@@ -39,9 +39,6 @@ patch(RefundOptionsDialog.prototype, {
     },
 
     getTextBlockedProductCategory(line) {
-        const order = this?.props?.order
-        const is_order_blocked_discount_loyalty = order?.is_blocked_discount_loyalty
-
         if (line.is_blocked_discount_loyalty) {
             return 'This product cannot be returned due to promotion'
         }
@@ -51,10 +48,21 @@ patch(RefundOptionsDialog.prototype, {
         if (line.is_blocked_reward_limit) {
             return 'Only the purchased quantity of this product can be returned'
         }
+        return super.getTextBlockedProductCategory(line)
+    },
+
+    get text_messages_order_blocked_discount() {
+        const order = this?.props?.order
+        const is_order_blocked_discount_loyalty = order?.is_blocked_discount_loyalty
         if (is_order_blocked_discount_loyalty) {
             return 'This order cannot be returned due to promotion rules'
         }
-        return super.getTextBlockedProductCategory(line)
+    },
+
+    get is_show_messages_order_blocked_discount() {
+        const order = this?.props?.order
+        const is_order_blocked_discount_loyalty = order?.is_blocked_discount_loyalty
+        return is_order_blocked_discount_loyalty || false
     }
 
 })

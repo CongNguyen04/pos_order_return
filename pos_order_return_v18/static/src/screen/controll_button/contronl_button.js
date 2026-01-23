@@ -7,7 +7,12 @@ patch(ControlButtons.prototype, {
     clickAllOrder() {
         this.pos.showScreen("SystemOrdersScreen");
     },
-
+    
+    get is_enabled_refund() {
+        const pos = this?.pos
+        return pos?.config?.is_enabled_refund || false
+    },
+    
     async apply_discount(pc) {
         const order = this.pos.get_order();
         const lines = order.get_orderlines();

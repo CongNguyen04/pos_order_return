@@ -6,6 +6,5 @@ class ResCompany(models.Model):
 
     is_enabled_exchange = fields.Boolean(
         string="Enable product exchange feature in POS",
-        default=True,
         index=True,
     )

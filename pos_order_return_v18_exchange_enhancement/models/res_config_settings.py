@@ -10,7 +10,6 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.is_enabled_exchange",
         readonly=False,
         string="Enable product exchange feature in POS",
-        default=True,
         index=True,
     )
 

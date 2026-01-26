@@ -32,30 +32,8 @@ class PosConfig(models.Model):
     def send_pos_alert(self, title, message, order_id, employee_id, order_line_ids):
         try:
             # Tìm user_id từ employee
-            user_ids = []
-            list_user_ids = []
-            user_base_and_manager_pos = self.env["res.users"].search(
-                [("pos_config_ids", "in", self.id)]
-            )
-            user_supper_manager = self.env.ref(
-                "pos_realtime_notify.group_pos_notification_supper_manager"
-            ).users
-            user_manager = self.env.ref(
-                "pos_realtime_notify.group_pos_notification_manager"
-            ).users
-
-            if user_base_and_manager_pos or user_supper_manager or user_manager:
-                user_ids.extend([*user_base_and_manager_pos, *user_supper_manager])
-            else:
-                raise UserError('Not config user send message')
+            user_ids, list_user_ids = self._get_notify_users()
             
-            if user_supper_manager or user_manager:
-                list_user_ids.extend(
-                    [*user_manager.ids, *user_supper_manager.ids]
-                )
-            else:
-                raise UserError('Not config user manager send message')
-
             # Tạo bản ghi lưu trữ
             notification = (
                 self.env["pos.notification"]
@@ -93,10 +71,37 @@ class PosConfig(models.Model):
                 order = self.env["pos.order"].sudo().browse(order_id)
                 if order_id:
                     order.write({"refund_send": True})
-            self.send_messages_to_discuss(list_user_ids, notification.id, order)
-            return {"success": True, "notification_id": notification.id}
+            # self.send_messages_to_discuss(list_user_ids, notification.id, order)
+            return {"success": True, "notification_id": notification.id, "list_user_ids": list_user_ids, "order_id": order_id}
         except Exception as e:
             raise UserError(f'Send messages error {e}')
+
+    def _get_notify_users(self):
+        user_ids = []
+        list_user_ids = []
+        user_base_and_manager_pos = self.env["res.users"].search(
+            [("pos_config_ids", "in", self.id)]
+        )
+        user_supper_manager = self.env.ref(
+            "pos_realtime_notify.group_pos_notification_supper_manager"
+        ).users
+        user_manager = self.env.ref(
+            "pos_realtime_notify.group_pos_notification_manager"
+        ).users
+
+        if user_base_and_manager_pos or user_supper_manager or user_manager:
+            user_ids.extend([*user_base_and_manager_pos, *user_supper_manager])
+        else:
+            raise UserError('Not config user send message')
+        
+        if user_supper_manager or user_manager:
+            list_user_ids.extend(
+                [*user_manager.ids, *user_supper_manager.ids]
+            )
+        else:
+            raise UserError('Not config user manager send message')
+
+        return user_ids, list_user_ids
 
     def send_messages_to_discuss(self, list_user_ids, notify_id, order_id, type: Optional[str]=None):
         try:
@@ -118,6 +123,10 @@ class PosConfig(models.Model):
                 web_base_url = f"{scheme}://{host}"
             link = f'{web_base_url}/odoo/action-{action_id}/{notify_id}'
 
+            order = self.env["pos.order"].sudo().browse(order_id)
+            if not order:
+                raise ValidationError('Not order in send messages to discuss ')
+
             for user_recipient in list_user_ids_fillter:
                 _logger.info(f'Send messages..........')
                 partnet_recipient_id = self.env['res.users'].browse(user_recipient).partner_id
@@ -129,7 +138,7 @@ class PosConfig(models.Model):
                 if not channel:
                     raise ValueError("Failed to get or create private chat channel!")
                 
-                body = self._get_template_body_messages(type, sender_user, link, notify_id, partnet_recipient_id, order_id)
+                body = self._get_template_body_messages(type, sender_user, link, notify_id, partnet_recipient_id, order)
 
                 channel.with_context(
                     mail_post_autofollow=False,
@@ -143,6 +152,7 @@ class PosConfig(models.Model):
                     author_id=sender_user.partner_id.id,
                     partner_ids=[partnet_recipient_id.id],
                 )
+            return {'success': True, 'config_id': self.id, 'notify_id': notify_id}
         except Exception as e:
             raise ValidationError(f'Error send messages to discuss pos config notify {e}')
 

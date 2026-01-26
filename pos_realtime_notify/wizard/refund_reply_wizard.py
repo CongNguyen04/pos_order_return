@@ -39,7 +39,7 @@ class RefundReplyWizard(models.TransientModel):
         sender_user_ids = notification_id.sender_user_id.ids
         if not sender_user_ids:
             raise ValidationError('Not sender user id in Refund Reply Wizard')
-        notification_id.pos_config_id.send_messages_to_discuss(sender_user_ids, notification_id.id, notification_id.order_id, 'rejected')
+        notification_id.pos_config_id.send_messages_to_discuss(sender_user_ids, notification_id.id, notification_id.order_id.id, 'rejected')
         _logger.info(
             f"Từ chối hoàn tiền cho notification {notification_id.id} với lý do: {self.note}"
         )

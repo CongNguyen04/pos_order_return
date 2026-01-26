@@ -128,6 +128,9 @@ patch(RefundOptionsDialog.prototype, {
             );
 
             console.log('Đã gửi thông báo thành công:', result);
+            if (result.success) {
+                this.sendMessagesToDiscuss(result)
+            }
             this.props.order.refund_send = true
             this.notification.add(_t("Return request has been sent successfully!"), {
                 type: "success"
@@ -149,4 +152,31 @@ patch(RefundOptionsDialog.prototype, {
         }
         console.log("Yêu cầu hoàn tiền đã được phê duyệt!");
     },
+
+    async sendMessagesToDiscuss(result) {
+        console.log("Send message to discuss........");
+        try {
+            const res = await this.orm.call(
+                "pos.config",
+                "send_messages_to_discuss",
+                [[this.env.services.pos.config.id]],
+                {
+                    list_user_ids: result.list_user_ids,
+                    notify_id: result.notification_id,
+                    order_id: result.order_id,
+                }
+            );
+            if(res.success){
+                console.log("send messages to discuss successfully");
+                
+            }
+        } catch (error) {
+            console.error(`Error send messages to discuss ${error}`);
+            this.notification.add(_t("Error send messages to discuss"), {
+                type: "danger"
+            });
+        }
+
+    }
+
 })

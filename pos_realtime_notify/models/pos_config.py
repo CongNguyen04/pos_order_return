@@ -2,6 +2,9 @@ from odoo import models, api, fields
 from odoo.osv import expression
 from odoo.exceptions import ValidationError, UserError
 import logging
+from markupsafe import Markup
+from odoo.http import request
+from typing import Optional
 
 _logger = logging.getLogger(__name__)
 
@@ -52,7 +55,7 @@ class PosConfig(models.Model):
                 )
             else:
                 raise UserError('Not config user manager send message')
-                
+
             # Tạo bản ghi lưu trữ
             notification = (
                 self.env["pos.notification"]
@@ -90,6 +93,94 @@ class PosConfig(models.Model):
                 order = self.env["pos.order"].sudo().browse(order_id)
                 if order_id:
                     order.write({"refund_send": True})
+            self.send_messages_to_discuss(list_user_ids, notification.id, order)
             return {"success": True, "notification_id": notification.id}
         except Exception as e:
             raise UserError(f'Send messages error {e}')
+
+    def send_messages_to_discuss(self, list_user_ids, notify_id, order_id, type: Optional[str]=None):
+        try:
+            _logger.info(f'Send messages..........')
+            sender_user = self.env.user
+            if not sender_user:
+                raise ValidationError('Not user send in send messages to discuss')
+            list_user_ids_fillter = list(dict.fromkeys(list_user_ids))
+            if not list_user_ids_fillter:
+                raise ValidationError('Not list user recipient in send messages to discuss ')
+
+            scheme = request.httprequest.scheme
+            host = request.httprequest.host
+            action_id = self.env.ref('pos_realtime_notify.action_pos_notification').id
+            web_base_url = None
+            if not scheme or not host:
+                web_base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
+            else:
+                web_base_url = f"{scheme}://{host}"
+            link = f'{web_base_url}/odoo/action-{action_id}/{notify_id}'
+
+            for user_recipient in list_user_ids_fillter:
+                _logger.info(f'Send messages..........')
+                partnet_recipient_id = self.env['res.users'].browse(user_recipient).partner_id
+                channel = (
+                    self.env["discuss.channel"]
+                    .with_user(sender_user)
+                    .channel_get([sender_user.partner_id.id, partnet_recipient_id.id])
+                )
+                if not channel:
+                    raise ValueError("Failed to get or create private chat channel!")
+                
+                body = self._get_template_body_messages(type, sender_user, link, notify_id, partnet_recipient_id, order_id)
+
+                channel.with_context(
+                    mail_post_autofollow=False,
+                    mail_create_nosubscribe=True,
+                    mail_create_nolog=True,
+                    from_sender=sender_user.id
+                ).sudo().message_post(
+                    body=body,
+                    message_type="comment",
+                    subtype_xmlid="mail.mt_comment",
+                    author_id=sender_user.partner_id.id,
+                    partner_ids=[partnet_recipient_id.id],
+                )
+        except Exception as e:
+            raise ValidationError(f'Error send messages to discuss pos config notify {e}')
+
+    def _get_template_body_messages(self, type, sender_user, link, notify_id, partnet_recipient_id, order_id):
+        body = None
+        if not type:
+            body = Markup(
+                f"<p>Request to approve the reimbursement.</p>"
+                f"<p>From: <b>{sender_user.name}</b></p>"
+                f"<p>To: <b>{partnet_recipient_id.name}</b></p>"
+                f"<p>Please review and approve: "
+                f"<a href=\"{link}\" target=\"_blank\">{link}</a></p>"
+                f"<p>View and approve reimbursement form ID <b>{notify_id}</b></p>"
+            )
+        elif type == 'reply':
+            body = Markup(
+                f"<p>Request to approve the reimbursement.</p>"
+                f"<p>From: <b>{sender_user.name}</b></p>"
+                f"<p>To: <b>{partnet_recipient_id.name}</b></p>"
+                f"<p>Your return request has been successfully approved: "
+                f"<a href=\"{link}\" target=\"_blank\">{link}</a></p>"
+                f"<p>Order ID: <b>{order_id.id}</b></p>"
+                f"<p>Order Ref: <b>{order_id.name}</b></p>"
+                f"<p>Receipt Number: <b>{order_id.pos_reference}</b></p>"
+                f"<p>POS: <b>{order_id.config_id.name}</b></p>"
+            )
+        else:
+            body = Markup(
+                f"<p>Request to approve the reimbursement.</p>"
+                f"<p>From: <b>{sender_user.name}</b></p>"
+                f"<p>To: <b>{partnet_recipient_id.name}<b></p>"
+                f"<p>Your return request has been rejected: "
+                f"<a href=\"{link}\" target=\"_blank\">{link}</a></p>"
+                f"<p>Order ID: <b>{order_id.id}</b></p>"
+                f"<p>Order Ref: <b>{order_id.name}</b></p>"
+                f"<p>Receipt Number: <b>{order_id.pos_reference}</b></p>"
+                f"<p>POS: <b>{order_id.config_id.name}</b></p>"
+                f"<p>Note: <b>{order_id.reject_reason}</b></p>"
+            )
+
+        return body

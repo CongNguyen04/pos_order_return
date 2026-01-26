@@ -25,7 +25,7 @@ msgstr " .trên POS"
 #. odoo-javascript
 #: code:addons/pos_realtime_notify/static/src/screens/dialog_return.js:0
 msgid "A return request has been submitted by "
-msgstr "Một yêu cầu hoàn trả đã được gửi bởi"
+msgstr "Một yêu cầu hoàn trả đã được gửi bởi "
 
 #. module: pos_realtime_notify
 #. odoo-javascript
@@ -35,8 +35,9 @@ msgstr "Đã xảy ra lỗi khi gửi yêu cầu hoàn trả"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields.selection,name:pos_realtime_notify.selection__pos_notification__state__approved
+#: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_list
 msgid "Approval"
-msgstr "phê duyệt"
+msgstr "Phê duyệt"
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_refund_reply_wizard__note
@@ -283,13 +284,14 @@ msgstr "Các dòng sản phẩm trong đơn"
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__pos_config_id
 #: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_search
+#: model_terms:ir.ui.view,arch_db:pos_realtime_notify.view_pos_notification_list
 msgid "POS"
-msgstr "điểm bán hàng"
+msgstr "Điểm bán hàng"
 
 #. module: pos_realtime_notify
 #: model:ir.module.category,name:pos_realtime_notify.module_category_pos_notification
 msgid "POS Notification Refund"
-msgstr "thông báo hoàn tiền trên POS "
+msgstr "Thông báo hoàn tiền trên POS "
 
 #. module: pos_realtime_notify
 #: model:ir.model.fields,field_description:pos_realtime_notify.field_pos_notification__order_id

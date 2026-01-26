@@ -118,6 +118,7 @@ class PosNotification(models.Model):
             else:
                 _logger.warning(f"No active session for POS {self.pos_config_id.name}")
             self.write({"state": "approved"})
+            self.pos_config_id.send_messages_to_discuss(self.sender_user_id.ids, self.id, self.order_id, 'reply')
         except Exception as e:
             raise UserError(f"Error send reply {e}")
 

@@ -94,6 +94,7 @@ class PosOrder(models.Model):
                 if order.employee_id
                 else None
             ),
+            "cashier": order.cashier or "",
             "user_id": (
                 [order.user_id.id, order.user_id.name] if order.user_id else None
             ),

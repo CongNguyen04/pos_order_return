@@ -18,7 +18,7 @@ msgstr ""
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model.fields,field_description:pos_order_return_v18_blocked_discount_loyalty.field_loyalty_program__is_blocked_product_reward_limit
 msgid "Allow Limited Return of Gifted Products"
-msgstr "Cho phép hoàn trả có điều kiện đối với sản phẩm khuyến mãi"
+msgstr "Cho phép trả sản phẩm được tặng có giới hạn"
 
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model.fields,field_description:pos_order_return_v18_blocked_discount_loyalty.field_loyalty_program__is_blocked_return_in_pos
@@ -54,7 +54,7 @@ msgstr "Đơn hàng điểm bán hàng"
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model.fields,field_description:pos_order_return_v18_blocked_discount_loyalty.field_loyalty_program__is_blocked_product_reward
 msgid "Prevent Return of Gifted Products"
-msgstr "Không cho phép hoàn trả sản phẩm "
+msgstr "Không cho phép hoàn trả sản phẩm được tặng "
 
 #. module: pos_order_return_v18_blocked_discount_loyalty
 #: model:ir.model.fields,field_description:pos_order_return_v18_blocked_discount_loyalty.field_loyalty_program__is_blocked_order_return_in_pos

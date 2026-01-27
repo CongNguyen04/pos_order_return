@@ -142,7 +142,7 @@ export class SystemOrdersScreen extends Component {
     }
 
     getCashier(order) {
-        return order.employee_id ? order.employee_id[1] : "";
+        return order.employee_id ? order.employee_id[1] : order.cashier;
     }
 
     getConfig(order) {

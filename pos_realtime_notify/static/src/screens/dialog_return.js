@@ -12,7 +12,7 @@ patch(RefundOptionsDialog.prototype, {
         this.notification = useService("notification");
         this.orm = useService("orm");
         this.busService = useService('bus_service')
-        const currenPosId = this.props.order.config_id.id
+        const currenPosId = this.props.order.config_id?.id ?? this.props.order.config?.id
         const channelPos = `reply_pos_${currenPosId}`
         this.refundState = useState({
             rejectReason: this.props.order?.reject_reason || "",

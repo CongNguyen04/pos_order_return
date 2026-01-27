@@ -33,12 +33,12 @@ msgstr "Cài đặt cấu hình"
 #: model:ir.model.fields,help:pos_order_return_v18_blocked_product.field_product_product__is_blocked_return_pos
 #: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_product.res_config_setting_inherit_pos_order_return_v18_blocked_product
 msgid "Non-Returnable Products"
-msgstr "Bị chặn cho trả hàng tại điểm bán"
+msgstr "Sản phẩm không được phép hoàn trả"
 
 #. module: pos_order_return_v18_blocked_product
 #: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_product.res_config_setting_inherit_pos_order_return_v18_blocked_product
 msgid "Non-Returnable Products return order in POS"
-msgstr "Danh mục sản phẩm không áp dụng hoàn trả"
+msgstr "Sản phẩm không áp dụng hoàn trả trên POS"
 
 #. module: pos_order_return_v18_blocked_product
 #: model:ir.model,name:pos_order_return_v18_blocked_product.model_product_product

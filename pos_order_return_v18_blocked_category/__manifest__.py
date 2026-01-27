@@ -25,9 +25,10 @@
         'pos_order_return_v18',
     ],
 
-    'data': [
-        'security/ir.model.access.csv',
-        'views/res_config_setting_view.xml',
+    "data": [
+        "security/ir.model.access.csv",
+        "views/product_category_views.xml",
+        "views/res_config_setting_view.xml"
     ],
 
     'assets': {

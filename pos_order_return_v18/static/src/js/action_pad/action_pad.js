@@ -7,9 +7,3 @@ patch(ActionpadWidget, {
         disablePayment: { type: Boolean, optional: true },
     }
 })
-
-patch(ActionpadWidget.prototype, {
-    onChangeDisabledButtonPayment() {
-        return !!this.props.disablePayment;
-    }
-})

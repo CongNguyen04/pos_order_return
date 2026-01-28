@@ -33,7 +33,7 @@ class PosConfig(models.Model):
         try:
             # Tìm user_id từ employee
             user_ids, list_user_ids = self._get_notify_users()
-            
+            user_ids_filter = list(dict.fromkeys(user_ids))
             # Tạo bản ghi lưu trữ
             notification = (
                 self.env["pos.notification"]
@@ -65,12 +65,12 @@ class PosConfig(models.Model):
                 "pos_config_name": self.name,
             }
 
-            if user_ids:
-                for user in user_ids:
+            if user_ids_filter:
+                for user in user_ids_filter:
                     user._bus_send("pos_alert", payload)
-                order = self.env["pos.order"].sudo().browse(order_id)
-                if order_id:
-                    order.write({"refund_send": True})
+            order = self.env["pos.order"].sudo().browse(order_id)
+            if order_id:
+                order.write({"refund_send": True})
             # self.send_messages_to_discuss(list_user_ids, notification.id, order)
             return {"success": True, "notification_id": notification.id, "list_user_ids": list_user_ids, "order_id": order_id}
         except Exception as e:
@@ -90,7 +90,7 @@ class PosConfig(models.Model):
         ).users
 
         if user_base_and_manager_pos or user_supper_manager or user_manager:
-            user_ids.extend([*user_base_and_manager_pos, *user_supper_manager])
+            user_ids.extend([*user_base_and_manager_pos, *user_supper_manager, *user_manager])
         else:
             raise UserError('Not config user send message')
         

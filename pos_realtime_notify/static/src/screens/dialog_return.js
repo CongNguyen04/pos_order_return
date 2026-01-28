@@ -147,6 +147,7 @@ patch(RefundOptionsDialog.prototype, {
         if (payload.refund_approved) {
             this.props.order.refund_approved = payload.refund_approved
         } else if (payload.refund_cancel) {
+            this.onDeselectAll()
             this.props.order.refund_cancel = payload.refund_cancel
             this.refundState.rejectReason = payload.reason
         }

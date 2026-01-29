@@ -47,15 +47,13 @@ class PosNotification(models.Model):
         """Lọc thông báo theo POS mà user quản lý"""
         user = self.env.user
         pos_ids = user.pos_config_ids.ids
-        if not user.has_group("base.group_system"):
+        if user:
             if pos_ids:
                 domain = expression.AND(
                     [domain or [], [("pos_config_id", "in", pos_ids)]]
                 )
             else:
                 domain = expression.AND([domain or [], []])
-        elif user.has_group("base.group_system"):
-            domain = expression.AND([domain or []])
 
         return super()._search(domain, offset=offset, limit=limit, order=order)
 

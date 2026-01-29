@@ -22,6 +22,63 @@ msgid " .At POS "
 msgstr " .trên POS"
 
 #. module: pos_realtime_notify
+#. odoo-python
+#: code:addons/pos_realtime_notify/models/pos_config.py:0
+msgid ""
+"<p>Request to approve the reimbursement.</p><p>From: <b>%s</b></p><p>To: "
+"<b>%s</b></p><p>Please review and approve: <a href=\"%s\" "
+"target=\"_blank\">%s</a></p><p>View and approve reimbursement form ID "
+"<b>%s</b></p>"
+msgstr ""
+"<p>Yêu cầu phê duyệt hoàn tiền.</p>"
+"<p>Từ: <b>%s</b></p>"
+"<p>Đến: <b>%s</b></p>"
+"<p>Vui lòng xem xét và phê duyệt: "
+"<a href=\"%s\" target=\"_blank\">%s</a></p>"
+"<p>Xem và phê duyệt phiếu hoàn tiền ID <b>%s</b></p>"
+
+
+#. module: pos_realtime_notify
+#. odoo-python
+#: code:addons/pos_realtime_notify/models/pos_config.py:0
+msgid ""
+"<p>Request to approve the reimbursement.</p><p>From: <b>%s</b></p><p>To: "
+"<b>%s</b></p><p>Your return request has been rejected: <a href=\"%s\" "
+"target=\"_blank\">%s</a></p><p>Order ID: <b>%s</b></p><p>Order Ref: "
+"<b>%s</b></p><p>Receipt Number: <b>%s</b></p><p>POS: <b>%s</b></p><p>Note: "
+"<b>%s</b></p>"
+msgstr ""
+"<p>Yêu cầu phê duyệt hoàn tiền.</p>"
+"<p>Từ: <b>%s</b></p>"
+"<p>Đến: <b>%s</b></p>"
+"<p>Yêu cầu hoàn trả của bạn đã bị từ chối: "
+"<a href=\"%s\" target=\"_blank\">%s</a></p>"
+"<p>Mã đơn hàng: <b>%s</b></p>"
+"<p>Mã tham chiếu đơn hàng: <b>%s</b></p>"
+"<p>Số hóa đơn: <b>%s</b></p>"
+"<p>Điểm bán hàng (POS): <b>%s</b></p>"
+"<p>Lý do từ chối: <b>%s</b></p>"
+
+#. module: pos_realtime_notify
+#. odoo-python
+#: code:addons/pos_realtime_notify/models/pos_config.py:0
+msgid ""
+"<p>Request to approve the reimbursement.</p><p>From: <b>%s</b></p><p>To: "
+"<b>%s</b></p><p>Your return request has been successfully approved: <a "
+"href=\"%s\" target=\"_blank\">%s</a></p><p>Order ID: <b>%s</b></p><p>Order "
+"Ref: <b>%s</b></p><p>Receipt Number: <b>%s</b></p><p>POS: <b>%s</b></p>"
+msgstr ""
+"<p>Yêu cầu phê duyệt hoàn tiền.</p>"
+"<p>Từ: <b>%s</b></p>"
+"<p>Đến: <b>%s</b></p>"
+"<p>Yêu cầu hoàn trả của bạn đã được phê duyệt thành công: "
+"<a href=\"%s\" target=\"_blank\">%s</a></p>"
+"<p>Mã đơn hàng: <b>%s</b></p>"
+"<p>Mã tham chiếu đơn hàng: <b>%s</b></p>"
+"<p>Số hóa đơn: <b>%s</b></p>"
+"<p>Điểm bán hàng (POS): <b>%s</b></p>"
+
+#. module: pos_realtime_notify
 #. odoo-javascript
 #: code:addons/pos_realtime_notify/static/src/screens/dialog_return.js:0
 msgid "A return request has been submitted by "

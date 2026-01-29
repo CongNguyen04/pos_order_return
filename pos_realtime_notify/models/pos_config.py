@@ -1,4 +1,4 @@
-from odoo import models, api, fields
+from odoo import models, api, fields, _
 from odoo.osv import expression
 from odoo.exceptions import ValidationError, UserError
 import logging
@@ -160,37 +160,73 @@ class PosConfig(models.Model):
         body = None
         if not type:
             body = Markup(
-                f"<p>Request to approve the reimbursement.</p>"
-                f"<p>From: <b>{sender_user.name}</b></p>"
-                f"<p>To: <b>{partnet_recipient_id.name}</b></p>"
-                f"<p>Please review and approve: "
-                f"<a href=\"{link}\" target=\"_blank\">{link}</a></p>"
-                f"<p>View and approve reimbursement form ID <b>{notify_id}</b></p>"
+                _(
+                    "<p>Request to approve the reimbursement.</p>"
+                    "<p>From: <b>%s</b></p>"
+                    "<p>To: <b>%s</b></p>"
+                    "<p>Please review and approve: "
+                    "<a href=\"%s\" target=\"_blank\">%s</a></p>"
+                    "<p>View and approve reimbursement form ID <b>%s</b></p>"
+                )
+                % (
+                    sender_user.name,
+                    partnet_recipient_id.name,
+                    link,
+                    link,
+                    notify_id,
+                )
             )
-        elif type == 'reply':
+
+        elif type == "reply":
             body = Markup(
-                f"<p>Request to approve the reimbursement.</p>"
-                f"<p>From: <b>{sender_user.name}</b></p>"
-                f"<p>To: <b>{partnet_recipient_id.name}</b></p>"
-                f"<p>Your return request has been successfully approved: "
-                f"<a href=\"{link}\" target=\"_blank\">{link}</a></p>"
-                f"<p>Order ID: <b>{order_id.id}</b></p>"
-                f"<p>Order Ref: <b>{order_id.name}</b></p>"
-                f"<p>Receipt Number: <b>{order_id.pos_reference}</b></p>"
-                f"<p>POS: <b>{order_id.config_id.name}</b></p>"
+                _(
+                    "<p>Request to approve the reimbursement.</p>"
+                    "<p>From: <b>%s</b></p>"
+                    "<p>To: <b>%s</b></p>"
+                    "<p>Your return request has been successfully approved: "
+                    "<a href=\"%s\" target=\"_blank\">%s</a></p>"
+                    "<p>Order ID: <b>%s</b></p>"
+                    "<p>Order Ref: <b>%s</b></p>"
+                    "<p>Receipt Number: <b>%s</b></p>"
+                    "<p>POS: <b>%s</b></p>"
+                )
+                % (
+                    sender_user.name,
+                    partnet_recipient_id.name,
+                    link,
+                    link,
+                    order_id.id,
+                    order_id.name,
+                    order_id.pos_reference,
+                    order_id.config_id.name,
+                )
             )
+
         else:
             body = Markup(
-                f"<p>Request to approve the reimbursement.</p>"
-                f"<p>From: <b>{sender_user.name}</b></p>"
-                f"<p>To: <b>{partnet_recipient_id.name}<b></p>"
-                f"<p>Your return request has been rejected: "
-                f"<a href=\"{link}\" target=\"_blank\">{link}</a></p>"
-                f"<p>Order ID: <b>{order_id.id}</b></p>"
-                f"<p>Order Ref: <b>{order_id.name}</b></p>"
-                f"<p>Receipt Number: <b>{order_id.pos_reference}</b></p>"
-                f"<p>POS: <b>{order_id.config_id.name}</b></p>"
-                f"<p>Note: <b>{order_id.reject_reason}</b></p>"
+                _(
+                    "<p>Request to approve the reimbursement.</p>"
+                    "<p>From: <b>%s</b></p>"
+                    "<p>To: <b>%s</b></p>"
+                    "<p>Your return request has been rejected: "
+                    "<a href=\"%s\" target=\"_blank\">%s</a></p>"
+                    "<p>Order ID: <b>%s</b></p>"
+                    "<p>Order Ref: <b>%s</b></p>"
+                    "<p>Receipt Number: <b>%s</b></p>"
+                    "<p>POS: <b>%s</b></p>"
+                    "<p>Note: <b>%s</b></p>"
+                )
+                % (
+                    sender_user.name,
+                    partnet_recipient_id.name,
+                    link,
+                    link,
+                    order_id.id,
+                    order_id.name,
+                    order_id.pos_reference,
+                    order_id.config_id.name,
+                    order_id.reject_reason,
+                )
             )
 
         return body

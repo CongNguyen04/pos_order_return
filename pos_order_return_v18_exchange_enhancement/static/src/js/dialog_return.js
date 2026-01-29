@@ -37,7 +37,7 @@ patch(RefundOptionsDialog.prototype, {
                         line_id: line.id,
                         product_id: line.product_id,
                         qty: qty,
-                        price_unit: this.getLinePrice(line),
+                        price_unit: line.lst_price,
                         discount: this.getLineDiscount(line),
                         tax_ids: line.tax_ids || []
                     });

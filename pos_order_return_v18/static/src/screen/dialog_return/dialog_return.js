@@ -339,7 +339,7 @@ export class RefundOptionsDialog extends Component {
                         product_id: line.product_id,
                         qty: qty,
                         gift_qty: line.gift_qty,
-                        price_unit: this.getLinePrice(line),
+                        price_unit: line.lst_price,
                         discount: this.getLineDiscount(line),
                         tax_ids: line.tax_ids || []
                     });

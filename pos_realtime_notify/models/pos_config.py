@@ -112,7 +112,8 @@ class PosConfig(models.Model):
             list_user_ids_fillter = list(dict.fromkeys(list_user_ids))
             if not list_user_ids_fillter:
                 raise ValidationError('Not list user recipient in send messages to discuss ')
-
+            if sender_user.id in list_user_ids_fillter:
+                list_user_ids_fillter.remove(sender_user.id)
             scheme = request.httprequest.scheme
             host = request.httprequest.host
             action_id = self.env.ref('pos_realtime_notify.action_pos_notification').id

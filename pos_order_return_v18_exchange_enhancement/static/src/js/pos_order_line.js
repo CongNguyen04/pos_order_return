@@ -10,8 +10,8 @@ patch(PosOrderline.prototype, {
 
             if (inputQty > maxQty) {
                 return {
-                    title: _("Quantity not allowed"),
-                    body: _(`The maximum returnable quantity is `) + `${maxQty}`,
+                    title: _t("Quantity not allowed"),
+                    body: _t(`The maximum returnable quantity is `) + `${maxQty}`,
                 }
             }
 

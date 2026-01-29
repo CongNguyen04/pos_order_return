@@ -1,6 +1,7 @@
 /** @odoo-module **/
 import { patch } from "@web/core/utils/patch";
 import { RefundOptionsDialog } from "@pos_order_return_v18/screen/dialog_return/dialog_return";
+import { _t } from '@web/core/l10n/translation';
 
 patch(RefundOptionsDialog.prototype, {
     setup() {

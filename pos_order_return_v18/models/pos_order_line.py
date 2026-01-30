@@ -415,7 +415,7 @@ class PosOrderLine(models.Model):
             return {}
 
         result: Dict[int, OrderLineDiscountCalculationResult] = {}
-        total_price = sum(line.price_unit * line.qty for line in target_lines)
+        total_price = sum((line.price_unit if line.tax_ids[0].price_include == True else (line.price_unit * (1+(int(line.tax_ids[0].amount))/100))) * line.qty for line in target_lines)
 
         if total_price == 0:
             _logger.warning("Total price is 0 for percentage discount distribution")
@@ -423,7 +423,12 @@ class PosOrderLine(models.Model):
 
         for target_line in target_lines:
             line_id = target_line.id
-            line_total = target_line.price_unit * target_line.qty
+            price_unit = None
+            if target_lines.tax_ids[0].price_include == True:
+                price_unit = target_line.price_unit
+            else:
+                price_unit = target_line.price_unit * (1+(int(target_line.tax_ids[0].amount))/100)
+            line_total = price_unit * target_line.qty
             line_discount_amount = (line_total / total_price) * discount_amount
 
             result[line_id] = OrderLineDiscountCalculationResult(

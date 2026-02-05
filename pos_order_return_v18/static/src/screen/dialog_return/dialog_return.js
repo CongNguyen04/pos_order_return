@@ -298,11 +298,11 @@ export class RefundOptionsDialog extends Component {
 
         // Phân bổ giảm giá toàn đơn
         const allocated_global_discount = order_subtotal > 0
-            ? ((subtotal_after_discount_percent - total_discount_product) / order_subtotal).toFixed(4) * total_global_discount
+            ? Number(((subtotal_after_discount_percent - total_discount_product) / order_subtotal).toFixed(4)) * total_global_discount
             : 0
 
         // Tổng tiền giảm cho line này
-        const total_line_discount = total_discount_product + allocated_global_discount.toFixed(4)
+        const total_line_discount = total_discount_product + Number(allocated_global_discount.toFixed(4))
 
         // Giá cuối cùng của line
         const final_line_price = subtotal_after_discount_percent - total_line_discount
@@ -328,7 +328,7 @@ export class RefundOptionsDialog extends Component {
         const qty = this.state.refundQuantities[lineId] > 0 ? ((this.state.refundQuantities[lineId] - (line.is_blocked_reward_limit ? 0 : (line.gift_qty || 0))) || 0) : (this.state.refundQuantities[lineId] || 0);
         const price = this.getLinePrice(line);
         const data = this.computeLineDiscountData(line)
-        return qty * price * (1 - data.effective_discount.toFixed(2) / 100);
+        return qty * price * (1 - Number(data.effective_discount.toFixed(2)) / 100);
     }
 
     async onConfirmRefund() {

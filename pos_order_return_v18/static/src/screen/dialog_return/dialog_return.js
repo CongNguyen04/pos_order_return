@@ -298,11 +298,11 @@ export class RefundOptionsDialog extends Component {
 
         // Phân bổ giảm giá toàn đơn
         const allocated_global_discount = order_subtotal > 0
-            ? ((subtotal_after_discount_percent - total_discount_product) / order_subtotal).toFixed(2) * total_global_discount
+            ? ((subtotal_after_discount_percent - total_discount_product) / order_subtotal).toFixed(4) * total_global_discount
             : 0
 
         // Tổng tiền giảm cho line này
-        const total_line_discount = total_discount_product + allocated_global_discount
+        const total_line_discount = total_discount_product + allocated_global_discount.toFixed(4)
 
         // Giá cuối cùng của line
         const final_line_price = subtotal_after_discount_percent - total_line_discount

@@ -130,6 +130,7 @@ export class RefundOptionsDialog extends Component {
                     price_unit_with_discount = line.get_all_prices_not_round(1).priceWithoutTaxBeforeDiscount
                 }
                 const price_subtotal_incl_unrounded = line.get_all_prices_not_round(line.qty).priceWithTaxBeforeDiscount
+                const price_subtotal_after_discount_percent = line.get_all_prices_not_round(line.qty).priceWithTax
                 const lst_price = line?.product_id.lst_price
                 const program_type = line?.reward_id?.program_id?.program_type
                 return {
@@ -138,7 +139,8 @@ export class RefundOptionsDialog extends Component {
                     lst_price: lst_price,
                     program_type: program_type,
                     gift_qty: undefined,
-                    price_subtotal_incl_unrounded: price_subtotal_incl_unrounded
+                    price_subtotal_incl_unrounded: price_subtotal_incl_unrounded,
+                    price_subtotal_after_discount_percent: price_subtotal_after_discount_percent
                 };
             });
 
@@ -284,11 +286,8 @@ export class RefundOptionsDialog extends Component {
         const discount_cash_amount_on_specific_product = line.discount_cash_amount_on_specific_product
         const total_discount_product = discount_amount_on_specific_product + discount_cash_amount_on_cheapest_product + discount_cash_amount_on_specific_product
 
-        // Giá sau discount_percent
-        const price_after_discount_product = price_unit * (1 - discount_percent / 100)
-
         // Tổng giá trị line sau discount_percent
-        const subtotal_after_discount_percent = line.price_subtotal_incl_unrounded
+        const subtotal_after_discount_percent = line.price_subtotal_after_discount_percent
 
         // Tính order_subtotal (tổng đơn sau discount_percent của tất cả line)
         const orderLineFilter = this.getOrderLines().filter(line => line.is_global_discount !== true)
@@ -310,9 +309,14 @@ export class RefundOptionsDialog extends Component {
 
         // % giảm giá cuối cùng (so với giá gốc)
         const effective_discount_percent = subtotal_after_discount_percent > 0
-            ? ((subtotal_after_discount_percent - final_line_price) / (subtotal_after_discount_percent)) * 100
+            ? ((line.price_subtotal_incl_unrounded - final_line_price) / (line.price_subtotal_incl_unrounded)) * 100
             : 0
-        const effective_discount = this.truncate(effective_discount_percent, 2)
+        let effective_discount = undefined
+        if (discount_percent > 0) {
+            effective_discount = effective_discount_percent
+        } else {
+            effective_discount = this.truncate(effective_discount_percent, 2)
+        }
         return {
             effective_discount,
             final_line_price,

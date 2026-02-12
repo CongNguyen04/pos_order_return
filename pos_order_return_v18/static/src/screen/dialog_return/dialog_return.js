@@ -358,7 +358,7 @@ export class RefundOptionsDialog extends Component {
                         product_id: line.product_id,
                         qty: qty,
                         gift_qty: line.gift_qty,
-                        price_unit: line.lst_price,
+                        price_unit: price_unit,
                         discount: this.getLineDiscount(line),
                         tax_ids: line.tax_ids || []
                     });
@@ -412,7 +412,7 @@ export class RefundOptionsDialog extends Component {
                 price_unit: refundItem.price_unit,
                 product_id: refundItem.product_id,
                 order_id: destinationOrder,
-                discount: effectiveDiscount.toFixed(2),
+                discount: effectiveDiscount,
                 tax_ids: refundItem.tax_ids.map((tax) => ["link", tax]),
                 refunded_orderline_id: originalLine, // CRITICAL: Link to original line
                 pack_lot_ids: originalLine?.pack_lot_ids?.map((packLot) => ["link", packLot]) || [],

@@ -35,7 +35,7 @@ patch(RefundOptionsDialog.prototype, {
                 let price_unit = undefined
                 const pricelist_id = line.order_id.pricelist_id
                 if (!!pricelist_id) {
-                    price_unit = line.price_unit_with_discount
+                    price_unit = line.price_unit
                 } else {
                     price_unit = line.lst_price
                 }

@@ -34,9 +34,9 @@ patch(RefundOptionsDialog.prototype, {
                 const qty = this.state.refundQuantities[lineId] || 0;
                 let price_unit = undefined
                 const pricelist_id = line.order_id.pricelist_id
-                if (!!pricelist_id){
-                    price_unit = line.price_without_tax_before_discount
-                }else{
+                if (!!pricelist_id) {
+                    price_unit = line.price_unit_with_discount
+                } else {
                     price_unit = line.lst_price
                 }
                 if (qty > 0) {
@@ -115,7 +115,7 @@ patch(RefundOptionsDialog.prototype, {
         return super.isShowRefundApproval
     },
 
-    isRefund(){
+    isRefund() {
         return super.isRefund()
     }
 

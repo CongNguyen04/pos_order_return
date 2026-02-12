@@ -133,7 +133,6 @@ export class RefundOptionsDialog extends Component {
                 const price_subtotal_after_discount_percent = line.get_all_prices_not_round(line.qty).priceWithTax
                 const lst_price = line?.product_id.lst_price
                 const program_type = line?.reward_id?.program_id?.program_type
-                const price_without_tax_before_discount = line.get_all_prices_not_round(1).priceWithoutTaxBeforeDiscount
                 return {
                     ...line,
                     price_unit_with_discount: price_unit_with_discount,
@@ -142,7 +141,6 @@ export class RefundOptionsDialog extends Component {
                     gift_qty: undefined,
                     price_subtotal_incl_unrounded: price_subtotal_incl_unrounded,
                     price_subtotal_after_discount_percent: price_subtotal_after_discount_percent,
-                    price_without_tax_before_discount: price_without_tax_before_discount
                 };
             });
 
@@ -347,7 +345,7 @@ export class RefundOptionsDialog extends Component {
                 let price_unit = undefined
                 const pricelist_id = line.order_id.pricelist_id
                 if (!!pricelist_id) {
-                    price_unit = line.price_without_tax_before_discount
+                    price_unit = line.price_unit_with_discount
                 } else {
                     price_unit = line.lst_price
                 }

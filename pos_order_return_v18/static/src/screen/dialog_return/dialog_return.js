@@ -323,6 +323,78 @@ export class RefundOptionsDialog extends Component {
         }
     }
 
+    computeRefundDiscount(line, refund_qty) {
+        const original_qty = line.qty;
+        const gift_qty = line.gift_qty || 0;
+        const original_payable_qty = original_qty - (line.is_blocked_reward_limit ? 0 : gift_qty);
+        const refund_gift_qty = (refund_qty / original_qty) * gift_qty;
+        const refund_payable_qty = refund_qty - (line.is_blocked_reward_limit ? 0 : refund_gift_qty);
+        
+        // Nếu không có qty payable, return 100% discount
+        if (refund_payable_qty <= 0) {
+            return 100;
+        }
+        
+        //Tính discount theo CHÍNH XÁC logic của computeLineDiscountData
+        const price_unit = line.price_unit_with_discount;
+        const discount_percent = line.discount || 0;
+        
+        // Các loại discount amount
+        const discount_amount_on_specific = line.discount_amount_on_specific_product || 0;
+        const discount_cash_on_cheapest = line.discount_cash_amount_on_cheapest_product || 0;
+        const discount_cash_on_specific = line.discount_cash_amount_on_specific_product || 0;
+        const total_discount_product = discount_amount_on_specific + discount_cash_on_cheapest + discount_cash_on_specific;
+        
+        // Giá sau discount percent
+        const subtotal_after_discount_percent = line.price_subtotal_after_discount_percent;
+        
+        // Tính order_subtotal để phân bổ global discount
+        const orderLineFilter = this.getOrderLines().filter(l => l.is_global_discount !== true);
+        const order_subtotal = orderLineFilter.reduce((total, l) => {
+            const price_after_discount = l.get_all_prices_not_round(l.qty).priceWithTaxBeforeDiscount;
+            return total + price_after_discount;
+        }, 0);
+        
+        // Global discount
+        const total_global_discount = this.totalRewardOrderLine() || 0;
+        
+        // Phân bổ global discount cho line này
+        const allocated_global_discount = order_subtotal > 0
+            ? ((subtotal_after_discount_percent - total_discount_product) / order_subtotal) * total_global_discount
+            : 0;
+        
+        // Tổng discount cho line gốc
+        const total_line_discount = total_discount_product + allocated_global_discount;
+        
+        // Giá cuối cùng của line gốc
+        const final_line_price = subtotal_after_discount_percent - total_line_discount;
+        
+        // Tính % discount effective cho ORIGINAL LINE
+        const original_subtotal_incl = line.price_subtotal_incl_unrounded;
+        const effective_discount_original = original_subtotal_incl > 0
+            ? ((original_subtotal_incl - final_line_price) / original_subtotal_incl) * 100
+            : 0;
+        
+        // Điều chỉnh discount cho REFUND QTY (có gift)
+        if (gift_qty > 0 && refund_qty !== original_qty) {
+            // Tỷ lệ payable trong refund
+            const refund_payable_ratio = refund_payable_qty / refund_qty;
+            
+            // Tỷ lệ payable trong original
+            const original_payable_ratio = original_payable_qty / original_qty;
+            
+            // Discount effective cho refund
+            const discount_multiplier = (1 - effective_discount_original / 100);
+            const adjusted_multiplier = discount_multiplier * (original_payable_ratio / refund_payable_ratio);
+            const refund_discount = (1 - adjusted_multiplier) * 100;
+            
+            return Math.max(0, Math.min(100, refund_discount));
+        }
+        
+        // Không có gift hoặc refund full dùng discount gốc
+        return effective_discount_original;
+    }
+
     calculateLineSubtotal(line) {
         const lineId = this.getLineId(line);
         const qty = this.state.refundQuantities[lineId] > 0 ? ((this.state.refundQuantities[lineId] - (line.is_blocked_reward_limit ? 0 : (line.gift_qty || 0))) || 0) : (this.state.refundQuantities[lineId] || 0);
@@ -337,33 +409,36 @@ export class RefundOptionsDialog extends Component {
         }
 
         try {
-            // Prepare refund data
             const refundData = [];
             for (const line of this.refundableLines) {
                 const lineId = this.getLineId(line);
-                const qty = this.state.refundQuantities[lineId] || 0;
-                let price_unit = undefined
-                const pricelist_id = line.order_id.pricelist_id
-                if (!!pricelist_id) {
-                    price_unit = line.price_unit
-                } else {
-                    price_unit = line.lst_price
-                }
-                if (qty > 0) {
+                const refund_qty = this.state.refundQuantities[lineId] || 0;
+                
+                if (refund_qty > 0) {
+                    // Lấy thông tin gốc từ line
+                    let price_unit = undefined;
+                    const pricelist_id = line.order_id.pricelist_id;
+                    if (!!pricelist_id) {
+                        price_unit = line.price_unit;  // Giá GỐC từ pricelist
+                    } else {
+                        price_unit = line.lst_price;   // Giá niêm yết
+                    }
+                    
+                    //QUAN TRỌNG: Tính discount cho REFUND QTY
+                    const discount_for_refund = this.computeRefundDiscount(line, refund_qty);
+                    
                     refundData.push({
-                        originalLine: line,  // Keep reference to original line
+                        originalLine: line,
                         line_id: line.id,
                         product_id: line.product_id,
-                        qty: qty,
-                        gift_qty: line.gift_qty,
-                        price_unit: price_unit,
-                        discount: this.getLineDiscount(line),
+                        qty: refund_qty,
+                        price_unit: price_unit,           // Giá GỐC
+                        discount: discount_for_refund,    // Discount đã tính ĐÚNG
                         tax_ids: line.tax_ids || []
                     });
                 }
             }
 
-            // Create refund order directly
             await this.createRefundOrder(refundData);
             this.props.close();
 
@@ -377,14 +452,10 @@ export class RefundOptionsDialog extends Component {
     }
 
     async createRefundOrder(refundData) {
-        // Get partner from original order
         const order = this.props?.order;
         const partner = order?.get_partner();
-
-        // Find or create empty order
         const destinationOrder = this.getEmptyOrder(partner);
 
-        // Set order properties
         if (this.props.order.fiscal_position_id) {
             destinationOrder.update({
                 fiscal_position_id: this.props.order.fiscal_position_id
@@ -393,43 +464,31 @@ export class RefundOptionsDialog extends Component {
 
         destinationOrder.takeaway = this.props.order.takeaway || false;
 
-        // Add refund lines with proper linking
+        // Tạo orderline với thông tin CHÍNH XÁC
         for (const refundItem of refundData) {
-            // Find the original orderline in POS models
             const originalLine = this.findOriginalOrderLine(refundItem.originalLine);
-            const qty = refundItem.qty;
-            const giftQty = refundItem.gift_qty || 0;
-            const payableQty = qty - giftQty;
-            const baseDiscount = refundItem.discount || 0;
-
-            const effectiveDiscount =
-                (1 - (1 - baseDiscount / 100) * (payableQty / qty)) * 100;
-
+            
             this.pos.models["pos.order.line"].create({
-                qty: -refundItem.qty, // Negative quantity for refund
-                price_unit: refundItem.price_unit,
+                qty: -refundItem.qty,                    // Số lượng âm (refund)
+                price_unit: refundItem.price_unit,       // Giá GỐC từ pricelist/lst_price
                 product_id: refundItem.product_id,
                 order_id: destinationOrder,
-                discount: effectiveDiscount,
+                discount: refundItem.discount,           // Discount tính ĐÚNG logic
                 tax_ids: refundItem.tax_ids.map((tax) => ["link", tax]),
-                refunded_orderline_id: originalLine, // CRITICAL: Link to original line
+                refunded_orderline_id: originalLine,     // Link về line gốc
                 pack_lot_ids: originalLine?.pack_lot_ids?.map((packLot) => ["link", packLot]) || [],
                 price_type: "automatic",
             });
         }
 
-        // Set partner if needed
         if (partner && !destinationOrder.get_partner()) {
             destinationOrder.set_partner(partner);
         }
 
-        // Set as current order
         if (this.pos.get_order().uuid !== destinationOrder.uuid) {
             this.pos.set_order(destinationOrder);
         }
 
-        // Close system orders screen and go to product screen
-        // this.pos.showScreen('ProductScreen');
         this.pos.pay();
     }
 

@@ -258,17 +258,37 @@ export class RefundOptionsDialog extends Component {
         return this.state.selectedLines.size;
     }
 
+    calculateLineSubtotalForRefund(line, refund_qty) {
+        if (refund_qty <= 0) return 0;
+        
+        const original_qty = line.qty;
+        const original_gift_qty = line.gift_qty || 0;
+        const original_payable_qty = original_qty - (line.is_blocked_reward_limit ? 0 : original_gift_qty);
+        
+        const refund_gift_qty = (refund_qty / original_qty) * original_gift_qty;
+        const refund_payable_qty = refund_qty - (line.is_blocked_reward_limit ? 0 : refund_gift_qty);
+        
+        if (refund_payable_qty <= 0) return 0;
+        
+        // Lấy giá cuối cùng từ line gốc
+        const data = this.computeLineDiscountData(line);
+        
+        // Tính theo tỷ lệ
+        return (data.final_line_price * refund_payable_qty) / original_payable_qty;
+    }
+
     get totalRefundAmount() {
         let total = 0;
+        
         for (const line of this.refundableLines) {
             const lineId = this.getLineId(line);
-            const qty = (this.state.refundQuantities[lineId] - (line.is_blocked_reward_limit ? 0 : (line.gift_qty || 0))) || 0;
-            if (qty > 0) {
-                const price = this.getLinePrice(line);
-                const data = this.computeLineDiscountData(line)
-                total += qty * price * (1 - data.effective_discount / 100);
+            const refund_qty = this.state.refundQuantities[lineId] || 0;
+            
+            if (refund_qty > 0) {
+                total += this.calculateLineSubtotalForRefund(line, refund_qty);
             }
         }
+        
         return total;
     }
 
@@ -298,11 +318,11 @@ export class RefundOptionsDialog extends Component {
 
         // Phân bổ giảm giá toàn đơn
         const allocated_global_discount = order_subtotal > 0
-            ? Number(((subtotal_after_discount_percent - total_discount_product) / order_subtotal).toFixed(4)) * total_global_discount
+            ? Number(((subtotal_after_discount_percent - total_discount_product) / order_subtotal)) * total_global_discount
             : 0
 
         // Tổng tiền giảm cho line này
-        const total_line_discount = total_discount_product + Number(allocated_global_discount.toFixed(4))
+        const total_line_discount = total_discount_product + Number(allocated_global_discount)
 
         // Giá cuối cùng của line
         const final_line_price = subtotal_after_discount_percent - total_line_discount
@@ -394,15 +414,12 @@ export class RefundOptionsDialog extends Component {
         // Không có gift hoặc refund full dùng discount gốc
         return effective_discount_original;
     }
-
+    
     calculateLineSubtotal(line) {
         const lineId = this.getLineId(line);
-        const qty = this.state.refundQuantities[lineId] > 0 ? ((this.state.refundQuantities[lineId] - (line.is_blocked_reward_limit ? 0 : (line.gift_qty || 0))) || 0) : (this.state.refundQuantities[lineId] || 0);
-        const price = this.getLinePrice(line);
-        const data = this.computeLineDiscountData(line)
-        return qty * price * (1 - Number(data.effective_discount.toFixed(2)) / 100);
+        const refund_qty = this.state.refundQuantities[lineId] || 0;
+        return this.calculateLineSubtotalForRefund(line, refund_qty);
     }
-
     async onConfirmRefund() {
         if (this.selectedLinesCount === 0) {
             return;

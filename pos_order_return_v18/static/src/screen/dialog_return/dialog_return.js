@@ -420,7 +420,7 @@ export class RefundOptionsDialog extends Component {
         const refund_qty = this.state.refundQuantities[lineId] || 0;
         return this.calculateLineSubtotalForRefund(line, refund_qty);
     }
-    async onConfirmRefund() {
+    async onConfirmRefund(isExchange) {
         if (this.selectedLinesCount === 0) {
             return;
         }
@@ -456,7 +456,7 @@ export class RefundOptionsDialog extends Component {
                 }
             }
 
-            await this.createRefundOrder(refundData);
+            await this.createRefundOrder(refundData, isExchange);
             this.props.close();
 
         } catch (error) {
@@ -468,7 +468,7 @@ export class RefundOptionsDialog extends Component {
         }
     }
 
-    async createRefundOrder(refundData) {
+    async createRefundOrder(refundData, isExchange) {
         const order = this.props?.order;
         const partner = order?.get_partner();
         const destinationOrder = this.getEmptyOrder(partner);
@@ -506,7 +506,13 @@ export class RefundOptionsDialog extends Component {
             this.pos.set_order(destinationOrder);
         }
 
-        this.pos.pay();
+        if (isExchange == true) {
+            this.pos.showScreen('ProductScreen', {
+                isExchange: true
+            });
+        } else {
+            this.pos.pay();
+        }
     }
 
     findOriginalOrderLine(lineData) {

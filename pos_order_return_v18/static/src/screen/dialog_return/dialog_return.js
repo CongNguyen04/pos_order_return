@@ -148,16 +148,13 @@ export class RefundOptionsDialog extends Component {
                 if (line.program_type === 'buy_x_get_y') {
                     console.log(line);
                     const reward_product_ids = line.reward_id?.reward_product_ids
-                    let reward_barcode = undefined
-                    let reward_default_code = undefined
+                    let product_id = undefined
                     if (reward_product_ids.length > 0) {
-                        reward_barcode = reward_product_ids[0].barcode
-                        reward_default_code = reward_product_ids[0].default_code
+                        product_id = reward_product_ids[0].id
                     }
                     for (const l of order_lines) {
                         if (
-                            l?.product_id?.barcode === reward_barcode ||
-                            l?.product_id?.default_code == reward_default_code
+                            l?.product_id?.id ===  product_id
                         ) {
                             l.program_type = 'buy_x_get_y'
                             l.gift_qty = line.qty

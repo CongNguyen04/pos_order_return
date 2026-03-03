@@ -309,7 +309,7 @@ export class RefundOptionsDialog extends Component {
         // Tính order_subtotal (tổng đơn sau discount_percent của tất cả line)
         const orderLineFilter = this.getOrderLines().filter(line => line.is_global_discount !== true && line.pos_global_discount !== true)
         const order_subtotal = orderLineFilter.reduce((total, line) => {
-            const price_after_discount = line.get_all_prices_not_round(line.qty).priceWithTaxBeforeDiscount
+            const price_after_discount = line.get_all_prices_not_round(line.qty).priceWithTax
             return total + price_after_discount
         }, 0)
 
@@ -368,7 +368,7 @@ export class RefundOptionsDialog extends Component {
         // Tính order_subtotal để phân bổ global discount
         const orderLineFilter = this.getOrderLines().filter(line => line.is_global_discount !== true && line.pos_global_discount !== true)
         const order_subtotal = orderLineFilter.reduce((total, l) => {
-            const price_after_discount = l.get_all_prices_not_round(l.qty).priceWithTaxBeforeDiscount;
+            const price_after_discount = l.get_all_prices_not_round(l.qty).priceWithTax;
             return total + price_after_discount;
         }, 0);
         

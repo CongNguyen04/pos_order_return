@@ -23,7 +23,7 @@
 
     'depends': [
         'base',
-        'pos_order_return',
+        'nt_pos_order_return',
         'point_of_sale',
     ],
 

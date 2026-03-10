@@ -22,7 +22,7 @@ Module phù hợp cho các mô hình bán lẻ muốn kiểm soát chặt việc
     "depends": [
         "base",
         "point_of_sale",
-        "pos_order_return",
+        "nt_pos_order_return",
         "loyalty",
         "pos_loyalty",
     ],

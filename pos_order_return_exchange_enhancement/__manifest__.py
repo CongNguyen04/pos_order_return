@@ -23,7 +23,7 @@ flows while keeping POS operations fast and reliable.
     "license": "LGPL-3",
     "depends": [
         "base",
-        "pos_order_return_v18",
+        "pos_order_return",
         "point_of_sale",
     ],
     "data": [

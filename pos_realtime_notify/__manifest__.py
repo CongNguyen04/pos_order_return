@@ -5,7 +5,7 @@
     "summary": "Realtime notifications in POS + mass send from backend",
     "author": "Connecta",
     "website": "https://connecta.vn",
-    "depends": ["base", "point_of_sale", "pos_order_return_v18", "bus", "hr", "web","mail"],
+    "depends": ["base", "point_of_sale", "pos_order_return", "bus", "hr", "web","mail"],
     "assets": {
         "point_of_sale._assets_pos": [
             "pos_realtime_notify/static/src/**/*",

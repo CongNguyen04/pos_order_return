@@ -35,6 +35,9 @@ Module phù hợp cho các mô hình bán lẻ muốn kiểm soát chặt việc
         ],
     },
     "demo": [],
+    "images": [
+        "static/description/background.png",
+    ],
     "license": "LGPL-3",
     "application": False,
     "installable": True,

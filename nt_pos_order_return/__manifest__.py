@@ -29,6 +29,9 @@
         ],
     },
     "demo": [],
+    "images": [
+        "static/description/background.png",
+    ],
     "license": "LGPL-3",
     "application": False,
     "installable": True,

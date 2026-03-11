@@ -26,15 +26,15 @@ flows while keeping POS operations fast and reliable.
         "nt_pos_order_return",
         "point_of_sale",
     ],
-    "data": [
-        "views/pos_config_views.xml",
-        "views/res_config_settings_view.xml"
-    ],
+    "data": ["views/pos_config_views.xml", "views/res_config_settings_view.xml"],
     "assets": {
         "point_of_sale._assets_pos": [
             "pos_order_return_v18_exchange_enhancement/static/src/**/*",
         ],
     },
+    "images": [
+        "static/description/background.png",
+    ],
     "installable": True,
     "application": False,
 }

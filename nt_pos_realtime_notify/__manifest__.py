@@ -5,7 +5,15 @@
     "summary": "Realtime notifications in POS + mass send from backend",
     "author": "Connecta",
     "website": "https://connecta.vn",
-    "depends": ["base", "point_of_sale", "nt_pos_order_return", "bus", "hr", "web","mail"],
+    "depends": [
+        "base",
+        "point_of_sale",
+        "nt_pos_order_return",
+        "bus",
+        "hr",
+        "web",
+        "mail",
+    ],
     "assets": {
         "point_of_sale._assets_pos": [
             "pos_realtime_notify/static/src/**/*",
@@ -23,6 +31,9 @@
         "views/pos_order_view.xml",
         "views/res_config_setting.xml",
         "wizard/refund_reply_wizard.xml",
+    ],
+    "images": [
+        "static/description/background.png",
     ],
     "installable": True,
     "application": False,

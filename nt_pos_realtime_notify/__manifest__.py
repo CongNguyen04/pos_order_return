@@ -1,9 +1,10 @@
 {
     "name": "POS Realtime Notification System",
     "version": "18.0.1.0.0",
-    "category": "POS Order Return/Realtime Notification System",
+    "category": "Point of Sale",
     "summary": "Realtime notifications in POS + mass send from backend",
     "author": "Connecta",
+    "maintainer": "congnt",
     "website": "https://connecta.vn",
     "depends": [
         "base",
@@ -37,5 +38,7 @@
     ],
     "installable": True,
     "application": False,
-    "license": "LGPL-3",
+    "license": "OPL-1",
+    "price": "15.0",
+    "currency": "USD",
 }

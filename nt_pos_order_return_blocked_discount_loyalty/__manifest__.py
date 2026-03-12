@@ -17,7 +17,8 @@ Module phù hợp cho các mô hình bán lẻ muốn kiểm soát chặt việc
 """,
     "author": "Connecta",
     "website": "https://connecta.vn",
-    "category": "POS Order Return/Block Discount Loyalty",
+    "maintainer": "congnt",
+    "category": "Point of Sale",
     "version": "18.0.1.0.0",
     "depends": [
         "base",
@@ -38,7 +39,7 @@ Module phù hợp cho các mô hình bán lẻ muốn kiểm soát chặt việc
     "images": [
         "static/description/background.png",
     ],
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "application": False,
     "installable": True,
     "auto_install": False,

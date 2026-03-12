@@ -14,7 +14,8 @@
     """,
     "author": "Connecta",
     "website": "https://connecta.vn",
-    "category": "POS Order Return/Hide List with Search",
+    "maintainer": "congnt",
+    "category": "Point of Sale",
     "version": "18.0.1.0.0",
     "depends": [
         "base",
@@ -34,7 +35,7 @@
         "static/description/background.png",
     ],
     "demo": [],
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "application": False,
     "installable": True,
     "auto_install": False,

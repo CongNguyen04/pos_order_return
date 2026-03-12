@@ -18,9 +18,10 @@ flows while keeping POS operations fast and reliable.
     """,
     "author": "Connecta",
     "website": "https://connecta.vn",
-    "category": "POS Order Return/POS Exchange",
+    "maintainer": "congnt",
+    "category": "Point of Sale",
     "version": "18.0.1.0.0",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "depends": [
         "base",
         "nt_pos_order_return",

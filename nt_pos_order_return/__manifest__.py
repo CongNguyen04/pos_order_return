@@ -26,7 +26,7 @@
     ],
     "assets": {
         "point_of_sale._assets_pos": [
-            "pos_order_return_v18/static/src/**/*",
+            "nt_pos_order_return/static/src/**/*",
         ],
     },
     "demo": [],

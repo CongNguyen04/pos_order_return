@@ -4,33 +4,121 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Homemade+Apple&display=swap"
-        rel="stylesheet" />
     <style>
-        :root {
-            --odoo-purple: #714B67;
-            --odoo-purple-dark: #5a3a52;
-            --odoo-teal: #00A09D;
-            --odoo-teal-light: #e0f5f5;
-            --odoo-purple-light: #f3eef7;
-            --odoo-text: #333333;
-            --odoo-muted: #6c757d;
-            --odoo-border: #e8e8e8;
-            --odoo-bg: #f8f8f8;
-            --navy: #1B2A4A;
+        /* ══ RESET & BASE ══════════════════════════════════════════════ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            font-family: 'Nunito', sans-serif;
-            color: var(--odoo-text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            color: #333;
+            line-height: 1.5;
+            background: #fff;
         }
 
-        /* ── HEADER / LOGO BAR ── */
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ══ CSS VARIABLES ═════════════════════════════════════════════ */
+        :root {
+            --purple: #714B67;
+            --purple-dark: #5a3a52;
+            --purple-light: #f3eef7;
+            --teal: #00A09D;
+            --teal-light: #e0f5f5;
+            --navy: #1B2A4A;
+            --navy2: #243356;
+            --text: #333;
+            --muted: #6c757d;
+            --border: #e8e8e8;
+            --bg: #f8f8f8;
+            --orange: #E8572A;
+            --white: #ffffff;
+            --gold: #F4C431;
+        }
+
+        /* ══ GRID HELPERS ══════════════════════════════════════════════ */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -12px;
+        }
+
+        .col {
+            flex: 1 1 0;
+            padding: 0 12px;
+        }
+
+        .col-4 {
+            flex: 0 0 33.333%;
+            max-width: 33.333%;
+            padding: 0 12px;
+        }
+
+        .col-5 {
+            flex: 0 0 41.667%;
+            max-width: 41.667%;
+            padding: 0 12px;
+        }
+
+        .col-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 12px;
+        }
+
+        .col-7 {
+            flex: 0 0 58.333%;
+            max-width: 58.333%;
+            padding: 0 12px;
+        }
+
+        .col-8 {
+            flex: 0 0 66.667%;
+            max-width: 66.667%;
+            padding: 0 12px;
+        }
+
+        .col-12 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding: 0 12px;
+        }
+
+        @media(max-width:768px) {
+
+            .col-4,
+            .col-5,
+            .col-6,
+            .col-7,
+            .col-8 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+
+        /* ══ TOPBAR ════════════════════════════════════════════════════ */
         .o-topbar {
             background: #fff;
-            border-bottom: 1px solid var(--odoo-border);
+            border-bottom: 1px solid var(--border);
             padding: 18px 0;
         }
 
@@ -41,44 +129,88 @@
             flex-wrap: wrap;
         }
 
-        .o-topbar-logo img {
-            height: 36px;
+        .o-logo-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 18px;
+            flex-shrink: 0;
         }
 
-        .o-topbar-divider {
+        .o-topbar-name {
+            font-weight: 800;
+            font-size: 1.05rem;
+        }
+
+        .o-topbar-div {
             width: 1px;
             height: 36px;
-            background: var(--odoo-border);
+            background: var(--border);
+            flex-shrink: 0;
         }
 
-        .o-topbar-odoo img {
-            height: 36px;
+        .o-partner-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .o-partner-badge .b1 {
+            background: var(--purple);
+            color: #fff;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .5px;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .o-partner-badge .b2 {
+            background: var(--teal);
+            color: #fff;
+            font-size: .72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 6px;
         }
 
         .o-topbar-desc {
-            font-size: .88rem;
-            color: var(--odoo-muted);
-            line-height: 1.65;
-            max-width: 420px;
+            font-size: .86rem;
+            color: var(--muted);
+            line-height: 1.6;
+            max-width: 380px;
             margin-left: auto;
-            text-align: right;
         }
 
-        /* ── WHY CHOOSE SECTION ── */
+        @media(max-width:768px) {
+            .o-topbar-desc {
+                display: none;
+            }
+        }
+
+        /* ══ WHY CHOOSE ════════════════════════════════════════════════ */
         .o-why {
             background: #fff;
             padding: 64px 0 56px;
         }
 
         .o-why-title {
-            font-family: 'Homemade Apple', cursive;
-            font-size: clamp(1.6rem, 3vw, 2.2rem);
-            color: var(--odoo-text);
             text-align: center;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 800;
+            color: var(--text);
+            font-style: italic;
             margin-bottom: 36px;
+            letter-spacing: -.01em;
         }
 
-        .o-why-stats {
+        .o-why-statsbar {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -87,71 +219,96 @@
             margin-bottom: 40px;
         }
 
-        .o-why-rank {
+        .o-rank-badge {
             display: flex;
             align-items: center;
             gap: 12px;
-            background: #FF6B35;
+            background: var(--orange);
             border-radius: 10px;
             padding: 10px 20px;
             color: #fff;
+            flex-shrink: 0;
         }
 
-        .o-why-rank .rank-num {
+        .o-rank-badge .rn {
             font-size: 2rem;
             font-weight: 800;
             line-height: 1;
         }
 
-        .o-why-rank .rank-label {
+        .o-rank-badge .rl {
             font-size: .75rem;
             font-weight: 700;
-            letter-spacing: .5px;
+            letter-spacing: .3px;
         }
 
-        .o-why-divider-v {
+        .o-stat-div {
             width: 1px;
-            height: 40px;
-            background: var(--odoo-border);
+            height: 44px;
+            background: var(--border);
             margin: 0 28px;
         }
 
-        .o-why-count {
+        .o-stat-num {
             font-size: 2rem;
             font-weight: 800;
-            color: var(--odoo-text);
+            color: var(--text);
             margin-right: 6px;
             line-height: 1;
         }
 
-        .o-why-count-label {
-            font-size: .85rem;
-            color: var(--odoo-muted);
+        .o-stat-lbl {
+            font-size: .82rem;
+            color: var(--muted);
             line-height: 1.4;
         }
 
-        /* pillars */
         .o-pillars {
             background: var(--navy);
             border-radius: 16px;
             padding: 40px 32px;
         }
 
+        .o-pillars-row {
+            display: flex;
+            gap: 0;
+            flex-wrap: wrap;
+        }
+
         .o-pillar {
+            flex: 1 1 220px;
             text-align: center;
+            padding: 16px 20px;
+        }
+
+        .o-pillar+.o-pillar {
+            border-left: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        @media(max-width:600px) {
+            .o-pillar+.o-pillar {
+                border-left: none;
+                border-top: 1px solid rgba(255, 255, 255, .1);
+            }
         }
 
         .o-pillar-icon {
-            width: 64px;
-            height: 64px;
+            width: 62px;
+            height: 62px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .1);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 26px;
-            color: #fff;
             margin: 0 auto 14px;
+        }
+
+        .o-pillar-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 1.8;
         }
 
         .o-pillar h6 {
@@ -162,347 +319,408 @@
         }
 
         .o-pillar p {
-            color: rgba(255, 255, 255, .6);
+            color: rgba(255, 255, 255, .58);
             font-size: .8rem;
             line-height: 1.65;
-            margin: 0;
         }
 
-        /* ── OVERVIEW SECTION ── */
-        .o-overview-section {
-            background: var(--odoo-bg);
+        /* ══ SECTION HELPERS ═══════════════════════════════════════════ */
+        .o-sec {
             padding: 72px 0;
         }
 
-        .o-section-label {
+        .o-sec-alt {
+            background: var(--bg);
+        }
+
+        .o-sec-navy {
+            background: var(--navy);
+        }
+
+        .o-sec-label {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
-            color: var(--odoo-purple);
+            color: var(--purple);
             margin-bottom: 10px;
         }
 
-        .o-section-label::before {
+        .o-sec-label::before {
             content: '';
             width: 18px;
             height: 3px;
-            background: var(--odoo-purple);
+            background: var(--purple);
             border-radius: 2px;
+            flex-shrink: 0;
         }
 
-        .o-section h2,
-        .o-overview-section h2 {
-            font-size: clamp(1.5rem, 2.6vw, 2rem);
+        .o-sec-label.teal {
+            color: var(--teal);
+        }
+
+        .o-sec-label.teal::before {
+            background: var(--teal);
+        }
+
+        .o-sec-h2 {
+            font-size: clamp(1.45rem, 2.6vw, 1.9rem);
             font-weight: 800;
-            color: var(--odoo-text);
-            margin-bottom: 14px;
             letter-spacing: -.02em;
             line-height: 1.25;
+            color: var(--text);
+            margin-bottom: 12px;
         }
 
-        .lead-text {
-            color: var(--odoo-muted);
-            font-size: 1rem;
+        .o-sec-h2.white {
+            color: #fff;
+        }
+
+        .o-lead {
+            color: var(--muted);
+            font-size: .97rem;
             line-height: 1.8;
             max-width: 580px;
         }
 
-        /* TOP 6 badge */
-        .o-top6-badge {
-            background: var(--odoo-purple);
-            border-radius: 12px;
-            padding: 18px 20px;
+        .o-lead.white-muted {
+            color: rgba(255, 255, 255, .6);
+        }
+
+        /* ══ OVERVIEW ══════════════════════════════════════════════════ */
+        .o-top6-wrap {
             text-align: center;
+        }
+
+        .o-top6-badge {
             display: inline-block;
-            min-width: 100px;
+            background: var(--purple);
+            border-radius: 14px;
+            padding: 18px 24px;
+            text-align: center;
             margin-bottom: 12px;
         }
 
-        .o-top6-badge .top-label {
-            color: rgba(255, 255, 255, .7);
-            font-size: .7rem;
+        .o-top6-badge .t-label {
+            color: rgba(255, 255, 255, .65);
+            font-size: .68rem;
             font-weight: 700;
             letter-spacing: 1px;
             text-transform: uppercase;
         }
 
-        .o-top6-badge .top-num {
+        .o-top6-badge .t-num {
             color: #fff;
-            font-size: 2.2rem;
+            font-size: 2.6rem;
             font-weight: 800;
             line-height: 1;
         }
 
-        .o-top6-badge .top-sub {
+        .o-top6-badge .t-sub {
             color: rgba(255, 255, 255, .8);
             font-size: .72rem;
             font-weight: 600;
+            margin-top: 2px;
         }
 
-        .o-overview-left {
-            text-align: center;
-        }
-
-        .o-odoo-brand {
+        .o-odoo-line {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            margin: 8px 0 16px;
+            margin: 8px 0 18px;
         }
 
-        .o-odoo-brand .odoo-icon {
-            font-size: 1rem;
-            color: var(--odoo-purple);
-            font-weight: 800;
+        .o-odoo-line .odoo-word {
+            font-weight: 900;
+            color: var(--purple);
+            font-size: .95rem;
+            letter-spacing: -.02em;
         }
 
-        .o-odoo-brand .odoo-top6 {
-            background: var(--odoo-purple);
+        .o-odoo-line .odoo-chip {
+            background: var(--purple);
             color: #fff;
-            font-size: .7rem;
+            font-size: .68rem;
             font-weight: 800;
             padding: 3px 10px;
             border-radius: 100px;
-            letter-spacing: .5px;
+            letter-spacing: .4px;
         }
 
-        /* ratings row */
-        .o-ratings {
+        .o-ratings-row {
             display: flex;
-            gap: 16px;
+            gap: 10px;
             justify-content: center;
             flex-wrap: wrap;
-            margin-top: 16px;
         }
 
-        .o-rating-badge {
+        .o-rat {
             background: #fff;
-            border: 1px solid var(--odoo-border);
+            border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 10px 16px;
+            padding: 10px 14px;
             text-align: center;
-            font-size: .75rem;
-            font-weight: 700;
-            color: var(--odoo-text);
             box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
+            min-width: 88px;
         }
 
-        .o-rating-badge .stars {
-            color: #F4C431;
-            font-size: .9rem;
+        .o-rat .rat-stars {
+            font-size: 1rem;
+            margin-bottom: 3px;
         }
 
-        .o-rating-badge .badge-label {
+        .o-rat .rat-lbl {
             font-style: italic;
-            color: var(--odoo-muted);
-            font-size: .78rem;
+            font-size: .74rem;
+            color: var(--muted);
+            font-weight: 600;
         }
 
-        /* overview cards */
-        .o-overview-card {
+        .o-ov-card {
             background: #fff;
             border-radius: 12px;
-            border: 1px solid var(--odoo-border);
-            padding: 22px 24px;
+            border: 1px solid var(--border);
+            padding: 20px 22px;
             display: flex;
             align-items: flex-start;
-            gap: 16px;
-            margin-bottom: 14px;
-            cursor: default;
+            gap: 14px;
+            margin-bottom: 12px;
             transition: border-color .2s, box-shadow .2s, transform .2s;
             box-shadow: 0 1px 6px rgba(0, 0, 0, .04);
         }
 
-        .o-overview-card:hover {
-            border-color: var(--odoo-purple);
+        .o-ov-card:hover {
+            border-color: var(--purple);
             box-shadow: 0 4px 20px rgba(113, 75, 103, .12);
             transform: translateX(4px);
         }
 
         .o-ov-icon {
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
             border-radius: 10px;
             flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
-            background: var(--odoo-purple-light);
-            color: var(--odoo-purple);
+            background: var(--purple-light);
         }
 
-        .o-overview-card h6 {
+        .o-ov-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: var(--purple);
+            stroke-width: 2;
+        }
+
+        .o-ov-card h6 {
             font-weight: 700;
-            color: var(--odoo-text);
-            margin-bottom: 4px;
-            font-size: .9rem;
+            font-size: .88rem;
+            margin-bottom: 3px;
         }
 
-        .o-overview-card p {
-            font-size: .83rem;
-            color: var(--odoo-muted);
-            margin: 0;
+        .o-ov-card p {
+            font-size: .81rem;
+            color: var(--muted);
             line-height: 1.6;
         }
 
-        /* ── KEY FEATURES ── */
-        .o-section {
-            padding: 72px 0;
+        /* ══ KEY FEATURES ══════════════════════════════════════════════ */
+        .o-feat-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
         }
 
-        .o-section.alt {
-            background: var(--odoo-bg);
-        }
-
-        .o-feat {
+        .o-feat-card {
+            flex: 1 1 240px;
             background: #fff;
             border-radius: 12px;
-            border: 1px solid var(--odoo-border);
-            padding: 28px 24px;
-            height: 100%;
+            border: 1px solid var(--border);
+            padding: 26px 22px;
             box-shadow: 0 1px 6px rgba(0, 0, 0, .04);
             transition: box-shadow .25s, transform .25s;
             position: relative;
         }
 
-        .o-feat:hover {
+        .o-feat-card:hover {
             box-shadow: 0 8px 28px rgba(0, 0, 0, .09);
             transform: translateY(-4px);
         }
 
-        .o-feat-icon {
-            width: 52px;
-            height: 52px;
+        .o-feat-ico {
+            width: 50px;
+            height: 50px;
             border-radius: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
-        .icon-purple {
-            background: var(--odoo-purple-light);
-            color: var(--odoo-purple);
+        .o-feat-ico.p {
+            background: var(--purple-light);
         }
 
-        .icon-teal {
-            background: var(--odoo-teal-light);
-            color: var(--odoo-teal);
+        .o-feat-ico.t {
+            background: var(--teal-light);
         }
 
-        .o-feat h5 {
-            font-size: .97rem;
-            font-weight: 700;
-            color: var(--odoo-text);
-            margin-bottom: 8px;
+        .o-feat-ico svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke-width: 1.8;
         }
 
-        .o-feat p {
-            font-size: .85rem;
-            color: var(--odoo-muted);
-            line-height: 1.75;
-            margin: 0;
+        .o-feat-ico.p svg {
+            stroke: var(--purple);
+        }
+
+        .o-feat-ico.t svg {
+            stroke: var(--teal);
         }
 
         .o-feat-num {
             position: absolute;
-            top: 20px;
-            right: 22px;
-            font-size: .75rem;
+            top: 18px;
+            right: 20px;
+            font-size: .72rem;
             font-weight: 800;
-            color: var(--odoo-border);
+            color: var(--border);
             letter-spacing: 1px;
         }
 
-        /* ── SCREENSHOT SECTION ── */
+        .o-feat-card h5 {
+            font-size: .95rem;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .o-feat-card p {
+            font-size: .83rem;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        /* ══ SCREENSHOTS ═══════════════════════════════════════════════ */
         .o-shot {
-            padding: 52px 0;
-            border-bottom: 1px solid var(--odoo-border);
+            padding: 48px 0;
+            border-bottom: 1px solid var(--border);
         }
 
         .o-shot:last-child {
             border-bottom: none;
         }
 
-        .shot-step-badge {
+        .o-shot-row {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .o-shot-row.rev {
+            flex-direction: row-reverse;
+        }
+
+        .o-shot-text {
+            flex: 0 0 38%;
+            min-width: 260px;
+        }
+
+        .o-shot-img {
+            flex: 1 1 300px;
+        }
+
+        @media(max-width:768px) {
+
+            .o-shot-text,
+            .o-shot-img {
+                flex: 0 0 100%;
+            }
+
+            .o-shot-row.rev {
+                flex-direction: column;
+            }
+        }
+
+        .o-step-badge {
             display: inline-block;
-            background: var(--odoo-purple-light);
-            color: var(--odoo-purple);
-            border-radius: 6px;
-            font-size: 11px;
+            background: var(--purple-light);
+            color: var(--purple);
+            font-size: .7rem;
             font-weight: 800;
             letter-spacing: .8px;
             text-transform: uppercase;
             padding: 4px 12px;
-            margin-bottom: 14px;
+            border-radius: 6px;
+            margin-bottom: 12px;
         }
 
-        .o-shot h4 {
-            font-size: 1.1rem;
+        .o-shot-text h4 {
+            font-size: 1.05rem;
             font-weight: 800;
-            color: var(--odoo-text);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
-        .o-shot p {
-            font-size: .92rem;
-            color: var(--odoo-muted);
+        .o-shot-text p {
+            font-size: .9rem;
+            color: var(--muted);
             line-height: 1.8;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
-        .o-shot ul {
-            padding-left: 0;
+        .o-shot-list {
             list-style: none;
         }
 
-        .o-shot ul li {
-            font-size: .86rem;
+        .o-shot-list li {
+            font-size: .84rem;
             color: #444;
-            padding: 5px 0;
+            padding: 4px 0;
             display: flex;
             align-items: flex-start;
-            gap: 10px;
+            gap: 8px;
         }
 
-        .o-shot ul li i {
-            color: var(--odoo-teal);
-            margin-top: 3px;
+        .o-shot-list li::before {
+            content: '';
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--teal-light);
             flex-shrink: 0;
+            margin-top: 2px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8l3 3 7-7' stroke='%2300A09D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
         }
 
-        .o-img-frame {
+        .o-frame {
             background: #fff;
-            border: 1px solid var(--odoo-border);
+            border: 1px solid var(--border);
             border-radius: 14px;
             overflow: hidden;
             box-shadow: 0 4px 24px rgba(0, 0, 0, .08);
             transition: box-shadow .3s, transform .3s;
         }
 
-        .o-img-frame:hover {
-            box-shadow: 0 12px 40px rgba(0, 0, 0, .13);
+        .o-frame:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .12);
             transform: translateY(-3px);
         }
 
-        .frame-topbar {
-            height: 36px;
-            background: #f2f2f2;
-            border-bottom: 1px solid var(--odoo-border);
+        .o-frame-bar {
+            height: 34px;
+            background: #f0f0f0;
+            border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
-            padding: 0 14px;
+            padding: 0 12px;
             gap: 6px;
         }
 
@@ -512,204 +730,210 @@
             border-radius: 50%;
         }
 
-        .fdot.r {
+        .fd-r {
             background: #FF5F57;
         }
 
-        .fdot.y {
+        .fd-y {
             background: #FEBC2E;
         }
 
-        .fdot.g {
+        .fd-g {
             background: #28C840;
         }
 
-        .frame-body {
+        .o-frame-body {
             aspect-ratio: 16/10;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: var(--odoo-bg);
-            gap: 10px;
-            color: var(--odoo-muted);
-            font-size: .82rem;
+            background: var(--bg);
+            gap: 8px;
+            color: var(--muted);
+            font-size: .8rem;
             text-align: center;
             padding: 20px;
         }
 
-        .frame-body i {
-            font-size: 44px;
-            opacity: .2;
-            color: var(--odoo-purple);
+        .o-frame-body svg {
+            width: 48px;
+            height: 48px;
+            stroke: var(--purple);
+            opacity: .18;
+            fill: none;
+            stroke-width: 1.2;
         }
 
-        /* screenshot intro */
-        .o-shot-intro {
-            font-size: .95rem;
-            color: var(--odoo-muted);
-            margin-top: 8px;
-            font-style: italic;
-        }
-
-        /* ── OUR SERVICES ── */
-        .o-services-section {
-            background: var(--navy);
-            padding: 72px 0;
-        }
-
-        .o-services-section .o-section-label::before {
-            background: var(--odoo-teal);
-        }
-
-        .o-services-section .o-section-label {
-            color: var(--odoo-teal);
-        }
-
-        .o-services-section h2 {
-            color: #fff;
-        }
-
-        .o-services-section .lead-text {
-            color: rgba(255, 255, 255, .6);
-        }
-
-        .o-services-row {
+        /* ══ SERVICES ══════════════════════════════════════════════════ */
+        .o-svc-grid {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 24px;
+            gap: 18px;
             margin-top: 48px;
         }
 
         .o-svc-card {
-            background: rgba(255, 255, 255, .06);
+            flex: 0 0 148px;
+            background: rgba(255, 255, 255, .07);
             border: 1px solid rgba(255, 255, 255, .1);
             border-radius: 16px;
-            padding: 28px 20px;
+            padding: 26px 16px;
             text-align: center;
-            width: 160px;
-            flex-shrink: 0;
             transition: background .2s, transform .2s;
-            cursor: default;
         }
 
         .o-svc-card:hover {
-            background: rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .13);
             transform: translateY(-4px);
         }
 
-        .o-svc-icon {
-            width: 64px;
-            height: 64px;
+        .o-svc-ico {
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
-            background: rgba(0, 160, 157, .25);
+            background: rgba(0, 160, 157, .2);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 26px;
-            color: var(--odoo-teal);
-            margin: 0 auto 14px;
+            margin: 0 auto 13px;
+        }
+
+        .o-svc-ico svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: var(--teal);
+            stroke-width: 1.8;
         }
 
         .o-svc-card h6 {
             color: #fff;
             font-weight: 800;
-            font-size: .88rem;
-            margin-bottom: 6px;
+            font-size: .85rem;
+            margin-bottom: 5px;
         }
 
         .o-svc-card p {
-            color: rgba(255, 255, 255, .5);
-            font-size: .76rem;
+            color: rgba(255, 255, 255, .48);
+            font-size: .74rem;
             line-height: 1.55;
-            margin: 0;
         }
 
-        /* ── SUGGESTED MODULES ── */
-        .o-sug {
+        @media(max-width:520px) {
+            .o-svc-card {
+                flex: 0 0 calc(50% - 9px);
+            }
+        }
+
+        /* ══ SUGGESTED ═════════════════════════════════════════════════ */
+        .o-sug-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .o-sug-card {
+            flex: 1 1 200px;
             background: #fff;
-            border: 1px solid var(--odoo-border);
+            border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 24px 20px;
-            display: block;
-            text-decoration: none !important;
-            color: var(--odoo-text);
+            padding: 22px 18px;
             box-shadow: 0 1px 6px rgba(0, 0, 0, .04);
             transition: border-color .2s, box-shadow .2s, transform .2s;
-            height: 100%;
+            cursor: pointer;
         }
 
-        .o-sug:hover {
-            border-color: var(--odoo-teal);
+        .o-sug-card:hover {
+            border-color: var(--teal);
             box-shadow: 0 6px 24px rgba(0, 160, 157, .12);
             transform: translateY(-4px);
         }
 
-        .o-sug-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
+        .o-sug-ico {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
-            margin-bottom: 14px;
+            margin-bottom: 13px;
         }
 
-        .o-sug h6 {
+        .o-sug-ico.p {
+            background: var(--purple-light);
+        }
+
+        .o-sug-ico.t {
+            background: var(--teal-light);
+        }
+
+        .o-sug-ico svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke-width: 1.8;
+        }
+
+        .o-sug-ico.p svg {
+            stroke: var(--purple);
+        }
+
+        .o-sug-ico.t svg {
+            stroke: var(--teal);
+        }
+
+        .o-sug-card h6 {
             font-weight: 700;
-            font-size: .92rem;
-            color: var(--odoo-text);
-            margin-bottom: 6px;
+            font-size: .89rem;
+            margin-bottom: 5px;
         }
 
-        .o-sug p {
-            font-size: .82rem;
-            color: var(--odoo-muted);
+        .o-sug-card p {
+            font-size: .8rem;
+            color: var(--muted);
             line-height: 1.6;
-            margin: 0;
         }
 
-        .o-sug-link {
+        .o-sug-more {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            font-size: .8rem;
+            gap: 4px;
+            font-size: .78rem;
             font-weight: 700;
-            color: var(--odoo-teal);
-            margin-top: 12px;
+            color: var(--teal);
+            margin-top: 10px;
             opacity: 0;
             transform: translateY(3px);
             transition: opacity .2s, transform .2s;
         }
 
-        .o-sug:hover .o-sug-link {
+        .o-sug-card:hover .o-sug-more {
             opacity: 1;
             transform: none;
         }
 
-        /* ── FOOTER ── */
+        /* ══ FOOTER ════════════════════════════════════════════════════ */
         .o-footer {
-            background: var(--odoo-bg);
-            border-top: 1px solid var(--odoo-border);
-            padding: 24px;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            padding: 22px 24px;
             text-align: center;
-            font-size: 13px;
-            color: var(--odoo-muted);
+            font-size: 12.5px;
+            color: var(--muted);
         }
 
         .o-footer a {
-            color: var(--odoo-purple);
-            text-decoration: none;
-            font-weight: 600;
+            color: var(--purple);
+            font-weight: 700;
         }
 
-        /* scroll reveal */
+        /* ══ SCROLL REVEAL ═════════════════════════════════════════════ */
         [data-r] {
             opacity: 0;
-            transform: translateY(20px);
-            transition: opacity .6s ease, transform .6s ease;
+            transform: translateY(22px);
+            transition: opacity .55s ease, transform .55s ease;
         }
 
         [data-r].on {
@@ -729,51 +953,77 @@
             transition-delay: .36s;
         }
 
-        @media(max-width:768px) {
-            .o-topbar-desc {
-                margin-left: 0;
-                text-align: left;
-            }
+        /* ══ UTIL ══════════════════════════════════════════════════════ */
+        .mt-8 {
+            margin-top: 8px;
+        }
 
-            .o-pillars {
-                padding: 28px 20px;
-            }
+        .mt-16 {
+            margin-top: 16px;
+        }
 
-            .o-services-row {
-                gap: 14px;
-            }
+        .mt-24 {
+            margin-top: 24px;
+        }
 
-            .o-svc-card {
-                width: 130px;
-            }
+        .mt-40 {
+            margin-top: 40px;
+        }
+
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+
+        .mb-24 {
+            margin-bottom: 24px;
+        }
+
+        .mb-40 {
+            margin-bottom: 40px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gap-8 {
+            gap: 8px;
+        }
+
+        .gap-12 {
+            gap: 12px;
+        }
+
+        .gap-16 {
+            gap: 16px;
         }
     </style>
 </head>
 
 <body>
 
-    <!-- ══════════ TOP LOGO BAR ══════════ -->
+    <!-- ══ TOPBAR ══════════════════════════════════════════════════════ -->
     <div class="o-topbar">
         <div class="container">
             <div class="o-topbar-inner">
-                <!-- Connecta logo placeholder -->
-                <div style="display:flex;align-items:center;gap:8px;">
-                    <div
-                        style="width:38px;height:38px;border-radius:10px;background:var(--odoo-purple);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;">
-                        C</div>
-                    <span style="font-weight:800;font-size:1.05rem;color:var(--odoo-text);">connecta</span>
+                <div class="o-logo-mark">C</div>
+                <span class="o-topbar-name">connecta</span>
+                <div class="o-topbar-div"></div>
+                <div class="o-partner-badge">
+                    <span class="b1">ODOO</span>
+                    <span class="b2">Top 6 Partner</span>
                 </div>
-                <div class="o-topbar-divider"></div>
-                <!-- Odoo Top 6 Partner badge -->
-                <div style="display:flex;align-items:center;gap:8px;">
-                    <div
-                        style="background:var(--odoo-purple);color:#fff;border-radius:8px;padding:4px 12px;font-size:.75rem;font-weight:800;letter-spacing:.5px;">
-                        ODOO</div>
-                    <div
-                        style="background:var(--odoo-teal);color:#fff;border-radius:8px;padding:4px 12px;font-size:.75rem;font-weight:800;">
-                        Top 6 Partner</div>
-                </div>
-                <p class="o-topbar-desc mb-0">
+                <p class="o-topbar-desc">
                     Connecta Solutions is a consulting-led digital transformation company focused on helping Vietnamese
                     SMEs adopt business systems effectively and sustainably.
                 </p>
@@ -781,207 +1031,266 @@
         </div>
     </div>
 
-    <!-- ══════════ WHY CHOOSE CONNECTA ══════════ -->
+    <!-- ══ WHY CHOOSE CONNECTA ═════════════════════════════════════════ -->
     <section class="o-why">
         <div class="container">
+
             <h2 class="o-why-title" data-r>Why Choose Connecta?</h2>
 
-            <!-- Stats row -->
-            <div class="o-why-stats" data-r data-d="1">
-                <div class="o-why-rank">
-                    <span class="rank-num">#6</span>
+            <div class="o-why-statsbar" data-r data-d="1">
+                <div class="o-rank-badge">
+                    <span class="rn">#6</span>
                     <div>
-                        <div class="rank-label">SINCE 2019</div>
+                        <div class="rl">SINCE 2019</div>
                     </div>
                 </div>
-                <div class="o-why-divider-v"></div>
+                <div class="o-stat-div"></div>
                 <div style="display:flex;align-items:baseline;gap:6px;">
-                    <span class="o-why-count">100+</span>
-                    <div class="o-why-count-label">Enterprise Businesses<br>Trust Connecta</div>
+                    <span class="o-stat-num">100+</span>
+                    <span class="o-stat-lbl">Enterprise Businesses<br>Trust Connecta</span>
                 </div>
             </div>
 
-            <!-- Three pillars -->
             <div class="o-pillars" data-r data-d="2">
-                <div class="row">
-                    <div class="col-md-4 mb-4 mb-md-0">
-                        <div class="o-pillar">
-                            <div class="o-pillar-icon"><i class="fas fa-laptop-code"></i></div>
-                            <h6>Technology Expertise</h6>
-                            <p>Our team consists of highly experienced specialists in technology design and development.
-                            </p>
+                <div class="o-pillars-row">
+
+                    <div class="o-pillar">
+                        <div class="o-pillar-icon">
+                            <!-- laptop/code icon -->
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="2" y="4" width="20" height="13" rx="2" />
+                                <path d="M2 17h20M8 21h8" />
+                                <path d="M9 10l2 2-2 2M13 14h2" />
+                            </svg>
                         </div>
+                        <h6>Technology Expertise</h6>
+                        <p>Our team consists of highly experienced specialists in technology design and development.</p>
                     </div>
-                    <div class="col-md-4 mb-4 mb-md-0">
-                        <div class="o-pillar">
-                            <div class="o-pillar-icon" style="background:rgba(0,160,157,.25)"><i
-                                    class="fas fa-bullhorn"></i></div>
-                            <h6>Sales &amp; Marketing Experts</h6>
-                            <p>A team of top-tier sales and marketing experts with strong customer insight.</p>
+
+                    <div class="o-pillar">
+                        <div class="o-pillar-icon" style="background:rgba(0,160,157,.22)">
+                            <!-- megaphone icon -->
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 11l14-7v14L3 13H3a1 1 0 01-1-1v-1a1 1 0 011-1z" />
+                                <path d="M17 9c1.5.8 2.5 2.3 2.5 4s-1 3.2-2.5 4" />
+                                <path d="M7 13v5a1 1 0 001 1h2" />
+                            </svg>
                         </div>
+                        <h6>Sales &amp; Marketing Experts</h6>
+                        <p>A team of top-tier sales and marketing experts with strong customer insight.</p>
                     </div>
-                    <div class="col-md-4">
-                        <div class="o-pillar">
-                            <div class="o-pillar-icon" style="background:rgba(113,75,103,.35)"><i
-                                    class="fas fa-trophy"></i></div>
-                            <h6>Operational Experience</h6>
-                            <p>Proven expertise across manufacturing, distribution, architecture, services, and retail
-                                sectors.</p>
+
+                    <div class="o-pillar">
+                        <div class="o-pillar-icon" style="background:rgba(113,75,103,.3)">
+                            <!-- trophy icon -->
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 4h12v6a6 6 0 01-12 0V4z" />
+                                <path d="M6 7H3a2 2 0 000 4h3M18 7h3a2 2 0 010 4h-3" />
+                                <path d="M12 16v4M8 20h8" />
+                            </svg>
                         </div>
+                        <h6>Operational Experience</h6>
+                        <p>Proven expertise across manufacturing, distribution, architecture, services, and retail
+                            sectors.</p>
                     </div>
+
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ══════════ MODULE OVERVIEW ══════════ -->
-    <section class="o-overview-section">
+    <!-- ══ OVERVIEW ════════════════════════════════════════════════════ -->
+    <section class="o-sec o-sec-alt">
         <div class="container">
-            <div class="text-center mb-4" data-r>
-                <div class="o-section-label" style="justify-content:center;">Overview</div>
-                <h2 style="text-align:center;">POS ORDER RETURN</h2>
-            </div>
-            <div class="row align-items-start">
 
-                <!-- Left: TOP 6 + ratings -->
-                <div class="col-lg-4 mb-4 mb-lg-0" data-r>
-                    <div class="o-overview-left">
-                        <div class="o-top6-badge">
-                            <div class="top-label">ODOO PARTNER</div>
-                            <div class="top-num">TOP 6</div>
-                            <div class="top-sub">VIETNAM</div>
+            <div class="text-center mb-40" data-r>
+                <div class="o-sec-label" style="justify-content:center;">Overview</div>
+                <h2 class="o-sec-h2" style="text-align:center;">POS ORDER RETURN</h2>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;">
+
+                <!-- Left: TOP 6 badge + ratings -->
+                <div style="flex:0 0 220px;text-align:center;" data-r>
+                    <div class="o-top6-badge">
+                        <div class="t-label">ODOO PARTNER</div>
+                        <div class="t-num">TOP 6</div>
+                        <div class="t-sub">VIETNAM</div>
+                    </div>
+                    <div class="o-odoo-line">
+                        <span class="odoo-word">odoo</span>
+                        <span class="odoo-chip">TOP 6</span>
+                    </div>
+                    <div class="o-ratings-row">
+                        <div class="o-rat">
+                            <div class="rat-stars" style="color:var(--gold)">★★★★★</div>
+                            <div class="rat-lbl">Most Rated</div>
                         </div>
-                        <div class="o-odoo-brand">
-                            <span class="odoo-icon">odoo</span>
-                            <span class="odoo-top6">TOP 6</span>
+                        <div class="o-rat">
+                            <div class="rat-stars" style="color:var(--teal)">
+                                <!-- trending icon -->
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" xmlns="http://www.w3.org/2000/svg">
+                                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                                    <polyline points="16 7 22 7 22 13" />
+                                </svg>
+                            </div>
+                            <div class="rat-lbl">Most Selling</div>
                         </div>
-                        <div class="o-ratings">
-                            <div class="o-rating-badge">
-                                <div class="stars">★★★★★</div>
-                                <div class="badge-label">Most Rated</div>
+                        <div class="o-rat">
+                            <div class="rat-stars" style="color:var(--purple)">
+                                <!-- shield icon -->
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7l8-4z" />
+                                    <path d="M9 12l2 2 4-4" />
+                                </svg>
                             </div>
-                            <div class="o-rating-badge">
-                                <div class="stars" style="color:var(--odoo-teal)"><i class="fas fa-chart-line"></i>
-                                </div>
-                                <div class="badge-label">Most Selling</div>
-                            </div>
-                            <div class="o-rating-badge">
-                                <div class="stars" style="color:var(--odoo-purple)"><i class="fas fa-shield-alt"></i>
-                                </div>
-                                <div class="badge-label">Most Trusted</div>
-                            </div>
+                            <div class="rat-lbl">Most Trusted</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right: module description + overview cards -->
-                <div class="col-lg-8" data-r data-d="2">
-                    <p class="lead-text mb-4">
+                <!-- Right: description + cards -->
+                <div style="flex:1 1 300px;" data-r data-d="2">
+                    <p class="o-lead mb-24">
                         This platform module provides the ability to manage order returns directly within the Point of
                         Sale (POS) interface without needing to access the backend.
                     </p>
-                    <div class="o-overview-card">
-                        <div class="o-ov-icon"><i class="fas fa-search"></i></div>
+
+                    <div class="o-ov-card">
+                        <div class="o-ov-icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="M21 21l-4-4" />
+                            </svg>
+                        </div>
                         <div>
                             <h6>Cross-session order search</h6>
-                            <p>Find any paid order from any prior session — by receipt number, customer name, or date —
+                            <p>Find any paid order from any prior session by receipt number, customer name, or date —
                                 without leaving the POS screen.</p>
                         </div>
                     </div>
-                    <div class="o-overview-card">
-                        <div class="o-ov-icon"><i class="fas fa-cut"></i></div>
+
+                    <div class="o-ov-card">
+                        <div class="o-ov-icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 2l.9 9h10.2L18 2" />
+                                <path d="M3 9h18M12 9v13M9 22h6" />
+                            </svg>
+                        </div>
                         <div>
                             <h6>Partial refund by line</h6>
                             <p>Return 2 of 5 items. Select the specific lines and enter the exact quantity needed.</p>
                         </div>
                     </div>
-                    <div class="o-overview-card">
-                        <div class="o-ov-icon"><i class="fas fa-calculator"></i></div>
+
+                    <div class="o-ov-card">
+                        <div class="o-ov-icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="2" y="3" width="20" height="14" rx="2" />
+                                <path d="M8 21h8M12 17v4" />
+                                <path d="M7 8h2v5H7zM11 6h2v7h-2zM15 10h2v3h-2z" />
+                            </svg>
+                        </div>
                         <div>
                             <h6>Accurate discount redistribution</h6>
                             <p>Percentage discounts, fixed amounts, cheapest-item rules — all redistributed
-                                proportionally across the returned lines.</p>
+                                proportionally across returned lines.</p>
                         </div>
                     </div>
-                </div>
 
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- ══════════ KEY FEATURES ══════════ -->
-    <section class="o-section">
+    <!-- ══ KEY FEATURES ════════════════════════════════════════════════ -->
+    <section class="o-sec">
         <div class="container">
-            <div class="row mb-4">
-                <div class="col-lg-6" data-r>
-                    <div class="o-section-label">Key Features</div>
-                    <h2>What this module does, specifically</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;margin-bottom:32px;">
+                <div data-r>
+                    <div class="o-sec-label">Key Features</div>
+                    <h2 class="o-sec-h2">What this module does, specifically</h2>
                 </div>
-                <div class="col-lg-6" data-r data-d="1">
-                    <p class="lead-text mt-lg-4">Three concrete capabilities built for the POS cashier workflow.</p>
+                <div data-r data-d="1" style="max-width:320px;">
+                    <p class="o-lead">Three concrete capabilities built for the POS cashier workflow.</p>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-6 col-lg-4 mb-4" data-r data-d="1">
-                    <div class="o-feat">
-                        <span class="o-feat-num">01</span>
-                        <div class="o-feat-icon icon-purple"><i class="fas fa-sliders-h"></i></div>
-                        <h5>Return Quantity Control</h5>
-                        <p>Provides strict control over the quantity of products that can be returned.</p>
+
+            <div class="o-feat-grid">
+
+                <div class="o-feat-card" data-r data-d="1">
+                    <span class="o-feat-num">01</span>
+                    <div class="o-feat-ico p">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                        </svg>
                     </div>
+                    <h5>Return Quantity Control</h5>
+                    <p>Provides strict control over the quantity of products that can be returned per transaction.</p>
                 </div>
-                <div class="col-md-6 col-lg-4 mb-4" data-r data-d="2">
-                    <div class="o-feat">
-                        <span class="o-feat-num">02</span>
-                        <div class="o-feat-icon icon-teal"><i class="fas fa-search"></i></div>
-                        <h5>Easy Order Search</h5>
-                        <p>Allows cashiers to quickly search for orders that need to be returned.</p>
+
+                <div class="o-feat-card" data-r data-d="2">
+                    <span class="o-feat-num">02</span>
+                    <div class="o-feat-ico t">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="M21 21l-4-4" />
+                        </svg>
                     </div>
+                    <h5>Easy Order Search</h5>
+                    <p>Allows cashiers to quickly search for orders that need to be returned by any field.</p>
                 </div>
-                <div class="col-md-6 col-lg-4 mb-4" data-r data-d="3">
-                    <div class="o-feat">
-                        <span class="o-feat-num">03</span>
-                        <div class="o-feat-icon icon-purple"><i class="fas fa-tag"></i></div>
-                        <h5>Promo-Free Return</h5>
-                        <p>Enables product return without being affected by applied promotions.</p>
+
+                <div class="o-feat-card" data-r data-d="3">
+                    <span class="o-feat-num">03</span>
+                    <div class="o-feat-ico p">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                        </svg>
                     </div>
+                    <h5>Promo-Free Return</h5>
+                    <p>Enables product return without being affected by previously applied promotions.</p>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- ══════════ SCREENSHOT ══════════ -->
-    <section class="o-section alt">
+    <!-- ══ SCREENSHOTS ══════════════════════════════════════════════════ -->
+    <section class="o-sec o-sec-alt">
         <div class="container">
             <div data-r>
-                <div class="o-section-label">Screenshot</div>
-                <h2>Mô tả các bước trên này….</h2>
+                <div class="o-sec-label">Screenshot</div>
+                <h2 class="o-sec-h2">Mô tả các bước trên này….</h2>
             </div>
 
-            <div class="o-shot">
-                <div class="row align-items-center" data-r>
-                    <div class="col-lg-5 mb-4 mb-lg-0">
-                        <span class="shot-step-badge">Step 01</span>
+            <div class="o-shot" style="margin-top:8px;">
+                <div class="o-shot-row" data-r>
+                    <div class="o-shot-text">
+                        <span class="o-step-badge">Step 01</span>
                         <h4>Open the return screen</h4>
                         <p>A "Return Order" button sits in the POS toolbar. Tapping it opens the order history with
-                            search across receipt number, customer name, date, and which register the order came from.
-                        </p>
-                        <ul>
-                            <li><i class="fas fa-check-circle"></i>All paid orders accessible — not just today's session
-                            </li>
-                            <li><i class="fas fa-check-circle"></i>Paginated for performance even with thousands of
-                                orders</li>
+                            search across receipt number, customer name, and date.</p>
+                        <ul class="o-shot-list">
+                            <li>All paid orders accessible — not just today's session</li>
+                            <li>Paginated for performance even with thousands of orders</li>
                         </ul>
                     </div>
-                    <div class="col-lg-7">
-                        <div class="o-img-frame">
-                            <div class="frame-topbar">
-                                <div class="fdot r"></div>
-                                <div class="fdot y"></div>
-                                <div class="fdot g"></div>
+                    <div class="o-shot-img">
+                        <div class="o-frame">
+                            <div class="o-frame-bar">
+                                <div class="fdot fd-r"></div>
+                                <div class="fdot fd-y"></div>
+                                <div class="fdot fd-g"></div>
                             </div>
-                            <div class="frame-body">
-                                <i class="fas fa-desktop"></i>
+                            <div class="o-frame-body">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                                    <path d="M8 21h8M12 17v4" />
+                                </svg>
                                 <span>Screenshot — Return button &amp; order search screen</span>
                             </div>
                         </div>
@@ -990,28 +1299,30 @@
             </div>
 
             <div class="o-shot">
-                <div class="row align-items-center flex-row-reverse" data-r>
-                    <div class="col-lg-5 mb-4 mb-lg-0">
-                        <span class="shot-step-badge">Step 02</span>
+                <div class="o-shot-row rev" data-r>
+                    <div class="o-shot-text">
+                        <span class="o-step-badge">Step 02</span>
                         <h4>Select products and quantities</h4>
                         <p>After selecting an order, a dialog lists every product line. The cashier ticks what's being
-                            returned and types the quantity. The max refundable amount is shown per line, and the total
-                            updates in real time.</p>
-                        <ul>
-                            <li><i class="fas fa-check-circle"></i>"Select All" for full order returns</li>
-                            <li><i class="fas fa-check-circle"></i>Blocked items display a reason instead of an input
-                            </li>
+                            returned and types the quantity.</p>
+                        <ul class="o-shot-list">
+                            <li>"Select All" for full order returns</li>
+                            <li>Blocked items display a reason instead of an input</li>
                         </ul>
                     </div>
-                    <div class="col-lg-7">
-                        <div class="o-img-frame">
-                            <div class="frame-topbar">
-                                <div class="fdot r"></div>
-                                <div class="fdot y"></div>
-                                <div class="fdot g"></div>
+                    <div class="o-shot-img">
+                        <div class="o-frame">
+                            <div class="o-frame-bar">
+                                <div class="fdot fd-r"></div>
+                                <div class="fdot fd-y"></div>
+                                <div class="fdot fd-g"></div>
                             </div>
-                            <div class="frame-body">
-                                <i class="fas fa-list-alt"></i>
+                            <div class="o-frame-body">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+                                    <rect x="9" y="3" width="6" height="4" rx="1" />
+                                    <path d="M9 12h6M9 16h4" />
+                                </svg>
                                 <span>Screenshot — Line selection dialog</span>
                             </div>
                         </div>
@@ -1020,26 +1331,29 @@
             </div>
 
             <div class="o-shot">
-                <div class="row align-items-center" data-r>
-                    <div class="col-lg-5 mb-4 mb-lg-0">
-                        <span class="shot-step-badge">Step 03</span>
+                <div class="o-shot-row" data-r>
+                    <div class="o-shot-text">
+                        <span class="o-step-badge">Step 03</span>
                         <h4>Confirm and process the refund</h4>
                         <p>Confirming creates a POS order with negative quantities and correctly recalculated discounts.
                             The cashier proceeds through the standard payment screen.</p>
-                        <ul>
-                            <li><i class="fas fa-check-circle"></i>Refund receipt printed from the same POS flow</li>
-                            <li><i class="fas fa-check-circle"></i>Source order linked automatically on the backend</li>
+                        <ul class="o-shot-list">
+                            <li>Refund receipt printed from the same POS flow</li>
+                            <li>Source order linked automatically on the backend</li>
                         </ul>
                     </div>
-                    <div class="col-lg-7">
-                        <div class="o-img-frame">
-                            <div class="frame-topbar">
-                                <div class="fdot r"></div>
-                                <div class="fdot y"></div>
-                                <div class="fdot g"></div>
+                    <div class="o-shot-img">
+                        <div class="o-frame">
+                            <div class="o-frame-bar">
+                                <div class="fdot fd-r"></div>
+                                <div class="fdot fd-y"></div>
+                                <div class="fdot fd-g"></div>
                             </div>
-                            <div class="frame-body">
-                                <i class="fas fa-credit-card"></i>
+                            <div class="o-frame-body">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                                    <path d="M2 10h20" />
+                                </svg>
                                 <span>Screenshot — Payment screen, refund total</span>
                             </div>
                         </div>
@@ -1050,121 +1364,185 @@
         </div>
     </section>
 
-    <!-- ══════════ OUR SERVICES ══════════ -->
-    <section class="o-services-section">
+    <!-- ══ OUR SERVICES ════════════════════════════════════════════════ -->
+    <section class="o-sec o-sec-navy">
         <div class="container">
             <div class="text-center" data-r>
-                <div class="o-section-label" style="justify-content:center;">Our Services</div>
-                <h2>What we offer beyond the module</h2>
-                <p class="lead-text mx-auto" style="text-align:center;">From deployment to long-term support — we cover
-                    your entire Odoo journey.</p>
+                <div class="o-sec-label teal" style="justify-content:center;">Our Services</div>
+                <h2 class="o-sec-h2 white">What we offer beyond the module</h2>
+                <p class="o-lead white-muted" style="margin:0 auto;text-align:center;">From deployment to long-term
+                    support — we cover your entire Odoo journey.</p>
             </div>
-            <div class="o-services-row" data-r data-d="1">
+            <div class="o-svc-grid" data-r data-d="1">
+
                 <div class="o-svc-card">
-                    <div class="o-svc-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="o-svc-ico">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+                        </svg>
+                    </div>
                     <h6>CRM &amp; Sales</h6>
                     <p>Manage leads and sales pipeline</p>
                 </div>
+
                 <div class="o-svc-card">
-                    <div class="o-svc-icon"><i class="fas fa-bullhorn"></i></div>
+                    <div class="o-svc-ico">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                    </div>
                     <h6>Marketing Automation</h6>
-                    <p>Automate campaigns and customer engagement</p>
+                    <p>Automate campaigns and engagement</p>
                 </div>
+
                 <div class="o-svc-card">
-                    <div class="o-svc-icon"><i class="fas fa-users-cog"></i></div>
+                    <div class="o-svc-ico">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" />
+                            <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
+                        </svg>
+                    </div>
                     <h6>HR &amp; Approval</h6>
                     <p>Streamline HR processes and approvals</p>
                 </div>
+
                 <div class="o-svc-card">
-                    <div class="o-svc-icon"><i class="fas fa-industry"></i></div>
+                    <div class="o-svc-ico">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 20h20M4 20V10M8 20V4M12 20v-8M16 20V8M20 20v-6" />
+                        </svg>
+                    </div>
                     <h6>Production</h6>
                     <p>Plan and manage production processes</p>
                 </div>
+
                 <div class="o-svc-card">
-                    <div class="o-svc-icon"><i class="fas fa-project-diagram"></i></div>
+                    <div class="o-svc-ico">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="3" width="7" height="7" rx="1" />
+                            <rect x="14" y="3" width="7" height="7" rx="1" />
+                            <rect x="3" y="14" width="7" height="7" rx="1" />
+                            <rect x="14" y="14" width="7" height="7" rx="1" />
+                        </svg>
+                    </div>
                     <h6>Project Management</h6>
-                    <p>Coordinate and monitor project activities</p>
+                    <p>Coordinate and monitor projects</p>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- ══════════ SUGGESTED MODULES ══════════ -->
-    <section class="o-section">
+    <!-- ══ SUGGESTED MODULES ═══════════════════════════════════════════ -->
+    <section class="o-sec">
         <div class="container">
             <div data-r>
-                <div class="o-section-label">Suggested Modules</div>
-                <h2>Build a complete return policy ecosystem</h2>
-                <p class="lead-text mb-4">These modules extend POS Order Return. Install the combination that matches
-                    your policies.</p>
+                <div class="o-sec-label">Suggested Modules</div>
+                <h2 class="o-sec-h2">Build a complete return policy ecosystem</h2>
+                <p class="o-lead mb-40">These modules extend POS Order Return. Install the combination that matches your
+                    policies.</p>
             </div>
-            <div class="row">
-                <div class="col-sm-6 col-lg-4 mb-4" data-r data-d="1">
-                    <a class="o-sug" href="#">
-                        <div class="o-sug-icon icon-teal"><i class="fas fa-exchange-alt"></i></div>
-                        <h6>Return &amp; Exchange</h6>
-                        <p>Let customers swap products in one transaction instead of getting a cash refund.</p>
-                        <span class="o-sug-link">Learn more <i class="fas fa-arrow-right"></i></span>
-                    </a>
+            <div class="o-sug-grid">
+
+                <div class="o-sug-card" data-r data-d="1">
+                    <div class="o-sug-ico t">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+                        </svg>
+                    </div>
+                    <h6>Return &amp; Exchange</h6>
+                    <p>Let customers swap products in one transaction instead of getting a cash refund.</p>
+                    <span class="o-sug-more">Learn more ›</span>
                 </div>
-                <div class="col-sm-6 col-lg-4 mb-4" data-r data-d="2">
-                    <a class="o-sug" href="#">
-                        <div class="o-sug-icon icon-purple"><i class="fas fa-folder-minus"></i></div>
-                        <h6>Blocked Category</h6>
-                        <p>Mark entire product categories as non-returnable. Enforced at the register automatically.</p>
-                        <span class="o-sug-link">Learn more <i class="fas fa-arrow-right"></i></span>
-                    </a>
+
+                <div class="o-sug-card" data-r data-d="2">
+                    <div class="o-sug-ico p">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" />
+                            <line x1="9" y1="14" x2="15" y2="14" />
+                        </svg>
+                    </div>
+                    <h6>Blocked Category</h6>
+                    <p>Mark entire product categories as non-returnable. Enforced at the register automatically.</p>
+                    <span class="o-sug-more">Learn more ›</span>
                 </div>
-                <div class="col-sm-6 col-lg-4 mb-4" data-r data-d="3">
-                    <a class="o-sug" href="#">
-                        <div class="o-sug-icon icon-teal"><i class="fas fa-ban"></i></div>
-                        <h6>Blocked Products</h6>
-                        <p>Same as Blocked Category but applied to specific products — clearance or promo items.</p>
-                        <span class="o-sug-link">Learn more <i class="fas fa-arrow-right"></i></span>
-                    </a>
+
+                <div class="o-sug-card" data-r data-d="3">
+                    <div class="o-sug-ico t">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+                        </svg>
+                    </div>
+                    <h6>Blocked Products</h6>
+                    <p>Applied to specific products — clearance or promo items. Enforced automatically.</p>
+                    <span class="o-sug-more">Learn more ›</span>
                 </div>
-                <div class="col-sm-6 col-lg-4 mb-4" data-r data-d="1">
-                    <a class="o-sug" href="#">
-                        <div class="o-sug-icon icon-purple"><i class="fas fa-gift"></i></div>
-                        <h6>Discount &amp; Loyalty Lock</h6>
-                        <p>Prevents customers from returning items to cash out vouchers or free gifts already used.</p>
-                        <span class="o-sug-link">Learn more <i class="fas fa-arrow-right"></i></span>
-                    </a>
+
+                <div class="o-sug-card" data-r data-d="1">
+                    <div class="o-sug-ico p">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 12V22H4V12" />
+                            <path d="M22 7H2v5h20V7z" />
+                            <path d="M12 22V7" />
+                            <path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z" />
+                            <path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z" />
+                        </svg>
+                    </div>
+                    <h6>Discount &amp; Loyalty Lock</h6>
+                    <p>Prevents customers from returning items to cash out vouchers or free gifts already used.</p>
+                    <span class="o-sug-more">Learn more ›</span>
                 </div>
-                <div class="col-sm-6 col-lg-4 mb-4" data-r data-d="2">
-                    <a class="o-sug" href="#">
-                        <div class="o-sug-icon icon-teal"><i class="fas fa-eye-slash"></i></div>
-                        <h6>Hide Order List</h6>
-                        <p>Hides the order history by default. Cashiers search when they need it — keeps the screen
-                            clean.</p>
-                        <span class="o-sug-link">Learn more <i class="fas fa-arrow-right"></i></span>
-                    </a>
+
+                <div class="o-sug-card" data-r data-d="2">
+                    <div class="o-sug-ico t">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.94 17.94A10 10 0 0112 20c-5.52 0-10-4.48-10-10 0-2.04.61-3.93 1.66-5.5" />
+                            <path d="M9.9 4.24A9.12 9.12 0 0112 4c5.52 0 10 4.48 10 10 0 .47-.04.94-.1 1.4" />
+                            <line x1="1" y1="1" x2="23" y2="23" />
+                        </svg>
+                    </div>
+                    <h6>Hide Order List</h6>
+                    <p>Hides order history by default. Cashiers search when needed — keeps the screen clean.</p>
+                    <span class="o-sug-more">Learn more ›</span>
                 </div>
-                <div class="col-sm-6 col-lg-4 mb-4" data-r data-d="3">
-                    <a class="o-sug" href="#">
-                        <div class="o-sug-icon icon-purple"><i class="fas fa-calendar-times"></i></div>
-                        <h6>Return Deadline</h6>
-                        <p>Set how many days after purchase a return is valid. Expired orders are locked automatically.
-                        </p>
-                        <span class="o-sug-link">Learn more <i class="fas fa-arrow-right"></i></span>
-                    </a>
+
+                <div class="o-sug-card" data-r data-d="3">
+                    <div class="o-sug-ico p">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                            <line x1="8" y1="14" x2="16" y2="14" />
+                        </svg>
+                    </div>
+                    <h6>Return Deadline</h6>
+                    <p>Set how many days after purchase a return is valid. Expired orders are locked automatically.</p>
+                    <span class="o-sug-more">Learn more ›</span>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- ══════════ FOOTER ══════════ -->
+    <!-- ══ FOOTER ══════════════════════════════════════════════════════ -->
     <div class="o-footer">
         Developed by <a href="https://connecta.vn" target="_blank">Connecta</a> &nbsp;·&nbsp; Odoo 18 &nbsp;·&nbsp;
         License LGPL-3
     </div>
 
     <script>
-        const io = new IntersectionObserver(
-            e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); } }),
-            { threshold: 0.08 }
-        );
-        document.querySelectorAll('[data-r]').forEach(el => io.observe(el));
+        (function () {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+                });
+            }, { threshold: 0.08 });
+            document.querySelectorAll('[data-r]').forEach(function (el) { io.observe(el); });
+        })();
     </script>
 </body>
 

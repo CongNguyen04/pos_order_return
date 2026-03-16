@@ -39,6 +39,6 @@
     "installable": True,
     "application": False,
     "license": "OPL-1",
-    "price": "15.0",
+    "price": 15.0,
     "currency": "USD",
 }

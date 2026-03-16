@@ -43,6 +43,6 @@ Module phù hợp cho các mô hình bán lẻ muốn kiểm soát chặt việc
     "application": False,
     "installable": True,
     "auto_install": False,
-    "price": "15.0",
+    "price": 15.0,
     "currency": "USD",
 }

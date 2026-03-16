@@ -38,6 +38,6 @@ flows while keeping POS operations fast and reliable.
     ],
     "installable": True,
     "application": False,
-    "price": "15.0",
+    "price": 15.0,
     "currency": "USD",
 }

@@ -1,1 +1,1171 @@
-<div>POS Order Return</div>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Homemade+Apple&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --odoo-purple: #714B67;
+            --odoo-purple-dark: #5a3a52;
+            --odoo-teal: #00A09D;
+            --odoo-teal-light: #e0f5f5;
+            --odoo-purple-light: #f3eef7;
+            --odoo-text: #333333;
+            --odoo-muted: #6c757d;
+            --odoo-border: #e8e8e8;
+            --odoo-bg: #f8f8f8;
+            --navy: #1B2A4A;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--odoo-text);
+        }
+
+        /* ── HEADER / LOGO BAR ── */
+        .o-topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--odoo-border);
+            padding: 18px 0;
+        }
+
+        .o-topbar-inner {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .o-topbar-logo img {
+            height: 36px;
+        }
+
+        .o-topbar-divider {
+            width: 1px;
+            height: 36px;
+            background: var(--odoo-border);
+        }
+
+        .o-topbar-odoo img {
+            height: 36px;
+        }
+
+        .o-topbar-desc {
+            font-size: .88rem;
+            color: var(--odoo-muted);
+            line-height: 1.65;
+            max-width: 420px;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        /* ── WHY CHOOSE SECTION ── */
+        .o-why {
+            background: #fff;
+            padding: 64px 0 56px;
+        }
+
+        .o-why-title {
+            font-family: 'Homemade Apple', cursive;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            color: var(--odoo-text);
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .o-why-stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .o-why-rank {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #FF6B35;
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: #fff;
+        }
+
+        .o-why-rank .rank-num {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .o-why-rank .rank-label {
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .o-why-divider-v {
+            width: 1px;
+            height: 40px;
+            background: var(--odoo-border);
+            margin: 0 28px;
+        }
+
+        .o-why-count {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--odoo-text);
+            margin-right: 6px;
+            line-height: 1;
+        }
+
+        .o-why-count-label {
+            font-size: .85rem;
+            color: var(--odoo-muted);
+            line-height: 1.4;
+        }
+
+        /* pillars */
+        .o-pillars {
+            background: var(--navy);
+            border-radius: 16px;
+            padding: 40px 32px;
+        }
+
+        .o-pillar {
+            text-align: center;
+        }
+
+        .o-pillar-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #fff;
+            margin: 0 auto 14px;
+        }
+
+        .o-pillar h6 {
+            color: #fff;
+            font-weight: 800;
+            font-size: .95rem;
+            margin-bottom: 8px;
+        }
+
+        .o-pillar p {
+            color: rgba(255, 255, 255, .6);
+            font-size: .8rem;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* ── OVERVIEW SECTION ── */
+        .o-overview-section {
+            background: var(--odoo-bg);
+            padding: 72px 0;
+        }
+
+        .o-section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--odoo-purple);
+            margin-bottom: 10px;
+        }
+
+        .o-section-label::before {
+            content: '';
+            width: 18px;
+            height: 3px;
+            background: var(--odoo-purple);
+            border-radius: 2px;
+        }
+
+        .o-section h2,
+        .o-overview-section h2 {
+            font-size: clamp(1.5rem, 2.6vw, 2rem);
+            font-weight: 800;
+            color: var(--odoo-text);
+            margin-bottom: 14px;
+            letter-spacing: -.02em;
+            line-height: 1.25;
+        }
+
+        .lead-text {
+            color: var(--odoo-muted);
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 580px;
+        }
+
+        /* TOP 6 badge */
+        .o-top6-badge {
+            background: var(--odoo-purple);
+            border-radius: 12px;
+            padding: 18px 20px;
+            text-align: center;
+            display: inline-block;
+            min-width: 100px;
+            margin-bottom: 12px;
+        }
+
+        .o-top6-badge .top-label {
+            color: rgba(255, 255, 255, .7);
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .o-top6-badge .top-num {
+            color: #fff;
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .o-top6-badge .top-sub {
+            color: rgba(255, 255, 255, .8);
+            font-size: .72rem;
+            font-weight: 600;
+        }
+
+        .o-overview-left {
+            text-align: center;
+        }
+
+        .o-odoo-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 8px 0 16px;
+        }
+
+        .o-odoo-brand .odoo-icon {
+            font-size: 1rem;
+            color: var(--odoo-purple);
+            font-weight: 800;
+        }
+
+        .o-odoo-brand .odoo-top6 {
+            background: var(--odoo-purple);
+            color: #fff;
+            font-size: .7rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 100px;
+            letter-spacing: .5px;
+        }
+
+        /* ratings row */
+        .o-ratings {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .o-rating-badge {
+            background: #fff;
+            border: 1px solid var(--odoo-border);
+            border-radius: 10px;
+            padding: 10px 16px;
+            text-align: center;
+            font-size: .75rem;
+            font-weight: 700;
+            color: var(--odoo-text);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .o-rating-badge .stars {
+            color: #F4C431;
+            font-size: .9rem;
+        }
+
+        .o-rating-badge .badge-label {
+            font-style: italic;
+            color: var(--odoo-muted);
+            font-size: .78rem;
+        }
+
+        /* overview cards */
+        .o-overview-card {
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid var(--odoo-border);
+            padding: 22px 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 14px;
+            cursor: default;
+            transition: border-color .2s, box-shadow .2s, transform .2s;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, .04);
+        }
+
+        .o-overview-card:hover {
+            border-color: var(--odoo-purple);
+            box-shadow: 0 4px 20px rgba(113, 75, 103, .12);
+            transform: translateX(4px);
+        }
+
+        .o-ov-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            background: var(--odoo-purple-light);
+            color: var(--odoo-purple);
+        }
+
+        .o-overview-card h6 {
+            font-weight: 700;
+            color: var(--odoo-text);
+            margin-bottom: 4px;
+            font-size: .9rem;
+        }
+
+        .o-overview-card p {
+            font-size: .83rem;
+            color: var(--odoo-muted);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* ── KEY FEATURES ── */
+        .o-section {
+            padding: 72px 0;
+        }
+
+        .o-section.alt {
+            background: var(--odoo-bg);
+        }
+
+        .o-feat {
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid var(--odoo-border);
+            padding: 28px 24px;
+            height: 100%;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, .04);
+            transition: box-shadow .25s, transform .25s;
+            position: relative;
+        }
+
+        .o-feat:hover {
+            box-shadow: 0 8px 28px rgba(0, 0, 0, .09);
+            transform: translateY(-4px);
+        }
+
+        .o-feat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .icon-purple {
+            background: var(--odoo-purple-light);
+            color: var(--odoo-purple);
+        }
+
+        .icon-teal {
+            background: var(--odoo-teal-light);
+            color: var(--odoo-teal);
+        }
+
+        .o-feat h5 {
+            font-size: .97rem;
+            font-weight: 700;
+            color: var(--odoo-text);
+            margin-bottom: 8px;
+        }
+
+        .o-feat p {
+            font-size: .85rem;
+            color: var(--odoo-muted);
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        .o-feat-num {
+            position: absolute;
+            top: 20px;
+            right: 22px;
+            font-size: .75rem;
+            font-weight: 800;
+            color: var(--odoo-border);
+            letter-spacing: 1px;
+        }
+
+        /* ── SCREENSHOT SECTION ── */
+        .o-shot {
+            padding: 52px 0;
+            border-bottom: 1px solid var(--odoo-border);
+        }
+
+        .o-shot:last-child {
+            border-bottom: none;
+        }
+
+        .shot-step-badge {
+            display: inline-block;
+            background: var(--odoo-purple-light);
+            color: var(--odoo-purple);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            margin-bottom: 14px;
+        }
+
+        .o-shot h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--odoo-text);
+            margin-bottom: 10px;
+        }
+
+        .o-shot p {
+            font-size: .92rem;
+            color: var(--odoo-muted);
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+
+        .o-shot ul {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .o-shot ul li {
+            font-size: .86rem;
+            color: #444;
+            padding: 5px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .o-shot ul li i {
+            color: var(--odoo-teal);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .o-img-frame {
+            background: #fff;
+            border: 1px solid var(--odoo-border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, .08);
+            transition: box-shadow .3s, transform .3s;
+        }
+
+        .o-img-frame:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .13);
+            transform: translateY(-3px);
+        }
+
+        .frame-topbar {
+            height: 36px;
+            background: #f2f2f2;
+            border-bottom: 1px solid var(--odoo-border);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 6px;
+        }
+
+        .fdot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .fdot.r {
+            background: #FF5F57;
+        }
+
+        .fdot.y {
+            background: #FEBC2E;
+        }
+
+        .fdot.g {
+            background: #28C840;
+        }
+
+        .frame-body {
+            aspect-ratio: 16/10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--odoo-bg);
+            gap: 10px;
+            color: var(--odoo-muted);
+            font-size: .82rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .frame-body i {
+            font-size: 44px;
+            opacity: .2;
+            color: var(--odoo-purple);
+        }
+
+        /* screenshot intro */
+        .o-shot-intro {
+            font-size: .95rem;
+            color: var(--odoo-muted);
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* ── OUR SERVICES ── */
+        .o-services-section {
+            background: var(--navy);
+            padding: 72px 0;
+        }
+
+        .o-services-section .o-section-label::before {
+            background: var(--odoo-teal);
+        }
+
+        .o-services-section .o-section-label {
+            color: var(--odoo-teal);
+        }
+
+        .o-services-section h2 {
+            color: #fff;
+        }
+
+        .o-services-section .lead-text {
+            color: rgba(255, 255, 255, .6);
+        }
+
+        .o-services-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .o-svc-card {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+            width: 160px;
+            flex-shrink: 0;
+            transition: background .2s, transform .2s;
+            cursor: default;
+        }
+
+        .o-svc-card:hover {
+            background: rgba(255, 255, 255, .12);
+            transform: translateY(-4px);
+        }
+
+        .o-svc-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(0, 160, 157, .25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: var(--odoo-teal);
+            margin: 0 auto 14px;
+        }
+
+        .o-svc-card h6 {
+            color: #fff;
+            font-weight: 800;
+            font-size: .88rem;
+            margin-bottom: 6px;
+        }
+
+        .o-svc-card p {
+            color: rgba(255, 255, 255, .5);
+            font-size: .76rem;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        /* ── SUGGESTED MODULES ── */
+        .o-sug {
+            background: #fff;
+            border: 1px solid var(--odoo-border);
+            border-radius: 12px;
+            padding: 24px 20px;
+            display: block;
+            text-decoration: none !important;
+            color: var(--odoo-text);
+            box-shadow: 0 1px 6px rgba(0, 0, 0, .04);
+            transition: border-color .2s, box-shadow .2s, transform .2s;
+            height: 100%;
+        }
+
+        .o-sug:hover {
+            border-color: var(--odoo-teal);
+            box-shadow: 0 6px 24px rgba(0, 160, 157, .12);
+            transform: translateY(-4px);
+        }
+
+        .o-sug-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .o-sug h6 {
+            font-weight: 700;
+            font-size: .92rem;
+            color: var(--odoo-text);
+            margin-bottom: 6px;
+        }
+
+        .o-sug p {
+            font-size: .82rem;
+            color: var(--odoo-muted);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .o-sug-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--odoo-teal);
+            margin-top: 12px;
+            opacity: 0;
+            transform: translateY(3px);
+            transition: opacity .2s, transform .2s;
+        }
+
+        .o-sug:hover .o-sug-link {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ── FOOTER ── */
+        .o-footer {
+            background: var(--odoo-bg);
+            border-top: 1px solid var(--odoo-border);
+            padding: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--odoo-muted);
+        }
+
+        .o-footer a {
+            color: var(--odoo-purple);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* scroll reveal */
+        [data-r] {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+
+        [data-r].on {
+            opacity: 1;
+            transform: none;
+        }
+
+        [data-r][data-d="1"] {
+            transition-delay: .12s;
+        }
+
+        [data-r][data-d="2"] {
+            transition-delay: .24s;
+        }
+
+        [data-r][data-d="3"] {
+            transition-delay: .36s;
+        }
+
+        @media(max-width:768px) {
+            .o-topbar-desc {
+                margin-left: 0;
+                text-align: left;
+            }
+
+            .o-pillars {
+                padding: 28px 20px;
+            }
+
+            .o-services-row {
+                gap: 14px;
+            }
+
+            .o-svc-card {
+                width: 130px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══════════ TOP LOGO BAR ══════════ -->
+    <div class="o-topbar">
+        <div class="container">
+            <div class="o-topbar-inner">
+                <!-- Connecta logo placeholder -->
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <div
+                        style="width:38px;height:38px;border-radius:10px;background:var(--odoo-purple);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;">
+                        C</div>
+                    <span style="font-weight:800;font-size:1.05rem;color:var(--odoo-text);">connecta</span>
+                </div>
+                <div class="o-topbar-divider"></div>
+                <!-- Odoo Top 6 Partner badge -->
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <div
+                        style="background:var(--odoo-purple);color:#fff;border-radius:8px;padding:4px 12px;font-size:.75rem;font-weight:800;letter-spacing:.5px;">
+                        ODOO</div>
+                    <div
+                        style="background:var(--odoo-teal);color:#fff;border-radius:8px;padding:4px 12px;font-size:.75rem;font-weight:800;">
+                        Top 6 Partner</div>
+                </div>
+                <p class="o-topbar-desc mb-0">
+                    Connecta Solutions is a consulting-led digital transformation company focused on helping Vietnamese
+                    SMEs adopt business systems effectively and sustainably.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════ WHY CHOOSE CONNECTA ══════════ -->
+    <section class="o-why">
+        <div class="container">
+            <h2 class="o-why-title" data-r>Why Choose Connecta?</h2>
+
+            <!-- Stats row -->
+            <div class="o-why-stats" data-r data-d="1">
+                <div class="o-why-rank">
+                    <span class="rank-num">#6</span>
+                    <div>
+                        <div class="rank-label">SINCE 2019</div>
+                    </div>
+                </div>
+                <div class="o-why-divider-v"></div>
+                <div style="display:flex;align-items:baseline;gap:6px;">
+                    <span class="o-why-count">100+</span>
+                    <div class="o-why-count-label">Enterprise Businesses<br>Trust Connecta</div>
+                </div>
+            </div>
+
+            <!-- Three pillars -->
+            <div class="o-pillars" data-r data-d="2">
+                <div class="row">
+                    <div class="col-md-4 mb-4 mb-md-0">
+                        <div class="o-pillar">
+                            <div class="o-pillar-icon"><i class="fas fa-laptop-code"></i></div>
+                            <h6>Technology Expertise</h6>
+                            <p>Our team consists of highly experienced specialists in technology design and development.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 mb-md-0">
+                        <div class="o-pillar">
+                            <div class="o-pillar-icon" style="background:rgba(0,160,157,.25)"><i
+                                    class="fas fa-bullhorn"></i></div>
+                            <h6>Sales &amp; Marketing Experts</h6>
+                            <p>A team of top-tier sales and marketing experts with strong customer insight.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="o-pillar">
+                            <div class="o-pillar-icon" style="background:rgba(113,75,103,.35)"><i
+                                    class="fas fa-trophy"></i></div>
+                            <h6>Operational Experience</h6>
+                            <p>Proven expertise across manufacturing, distribution, architecture, services, and retail
+                                sectors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ MODULE OVERVIEW ══════════ -->
+    <section class="o-overview-section">
+        <div class="container">
+            <div class="text-center mb-4" data-r>
+                <div class="o-section-label" style="justify-content:center;">Overview</div>
+                <h2 style="text-align:center;">POS ORDER RETURN</h2>
+            </div>
+            <div class="row align-items-start">
+
+                <!-- Left: TOP 6 + ratings -->
+                <div class="col-lg-4 mb-4 mb-lg-0" data-r>
+                    <div class="o-overview-left">
+                        <div class="o-top6-badge">
+                            <div class="top-label">ODOO PARTNER</div>
+                            <div class="top-num">TOP 6</div>
+                            <div class="top-sub">VIETNAM</div>
+                        </div>
+                        <div class="o-odoo-brand">
+                            <span class="odoo-icon">odoo</span>
+                            <span class="odoo-top6">TOP 6</span>
+                        </div>
+                        <div class="o-ratings">
+                            <div class="o-rating-badge">
+                                <div class="stars">★★★★★</div>
+                                <div class="badge-label">Most Rated</div>
+                            </div>
+                            <div class="o-rating-badge">
+                                <div class="stars" style="color:var(--odoo-teal)"><i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="badge-label">Most Selling</div>
+                            </div>
+                            <div class="o-rating-badge">
+                                <div class="stars" style="color:var(--odoo-purple)"><i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="badge-label">Most Trusted</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: module description + overview cards -->
+                <div class="col-lg-8" data-r data-d="2">
+                    <p class="lead-text mb-4">
+                        This platform module provides the ability to manage order returns directly within the Point of
+                        Sale (POS) interface without needing to access the backend.
+                    </p>
+                    <div class="o-overview-card">
+                        <div class="o-ov-icon"><i class="fas fa-search"></i></div>
+                        <div>
+                            <h6>Cross-session order search</h6>
+                            <p>Find any paid order from any prior session — by receipt number, customer name, or date —
+                                without leaving the POS screen.</p>
+                        </div>
+                    </div>
+                    <div class="o-overview-card">
+                        <div class="o-ov-icon"><i class="fas fa-cut"></i></div>
+                        <div>
+                            <h6>Partial refund by line</h6>
+                            <p>Return 2 of 5 items. Select the specific lines and enter the exact quantity needed.</p>
+                        </div>
+                    </div>
+                    <div class="o-overview-card">
+                        <div class="o-ov-icon"><i class="fas fa-calculator"></i></div>
+                        <div>
+                            <h6>Accurate discount redistribution</h6>
+                            <p>Percentage discounts, fixed amounts, cheapest-item rules — all redistributed
+                                proportionally across the returned lines.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ KEY FEATURES ══════════ -->
+    <section class="o-section">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-lg-6" data-r>
+                    <div class="o-section-label">Key Features</div>
+                    <h2>What this module does, specifically</h2>
+                </div>
+                <div class="col-lg-6" data-r data-d="1">
+                    <p class="lead-text mt-lg-4">Three concrete capabilities built for the POS cashier workflow.</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4" data-r data-d="1">
+                    <div class="o-feat">
+                        <span class="o-feat-num">01</span>
+                        <div class="o-feat-icon icon-purple"><i class="fas fa-sliders-h"></i></div>
+                        <h5>Return Quantity Control</h5>
+                        <p>Provides strict control over the quantity of products that can be returned.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4" data-r data-d="2">
+                    <div class="o-feat">
+                        <span class="o-feat-num">02</span>
+                        <div class="o-feat-icon icon-teal"><i class="fas fa-search"></i></div>
+                        <h5>Easy Order Search</h5>
+                        <p>Allows cashiers to quickly search for orders that need to be returned.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4" data-r data-d="3">
+                    <div class="o-feat">
+                        <span class="o-feat-num">03</span>
+                        <div class="o-feat-icon icon-purple"><i class="fas fa-tag"></i></div>
+                        <h5>Promo-Free Return</h5>
+                        <p>Enables product return without being affected by applied promotions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ SCREENSHOT ══════════ -->
+    <section class="o-section alt">
+        <div class="container">
+            <div data-r>
+                <div class="o-section-label">Screenshot</div>
+                <h2>Mô tả các bước trên này….</h2>
+            </div>
+
+            <div class="o-shot">
+                <div class="row align-items-center" data-r>
+                    <div class="col-lg-5 mb-4 mb-lg-0">
+                        <span class="shot-step-badge">Step 01</span>
+                        <h4>Open the return screen</h4>
+                        <p>A "Return Order" button sits in the POS toolbar. Tapping it opens the order history with
+                            search across receipt number, customer name, date, and which register the order came from.
+                        </p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i>All paid orders accessible — not just today's session
+                            </li>
+                            <li><i class="fas fa-check-circle"></i>Paginated for performance even with thousands of
+                                orders</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="o-img-frame">
+                            <div class="frame-topbar">
+                                <div class="fdot r"></div>
+                                <div class="fdot y"></div>
+                                <div class="fdot g"></div>
+                            </div>
+                            <div class="frame-body">
+                                <i class="fas fa-desktop"></i>
+                                <span>Screenshot — Return button &amp; order search screen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="o-shot">
+                <div class="row align-items-center flex-row-reverse" data-r>
+                    <div class="col-lg-5 mb-4 mb-lg-0">
+                        <span class="shot-step-badge">Step 02</span>
+                        <h4>Select products and quantities</h4>
+                        <p>After selecting an order, a dialog lists every product line. The cashier ticks what's being
+                            returned and types the quantity. The max refundable amount is shown per line, and the total
+                            updates in real time.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i>"Select All" for full order returns</li>
+                            <li><i class="fas fa-check-circle"></i>Blocked items display a reason instead of an input
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="o-img-frame">
+                            <div class="frame-topbar">
+                                <div class="fdot r"></div>
+                                <div class="fdot y"></div>
+                                <div class="fdot g"></div>
+                            </div>
+                            <div class="frame-body">
+                                <i class="fas fa-list-alt"></i>
+                                <span>Screenshot — Line selection dialog</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="o-shot">
+                <div class="row align-items-center" data-r>
+                    <div class="col-lg-5 mb-4 mb-lg-0">
+                        <span class="shot-step-badge">Step 03</span>
+                        <h4>Confirm and process the refund</h4>
+                        <p>Confirming creates a POS order with negative quantities and correctly recalculated discounts.
+                            The cashier proceeds through the standard payment screen.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i>Refund receipt printed from the same POS flow</li>
+                            <li><i class="fas fa-check-circle"></i>Source order linked automatically on the backend</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="o-img-frame">
+                            <div class="frame-topbar">
+                                <div class="fdot r"></div>
+                                <div class="fdot y"></div>
+                                <div class="fdot g"></div>
+                            </div>
+                            <div class="frame-body">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Screenshot — Payment screen, refund total</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══════════ OUR SERVICES ══════════ -->
+    <section class="o-services-section">
+        <div class="container">
+            <div class="text-center" data-r>
+                <div class="o-section-label" style="justify-content:center;">Our Services</div>
+                <h2>What we offer beyond the module</h2>
+                <p class="lead-text mx-auto" style="text-align:center;">From deployment to long-term support — we cover
+                    your entire Odoo journey.</p>
+            </div>
+            <div class="o-services-row" data-r data-d="1">
+                <div class="o-svc-card">
+                    <div class="o-svc-icon"><i class="fas fa-handshake"></i></div>
+                    <h6>CRM &amp; Sales</h6>
+                    <p>Manage leads and sales pipeline</p>
+                </div>
+                <div class="o-svc-card">
+                    <div class="o-svc-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h6>Marketing Automation</h6>
+                    <p>Automate campaigns and customer engagement</p>
+                </div>
+                <div class="o-svc-card">
+                    <div class="o-svc-icon"><i class="fas fa-users-cog"></i></div>
+                    <h6>HR &amp; Approval</h6>
+                    <p>Streamline HR processes and approvals</p>
+                </div>
+                <div class="o-svc-card">
+                    <div class="o-svc-icon"><i class="fas fa-industry"></i></div>
+                    <h6>Production</h6>
+                    <p>Plan and manage production processes</p>
+                </div>
+                <div class="o-svc-card">
+                    <div class="o-svc-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h6>Project Management</h6>
+                    <p>Coordinate and monitor project activities</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ SUGGESTED MODULES ══════════ -->
+    <section class="o-section">
+        <div class="container">
+            <div data-r>
+                <div class="o-section-label">Suggested Modules</div>
+                <h2>Build a complete return policy ecosystem</h2>
+                <p class="lead-text mb-4">These modules extend POS Order Return. Install the combination that matches
+                    your policies.</p>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 col-lg-4 mb-4" data-r data-d="1">
+                    <a class="o-sug" href="#">
+                        <div class="o-sug-icon icon-teal"><i class="fas fa-exchange-alt"></i></div>
+                        <h6>Return &amp; Exchange</h6>
+                        <p>Let customers swap products in one transaction instead of getting a cash refund.</p>
+                        <span class="o-sug-link">Learn more <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-4 mb-4" data-r data-d="2">
+                    <a class="o-sug" href="#">
+                        <div class="o-sug-icon icon-purple"><i class="fas fa-folder-minus"></i></div>
+                        <h6>Blocked Category</h6>
+                        <p>Mark entire product categories as non-returnable. Enforced at the register automatically.</p>
+                        <span class="o-sug-link">Learn more <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-4 mb-4" data-r data-d="3">
+                    <a class="o-sug" href="#">
+                        <div class="o-sug-icon icon-teal"><i class="fas fa-ban"></i></div>
+                        <h6>Blocked Products</h6>
+                        <p>Same as Blocked Category but applied to specific products — clearance or promo items.</p>
+                        <span class="o-sug-link">Learn more <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-4 mb-4" data-r data-d="1">
+                    <a class="o-sug" href="#">
+                        <div class="o-sug-icon icon-purple"><i class="fas fa-gift"></i></div>
+                        <h6>Discount &amp; Loyalty Lock</h6>
+                        <p>Prevents customers from returning items to cash out vouchers or free gifts already used.</p>
+                        <span class="o-sug-link">Learn more <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-4 mb-4" data-r data-d="2">
+                    <a class="o-sug" href="#">
+                        <div class="o-sug-icon icon-teal"><i class="fas fa-eye-slash"></i></div>
+                        <h6>Hide Order List</h6>
+                        <p>Hides the order history by default. Cashiers search when they need it — keeps the screen
+                            clean.</p>
+                        <span class="o-sug-link">Learn more <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-4 mb-4" data-r data-d="3">
+                    <a class="o-sug" href="#">
+                        <div class="o-sug-icon icon-purple"><i class="fas fa-calendar-times"></i></div>
+                        <h6>Return Deadline</h6>
+                        <p>Set how many days after purchase a return is valid. Expired orders are locked automatically.
+                        </p>
+                        <span class="o-sug-link">Learn more <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ FOOTER ══════════ -->
+    <div class="o-footer">
+        Developed by <a href="https://connecta.vn" target="_blank">Connecta</a> &nbsp;·&nbsp; Odoo 18 &nbsp;·&nbsp;
+        License LGPL-3
+    </div>
+
+    <script>
+        const io = new IntersectionObserver(
+            e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); } }),
+            { threshold: 0.08 }
+        );
+        document.querySelectorAll('[data-r]').forEach(el => io.observe(el));
+    </script>
+</body>
+
+</html>

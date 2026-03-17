@@ -4,1557 +4,681 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <style>
-        /* ══ RESET & BASE ══════════════════════════════════════════════ */
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-            color: #333;
-            line-height: 1.5;
-            background: #fff;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        /* ══ CSS VARIABLES ═════════════════════════════════════════════ */
-        :root {
-            --purple: #714B67;
-            --purple-dark: #5a3a52;
-            --purple-light: #f3eef7;
-            --teal: #00A09D;
-            --teal-light: #e0f5f5;
-            --navy: #1B2A4A;
-            --navy2: #243356;
-            --text: #333;
-            --muted: #6c757d;
-            --border: #e8e8e8;
-            --bg: #f8f8f8;
-            --orange: #E8572A;
-            --white: #ffffff;
-            --gold: #F4C431;
-        }
-
-        /* ══ GRID HELPERS ══════════════════════════════════════════════ */
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .row {
-            display: flex;
-            flex-wrap: wrap;
-            margin: 0 -12px;
-        }
-
-        .col {
-            flex: 1 1 0;
-            padding: 0 12px;
-        }
-
-        .col-4 {
-            flex: 0 0 33.333%;
-            max-width: 33.333%;
-            padding: 0 12px;
-        }
-
-        .col-5 {
-            flex: 0 0 41.667%;
-            max-width: 41.667%;
-            padding: 0 12px;
-        }
-
-        .col-6 {
-            flex: 0 0 50%;
-            max-width: 50%;
-            padding: 0 12px;
-        }
-
-        .col-7 {
-            flex: 0 0 58.333%;
-            max-width: 58.333%;
-            padding: 0 12px;
-        }
-
-        .col-8 {
-            flex: 0 0 66.667%;
-            max-width: 66.667%;
-            padding: 0 12px;
-        }
-
-        .col-12 {
-            flex: 0 0 100%;
-            max-width: 100%;
-            padding: 0 12px;
-        }
-
-        @media(max-width:768px) {
-
-            .col-4,
-            .col-5,
-            .col-6,
-            .col-7,
-            .col-8 {
-                flex: 0 0 100%;
-                max-width: 100%;
-            }
-        }
-
-        /* ══ TOPBAR ════════════════════════════════════════════════════ */
-        .o-topbar {
-            background: #fff;
-            border-bottom: 1px solid var(--border);
-            padding: 18px 0;
-        }
-
-        .o-topbar-inner {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .o-logo-mark {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            background: var(--purple);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-weight: 800;
-            font-size: 18px;
-            flex-shrink: 0;
-        }
-
-        .o-topbar-name {
-            font-weight: 800;
-            font-size: 1.05rem;
-        }
-
-        .o-topbar-div {
-            width: 1px;
-            height: 36px;
-            background: var(--border);
-            flex-shrink: 0;
-        }
-
-        .o-partner-badge {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .o-partner-badge .b1 {
-            background: var(--purple);
-            color: #fff;
-            font-size: .72rem;
-            font-weight: 800;
-            letter-spacing: .5px;
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
-
-        .o-partner-badge .b2 {
-            background: var(--teal);
-            color: #fff;
-            font-size: .72rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
-
-        .o-topbar-desc {
-            font-size: .86rem;
-            color: var(--muted);
-            line-height: 1.6;
-            max-width: 380px;
-            margin-left: auto;
-        }
-
-        @media(max-width:768px) {
-            .o-topbar-desc {
-                display: none;
-            }
-        }
-
-        /* ══ WHY CHOOSE ════════════════════════════════════════════════ */
-        .o-why {
-            background: #fff;
-            padding: 64px 0 56px;
-        }
-
-        .o-why-title {
-            text-align: center;
-            font-size: clamp(1.6rem, 3vw, 2.2rem);
-            font-weight: 800;
-            color: var(--text);
-            font-style: italic;
-            margin-bottom: 36px;
-            letter-spacing: -.01em;
-        }
-
-        .o-why-statsbar {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
-        }
-
-        .o-rank-badge {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--orange);
-            border-radius: 10px;
-            padding: 10px 20px;
-            color: #fff;
-            flex-shrink: 0;
-        }
-
-        .o-rank-badge .rn {
-            font-size: 2rem;
-            font-weight: 800;
-            line-height: 1;
-        }
-
-        .o-rank-badge .rl {
-            font-size: .75rem;
-            font-weight: 700;
-            letter-spacing: .3px;
-        }
-
-        .o-stat-div {
-            width: 1px;
-            height: 44px;
-            background: var(--border);
-            margin: 0 28px;
-        }
-
-        .o-stat-num {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--text);
-            margin-right: 6px;
-            line-height: 1;
-        }
-
-        .o-stat-lbl {
-            font-size: .82rem;
-            color: var(--muted);
-            line-height: 1.4;
-        }
-
-        .o-pillars {
-            background: var(--navy);
-            border-radius: 16px;
-            padding: 40px 32px;
-        }
-
-        .o-pillars-row {
-            display: flex;
-            gap: 0;
-            flex-wrap: wrap;
-        }
-
-        .o-pillar {
-            flex: 1 1 220px;
-            text-align: center;
-            padding: 16px 20px;
-        }
-
-        .o-pillar+.o-pillar {
-            border-left: 1px solid rgba(255, 255, 255, .1);
-        }
-
-        @media(max-width:600px) {
-            .o-pillar+.o-pillar {
-                border-left: none;
-                border-top: 1px solid rgba(255, 255, 255, .1);
-            }
-        }
-
-        .o-pillar-icon {
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, .1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 14px;
-        }
-
-        .o-pillar-icon svg {
-            width: 28px;
-            height: 28px;
-            fill: none;
-            stroke: #fff;
-            stroke-width: 1.8;
-        }
-
-        .o-pillar h6 {
-            color: #fff;
-            font-weight: 800;
-            font-size: .95rem;
-            margin-bottom: 8px;
-        }
-
-        .o-pillar p {
-            color: rgba(255, 255, 255, .58);
-            font-size: .8rem;
-            line-height: 1.65;
-        }
-
-        /* ══ SECTION HELPERS ═══════════════════════════════════════════ */
-        .o-sec {
-            padding: 72px 0;
-        }
-
-        .o-sec-alt {
-            background: var(--bg);
-        }
-
-        .o-sec-navy {
-            background: var(--navy);
-        }
-
-        .o-sec-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: var(--purple);
-            margin-bottom: 10px;
-        }
-
-        .o-sec-label::before {
-            content: '';
-            width: 18px;
-            height: 3px;
-            background: var(--purple);
-            border-radius: 2px;
-            flex-shrink: 0;
-        }
-
-        .o-sec-label.teal {
-            color: var(--teal);
-        }
-
-        .o-sec-label.teal::before {
-            background: var(--teal);
-        }
-
-        .o-sec-h2 {
-            font-size: clamp(1.45rem, 2.6vw, 1.9rem);
-            font-weight: 800;
-            letter-spacing: -.02em;
-            line-height: 1.25;
-            color: var(--text);
-            margin-bottom: 12px;
-        }
-
-        .o-sec-h2.white {
-            color: #fff;
-        }
-
-        .o-lead {
-            color: var(--muted);
-            font-size: .97rem;
-            line-height: 1.8;
-            max-width: 580px;
-        }
-
-        .o-lead.white-muted {
-            color: rgba(255, 255, 255, .6);
-        }
-
-        /* ══ OVERVIEW ══════════════════════════════════════════════════ */
-        .o-top6-wrap {
-            text-align: center;
-        }
-
-        .o-top6-badge {
-            display: inline-block;
-            background: var(--purple);
-            border-radius: 14px;
-            padding: 18px 24px;
-            text-align: center;
-            margin-bottom: 12px;
-        }
-
-        .o-top6-badge .t-label {
-            color: rgba(255, 255, 255, .65);
-            font-size: .68rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .o-top6-badge .t-num {
-            color: #fff;
-            font-size: 2.6rem;
-            font-weight: 800;
-            line-height: 1;
-        }
-
-        .o-top6-badge .t-sub {
-            color: rgba(255, 255, 255, .8);
-            font-size: .72rem;
-            font-weight: 600;
-            margin-top: 2px;
-        }
-
-        .o-odoo-line {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin: 8px 0 18px;
-        }
-
-        .o-odoo-line .odoo-word {
-            font-weight: 900;
-            color: var(--purple);
-            font-size: .95rem;
-            letter-spacing: -.02em;
-        }
-
-        .o-odoo-line .odoo-chip {
-            background: var(--purple);
-            color: #fff;
-            font-size: .68rem;
-            font-weight: 800;
-            padding: 3px 10px;
-            border-radius: 100px;
-            letter-spacing: .4px;
-        }
-
-        .o-ratings-row {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .o-rat {
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 10px 14px;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
-            min-width: 88px;
-        }
-
-        .o-rat .rat-stars {
-            font-size: 1rem;
-            margin-bottom: 3px;
-        }
-
-        .o-rat .rat-lbl {
-            font-style: italic;
-            font-size: .74rem;
-            color: var(--muted);
-            font-weight: 600;
-        }
-
-        .o-ov-card {
-            background: #fff;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            padding: 20px 22px;
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            margin-bottom: 12px;
-            transition: border-color .2s, box-shadow .2s, transform .2s;
-            box-shadow: 0 1px 6px rgba(0, 0, 0, .04);
-        }
-
-        .o-ov-card:hover {
-            border-color: var(--purple);
-            box-shadow: 0 4px 20px rgba(113, 75, 103, .12);
-            transform: translateX(4px);
-        }
-
-        .o-ov-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--purple-light);
-        }
-
-        .o-ov-icon svg {
-            width: 20px;
-            height: 20px;
-            fill: none;
-            stroke: var(--purple);
-            stroke-width: 2;
-        }
-
-        .o-ov-card h6 {
-            font-weight: 700;
-            font-size: .88rem;
-            margin-bottom: 3px;
-        }
-
-        .o-ov-card p {
-            font-size: .81rem;
-            color: var(--muted);
-            line-height: 1.6;
-        }
-
-        /* ══ KEY FEATURES ══════════════════════════════════════════════ */
-        .o-feat-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .o-feat-card {
-            flex: 1 1 240px;
-            background: #fff;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            padding: 26px 22px;
-            box-shadow: 0 1px 6px rgba(0, 0, 0, .04);
-            transition: box-shadow .25s, transform .25s;
-            position: relative;
-        }
-
-        .o-feat-card:hover {
-            box-shadow: 0 8px 28px rgba(0, 0, 0, .09);
-            transform: translateY(-4px);
-        }
-
-        .o-feat-ico {
-            width: 50px;
-            height: 50px;
-            border-radius: 13px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-        }
-
-        .o-feat-ico.p {
-            background: var(--purple-light);
-        }
-
-        .o-feat-ico.t {
-            background: var(--teal-light);
-        }
-
-        .o-feat-ico svg {
-            width: 24px;
-            height: 24px;
-            fill: none;
-            stroke-width: 1.8;
-        }
-
-        .o-feat-ico.p svg {
-            stroke: var(--purple);
-        }
-
-        .o-feat-ico.t svg {
-            stroke: var(--teal);
-        }
-
-        .o-feat-num {
-            position: absolute;
-            top: 18px;
-            right: 20px;
-            font-size: .72rem;
-            font-weight: 800;
-            color: var(--border);
-            letter-spacing: 1px;
-        }
-
-        .o-feat-card h5 {
-            font-size: .95rem;
-            font-weight: 700;
-            margin-bottom: 7px;
-        }
-
-        .o-feat-card p {
-            font-size: .83rem;
-            color: var(--muted);
-            line-height: 1.75;
-        }
-
-        /* ══ SCREENSHOTS ═══════════════════════════════════════════════ */
-        .o-shot {
-            padding: 48px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .o-shot:last-child {
-            border-bottom: none;
-        }
-
-        .o-shot-row {
-            display: flex;
-            gap: 32px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .o-shot-row.rev {
-            flex-direction: row-reverse;
-        }
-
-        .o-shot-text {
-            flex: 0 0 38%;
-            min-width: 260px;
-        }
-
-        .o-shot-img {
-            flex: 1 1 300px;
-        }
-
-        @media(max-width:768px) {
-
-            .o-shot-text,
-            .o-shot-img {
-                flex: 0 0 100%;
-            }
-
-            .o-shot-row.rev {
-                flex-direction: column;
-            }
-        }
-
-        .o-step-badge {
-            display: inline-block;
-            background: var(--purple-light);
-            color: var(--purple);
-            font-size: .7rem;
-            font-weight: 800;
-            letter-spacing: .8px;
-            text-transform: uppercase;
-            padding: 4px 12px;
-            border-radius: 6px;
-            margin-bottom: 12px;
-        }
-
-        .o-shot-text h4 {
-            font-size: 1.05rem;
-            font-weight: 800;
-            margin-bottom: 8px;
-        }
-
-        .o-shot-text p {
-            font-size: .9rem;
-            color: var(--muted);
-            line-height: 1.8;
-            margin-bottom: 12px;
-        }
-
-        .o-shot-list {
-            list-style: none;
-        }
-
-        .o-shot-list li {
-            font-size: .84rem;
-            color: #444;
-            padding: 4px 0;
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-        }
-
-        .o-shot-list li::before {
-            content: '';
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--teal-light);
-            flex-shrink: 0;
-            margin-top: 2px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8l3 3 7-7' stroke='%2300A09D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-        }
-
-        .o-frame {
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, .08);
-            transition: box-shadow .3s, transform .3s;
-        }
-
-        .o-frame:hover {
-            box-shadow: 0 12px 40px rgba(0, 0, 0, .12);
-            transform: translateY(-3px);
-        }
-
-        .o-frame-bar {
-            height: 34px;
-            background: #f0f0f0;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            padding: 0 12px;
-            gap: 6px;
-        }
-
-        .fdot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-        }
-
-        .fd-r {
-            background: #FF5F57;
-        }
-
-        .fd-y {
-            background: #FEBC2E;
-        }
-
-        .fd-g {
-            background: #28C840;
-        }
-
-        .o-frame-body {
-            aspect-ratio: 16/10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: var(--bg);
-            gap: 8px;
-            color: var(--muted);
-            font-size: .8rem;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .o-frame-body svg {
-            width: 48px;
-            height: 48px;
-            stroke: var(--purple);
-            opacity: .18;
-            fill: none;
-            stroke-width: 1.2;
-        }
-
-        /* ══ SERVICES ══════════════════════════════════════════════════ */
-        .o-svc-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 18px;
-            margin-top: 48px;
-        }
-
-        .o-svc-card {
-            flex: 0 0 148px;
-            background: rgba(255, 255, 255, .07);
-            border: 1px solid rgba(255, 255, 255, .1);
-            border-radius: 16px;
-            padding: 26px 16px;
-            text-align: center;
-            transition: background .2s, transform .2s;
-        }
-
-        .o-svc-card:hover {
-            background: rgba(255, 255, 255, .13);
-            transform: translateY(-4px);
-        }
-
-        .o-svc-ico {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: rgba(0, 160, 157, .2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 13px;
-        }
-
-        .o-svc-ico svg {
-            width: 28px;
-            height: 28px;
-            fill: none;
-            stroke: var(--teal);
-            stroke-width: 1.8;
-        }
-
-        .o-svc-card h6 {
-            color: #fff;
-            font-weight: 800;
-            font-size: .85rem;
-            margin-bottom: 5px;
-        }
-
-        .o-svc-card p {
-            color: rgba(255, 255, 255, .48);
-            font-size: .74rem;
-            line-height: 1.55;
-        }
-
-        @media(max-width:520px) {
-            .o-svc-card {
-                flex: 0 0 calc(50% - 9px);
-            }
-        }
-
-        /* ══ SUGGESTED ═════════════════════════════════════════════════ */
-        .o-sug-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        .o-sug-card {
-            flex: 1 1 200px;
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 22px 18px;
-            box-shadow: 0 1px 6px rgba(0, 0, 0, .04);
-            transition: border-color .2s, box-shadow .2s, transform .2s;
-            cursor: pointer;
-        }
-
-        .o-sug-card:hover {
-            border-color: var(--teal);
-            box-shadow: 0 6px 24px rgba(0, 160, 157, .12);
-            transform: translateY(-4px);
-        }
-
-        .o-sug-ico {
-            width: 44px;
-            height: 44px;
-            border-radius: 11px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 13px;
-        }
-
-        .o-sug-ico.p {
-            background: var(--purple-light);
-        }
-
-        .o-sug-ico.t {
-            background: var(--teal-light);
-        }
-
-        .o-sug-ico svg {
-            width: 22px;
-            height: 22px;
-            fill: none;
-            stroke-width: 1.8;
-        }
-
-        .o-sug-ico.p svg {
-            stroke: var(--purple);
-        }
-
-        .o-sug-ico.t svg {
-            stroke: var(--teal);
-        }
-
-        .o-sug-card h6 {
-            font-weight: 700;
-            font-size: .89rem;
-            margin-bottom: 5px;
-        }
-
-        .o-sug-card p {
-            font-size: .8rem;
-            color: var(--muted);
-            line-height: 1.6;
-        }
-
-        .o-sug-more {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            font-size: .78rem;
-            font-weight: 700;
-            color: var(--teal);
-            margin-top: 10px;
-            opacity: 0;
-            transform: translateY(3px);
-            transition: opacity .2s, transform .2s;
-        }
-
-        .o-sug-card:hover .o-sug-more {
-            opacity: 1;
-            transform: none;
-        }
-
-        /* ══ FOOTER ════════════════════════════════════════════════════ */
-        .o-footer {
-            background: var(--bg);
-            border-top: 1px solid var(--border);
-            padding: 22px 24px;
-            text-align: center;
-            font-size: 12.5px;
-            color: var(--muted);
-        }
-
-        .o-footer a {
-            color: var(--purple);
-            font-weight: 700;
-        }
-
-        /* ══ SCROLL REVEAL ═════════════════════════════════════════════ */
-        [data-r] {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity .55s ease, transform .55s ease;
-        }
-
-        [data-r].on {
-            opacity: 1;
-            transform: none;
-        }
-
-        [data-r][data-d="1"] {
-            transition-delay: .12s;
-        }
-
-        [data-r][data-d="2"] {
-            transition-delay: .24s;
-        }
-
-        [data-r][data-d="3"] {
-            transition-delay: .36s;
-        }
-
-        /* ══ UTIL ══════════════════════════════════════════════════════ */
-        .mt-8 {
-            margin-top: 8px;
-        }
-
-        .mt-16 {
-            margin-top: 16px;
-        }
-
-        .mt-24 {
-            margin-top: 24px;
-        }
-
-        .mt-40 {
-            margin-top: 40px;
-        }
-
-        .mb-8 {
-            margin-bottom: 8px;
-        }
-
-        .mb-16 {
-            margin-bottom: 16px;
-        }
-
-        .mb-24 {
-            margin-bottom: 24px;
-        }
-
-        .mb-40 {
-            margin-bottom: 40px;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .flex-center {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .gap-8 {
-            gap: 8px;
-        }
-
-        .gap-12 {
-            gap: 12px;
-        }
-
-        .gap-16 {
-            gap: 16px;
-        }
-    </style>
 </head>
 
-<body>
-    <div class="document">
-        <!-- ══ TOPBAR ══════════════════════════════════════════════════════ -->
-        <div class="o-topbar">
-            <div class="container">
-                <div class="o-topbar-inner">
-                    <div class="o-logo-mark">C</div>
-                    <span class="o-topbar-name">connecta</span>
-                    <div class="o-topbar-div"></div>
-                    <div class="o-partner-badge">
-                        <span class="b1">ODOO</span>
-                        <span class="b2">Top 6 Partner</span>
-                    </div>
-                    <p class="o-topbar-desc">
-                        Connecta Solutions is a consulting-led digital transformation company focused on helping
-                        Vietnamese
-                        SMEs adopt business systems effectively and sustainably.
-                    </p>
+<body
+    style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;color:#333;line-height:1.5;background:#fff;margin:0;padding:0;">
+
+    <!-- ══ TOPBAR ══════════════════════════════════════════════════════ -->
+    <div style="background:#fff;border-bottom:1px solid #e8e8e8;padding:18px 0;">
+        <div style="max-width:960px;margin:0 auto;padding:0 24px;">
+            <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+                <div style="display: flex;flex-direction: column;align-items: center;">
+                    <img src="icon/icon_company.png" alt="" style="width: 60px;">
+                    <span style="font-weight:800;font-size:1.05rem;">connecta</span>
                 </div>
+                <div style="width:1px;height:36px;background:#e8e8e8;flex-shrink:0;"></div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                    <span>
+                        <img src="icon/icon_odoo.png" alt="" style="width: 80px;">
+                    </span>
+                </div>
+                <p
+                    style="font-size:.86rem;color:#6c757d;line-height:1.6;max-width:380px;margin-left:auto;margin-bottom:0;">
+                    Connecta Solutions is a consulting-led digital transformation company focused on helping Vietnamese
+                    SMEs adopt business systems effectively and sustainably.
+                </p>
             </div>
-        </div>
-
-        <!-- ══ WHY CHOOSE CONNECTA ═════════════════════════════════════════ -->
-        <section class="o-why">
-            <div class="container">
-
-                <h2 class="o-why-title" data-r>Why Choose Connecta?</h2>
-
-                <div class="o-why-statsbar" data-r data-d="1">
-                    <div class="o-rank-badge">
-                        <span class="rn">#6</span>
-                        <div>
-                            <div class="rl">SINCE 2019</div>
-                        </div>
-                    </div>
-                    <div class="o-stat-div"></div>
-                    <div style="display:flex;align-items:baseline;gap:6px;">
-                        <span class="o-stat-num">100+</span>
-                        <span class="o-stat-lbl">Enterprise Businesses<br>Trust Connecta</span>
-                    </div>
-                </div>
-
-                <div class="o-pillars" data-r data-d="2">
-                    <div class="o-pillars-row">
-
-                        <div class="o-pillar">
-                            <div class="o-pillar-icon">
-                                <!-- laptop/code icon -->
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <rect x="2" y="4" width="20" height="13" rx="2" />
-                                    <path d="M2 17h20M8 21h8" />
-                                    <path d="M9 10l2 2-2 2M13 14h2" />
-                                </svg>
-                            </div>
-                            <h6>Technology Expertise</h6>
-                            <p>Our team consists of highly experienced specialists in technology design and development.
-                            </p>
-                        </div>
-
-                        <div class="o-pillar">
-                            <div class="o-pillar-icon" style="background:rgba(0,160,157,.22)">
-                                <!-- megaphone icon -->
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3 11l14-7v14L3 13H3a1 1 0 01-1-1v-1a1 1 0 011-1z" />
-                                    <path d="M17 9c1.5.8 2.5 2.3 2.5 4s-1 3.2-2.5 4" />
-                                    <path d="M7 13v5a1 1 0 001 1h2" />
-                                </svg>
-                            </div>
-                            <h6>Sales &amp; Marketing Experts</h6>
-                            <p>A team of top-tier sales and marketing experts with strong customer insight.</p>
-                        </div>
-
-                        <div class="o-pillar">
-                            <div class="o-pillar-icon" style="background:rgba(113,75,103,.3)">
-                                <!-- trophy icon -->
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M6 4h12v6a6 6 0 01-12 0V4z" />
-                                    <path d="M6 7H3a2 2 0 000 4h3M18 7h3a2 2 0 010 4h-3" />
-                                    <path d="M12 16v4M8 20h8" />
-                                </svg>
-                            </div>
-                            <h6>Operational Experience</h6>
-                            <p>Proven expertise across manufacturing, distribution, architecture, services, and retail
-                                sectors.</p>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ══ OVERVIEW ════════════════════════════════════════════════════ -->
-        <section class="o-sec o-sec-alt">
-            <div class="container">
-
-                <div class="text-center mb-40" data-r>
-                    <div class="o-sec-label" style="justify-content:center;">Overview</div>
-                    <h2 class="o-sec-h2" style="text-align:center;">POS ORDER RETURN</h2>
-                </div>
-
-                <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;">
-
-                    <!-- Left: TOP 6 badge + ratings -->
-                    <div style="flex:0 0 220px;text-align:center;" data-r>
-                        <div class="o-top6-badge">
-                            <div class="t-label">ODOO PARTNER</div>
-                            <div class="t-num">TOP 6</div>
-                            <div class="t-sub">VIETNAM</div>
-                        </div>
-                        <div class="o-odoo-line">
-                            <span class="odoo-word">odoo</span>
-                            <span class="odoo-chip">TOP 6</span>
-                        </div>
-                        <div class="o-ratings-row">
-                            <div class="o-rat">
-                                <div class="rat-stars" style="color:var(--gold)">★★★★★</div>
-                                <div class="rat-lbl">Most Rated</div>
-                            </div>
-                            <div class="o-rat">
-                                <div class="rat-stars" style="color:var(--teal)">
-                                    <!-- trending icon -->
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2.2" xmlns="http://www.w3.org/2000/svg">
-                                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-                                        <polyline points="16 7 22 7 22 13" />
-                                    </svg>
-                                </div>
-                                <div class="rat-lbl">Most Selling</div>
-                            </div>
-                            <div class="o-rat">
-                                <div class="rat-stars" style="color:var(--purple)">
-                                    <!-- shield icon -->
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7l8-4z" />
-                                        <path d="M9 12l2 2 4-4" />
-                                    </svg>
-                                </div>
-                                <div class="rat-lbl">Most Trusted</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right: description + cards -->
-                    <div style="flex:1 1 300px;" data-r data-d="2">
-                        <p class="o-lead mb-24">
-                            This platform module provides the ability to manage order returns directly within the Point
-                            of
-                            Sale (POS) interface without needing to access the backend.
-                        </p>
-
-                        <div class="o-ov-card">
-                            <div class="o-ov-icon">
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="11" cy="11" r="7" />
-                                    <path d="M21 21l-4-4" />
-                                </svg>
-                            </div>
-                            <div>
-                                <h6>Cross-session order search</h6>
-                                <p>Find any paid order from any prior session by receipt number, customer name, or date
-                                    —
-                                    without leaving the POS screen.</p>
-                            </div>
-                        </div>
-
-                        <div class="o-ov-card">
-                            <div class="o-ov-icon">
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M6 2l.9 9h10.2L18 2" />
-                                    <path d="M3 9h18M12 9v13M9 22h6" />
-                                </svg>
-                            </div>
-                            <div>
-                                <h6>Partial refund by line</h6>
-                                <p>Return 2 of 5 items. Select the specific lines and enter the exact quantity needed.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="o-ov-card">
-                            <div class="o-ov-icon">
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <rect x="2" y="3" width="20" height="14" rx="2" />
-                                    <path d="M8 21h8M12 17v4" />
-                                    <path d="M7 8h2v5H7zM11 6h2v7h-2zM15 10h2v3h-2z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <h6>Accurate discount redistribution</h6>
-                                <p>Percentage discounts, fixed amounts, cheapest-item rules — all redistributed
-                                    proportionally across returned lines.</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ══ KEY FEATURES ════════════════════════════════════════════════ -->
-        <section class="o-sec">
-            <div class="container">
-                <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;margin-bottom:32px;">
-                    <div data-r>
-                        <div class="o-sec-label">Key Features</div>
-                        <h2 class="o-sec-h2">What this module does, specifically</h2>
-                    </div>
-                    <div data-r data-d="1" style="max-width:320px;">
-                        <p class="o-lead">Three concrete capabilities built for the POS cashier workflow.</p>
-                    </div>
-                </div>
-
-                <div class="o-feat-grid">
-
-                    <div class="o-feat-card" data-r data-d="1">
-                        <span class="o-feat-num">01</span>
-                        <div class="o-feat-ico p">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
-                            </svg>
-                        </div>
-                        <h5>Return Quantity Control</h5>
-                        <p>Provides strict control over the quantity of products that can be returned per transaction.
-                        </p>
-                    </div>
-
-                    <div class="o-feat-card" data-r data-d="2">
-                        <span class="o-feat-num">02</span>
-                        <div class="o-feat-ico t">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="11" cy="11" r="7" />
-                                <path d="M21 21l-4-4" />
-                            </svg>
-                        </div>
-                        <h5>Easy Order Search</h5>
-                        <p>Allows cashiers to quickly search for orders that need to be returned by any field.</p>
-                    </div>
-
-                    <div class="o-feat-card" data-r data-d="3">
-                        <span class="o-feat-num">03</span>
-                        <div class="o-feat-ico p">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
-                            </svg>
-                        </div>
-                        <h5>Promo-Free Return</h5>
-                        <p>Enables product return without being affected by previously applied promotions.</p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ══ SCREENSHOTS ══════════════════════════════════════════════════ -->
-        <section class="o-sec o-sec-alt">
-            <div class="container">
-                <div data-r>
-                    <div class="o-sec-label">Screenshot</div>
-                    <h2 class="o-sec-h2">Mô tả các bước trên này….</h2>
-                </div>
-
-                <div class="o-shot" style="margin-top:8px;">
-                    <div class="o-shot-row" data-r>
-                        <div class="o-shot-text">
-                            <span class="o-step-badge">Step 01</span>
-                            <h4>Open the return screen</h4>
-                            <p>A "Return Order" button sits in the POS toolbar. Tapping it opens the order history with
-                                search across receipt number, customer name, and date.</p>
-                            <ul class="o-shot-list">
-                                <li>All paid orders accessible — not just today's session</li>
-                                <li>Paginated for performance even with thousands of orders</li>
-                            </ul>
-                        </div>
-                        <div class="o-shot-img">
-                            <div class="o-frame">
-                                <div class="o-frame-bar">
-                                    <div class="fdot fd-r"></div>
-                                    <div class="fdot fd-y"></div>
-                                    <div class="fdot fd-g"></div>
-                                </div>
-                                <div class="o-frame-body">
-                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <rect x="2" y="3" width="20" height="14" rx="2" />
-                                        <path d="M8 21h8M12 17v4" />
-                                    </svg>
-                                    <span>Screenshot — Return button &amp; order search screen</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="o-shot">
-                    <div class="o-shot-row rev" data-r>
-                        <div class="o-shot-text">
-                            <span class="o-step-badge">Step 02</span>
-                            <h4>Select products and quantities</h4>
-                            <p>After selecting an order, a dialog lists every product line. The cashier ticks what's
-                                being
-                                returned and types the quantity.</p>
-                            <ul class="o-shot-list">
-                                <li>"Select All" for full order returns</li>
-                                <li>Blocked items display a reason instead of an input</li>
-                            </ul>
-                        </div>
-                        <div class="o-shot-img">
-                            <div class="o-frame">
-                                <div class="o-frame-bar">
-                                    <div class="fdot fd-r"></div>
-                                    <div class="fdot fd-y"></div>
-                                    <div class="fdot fd-g"></div>
-                                </div>
-                                <div class="o-frame-body">
-                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
-                                        <rect x="9" y="3" width="6" height="4" rx="1" />
-                                        <path d="M9 12h6M9 16h4" />
-                                    </svg>
-                                    <span>Screenshot — Line selection dialog</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="o-shot">
-                    <div class="o-shot-row" data-r>
-                        <div class="o-shot-text">
-                            <span class="o-step-badge">Step 03</span>
-                            <h4>Confirm and process the refund</h4>
-                            <p>Confirming creates a POS order with negative quantities and correctly recalculated
-                                discounts.
-                                The cashier proceeds through the standard payment screen.</p>
-                            <ul class="o-shot-list">
-                                <li>Refund receipt printed from the same POS flow</li>
-                                <li>Source order linked automatically on the backend</li>
-                            </ul>
-                        </div>
-                        <div class="o-shot-img">
-                            <div class="o-frame">
-                                <div class="o-frame-bar">
-                                    <div class="fdot fd-r"></div>
-                                    <div class="fdot fd-y"></div>
-                                    <div class="fdot fd-g"></div>
-                                </div>
-                                <div class="o-frame-body">
-                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <rect x="2" y="5" width="20" height="14" rx="2" />
-                                        <path d="M2 10h20" />
-                                    </svg>
-                                    <span>Screenshot — Payment screen, refund total</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ══ OUR SERVICES ════════════════════════════════════════════════ -->
-        <section class="o-sec o-sec-navy">
-            <div class="container">
-                <div class="text-center" data-r>
-                    <div class="o-sec-label teal" style="justify-content:center;">Our Services</div>
-                    <h2 class="o-sec-h2 white">What we offer beyond the module</h2>
-                    <p class="o-lead white-muted" style="margin:0 auto;text-align:center;">From deployment to long-term
-                        support — we cover your entire Odoo journey.</p>
-                </div>
-                <div class="o-svc-grid" data-r data-d="1">
-
-                    <div class="o-svc-card">
-                        <div class="o-svc-ico">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-                                <circle cx="9" cy="7" r="4" />
-                                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
-                            </svg>
-                        </div>
-                        <h6>CRM &amp; Sales</h6>
-                        <p>Manage leads and sales pipeline</p>
-                    </div>
-
-                    <div class="o-svc-card">
-                        <div class="o-svc-ico">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-                            </svg>
-                        </div>
-                        <h6>Marketing Automation</h6>
-                        <p>Automate campaigns and engagement</p>
-                    </div>
-
-                    <div class="o-svc-card">
-                        <div class="o-svc-ico">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" />
-                                <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
-                            </svg>
-                        </div>
-                        <h6>HR &amp; Approval</h6>
-                        <p>Streamline HR processes and approvals</p>
-                    </div>
-
-                    <div class="o-svc-card">
-                        <div class="o-svc-ico">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M2 20h20M4 20V10M8 20V4M12 20v-8M16 20V8M20 20v-6" />
-                            </svg>
-                        </div>
-                        <h6>Production</h6>
-                        <p>Plan and manage production processes</p>
-                    </div>
-
-                    <div class="o-svc-card">
-                        <div class="o-svc-ico">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="3" y="3" width="7" height="7" rx="1" />
-                                <rect x="14" y="3" width="7" height="7" rx="1" />
-                                <rect x="3" y="14" width="7" height="7" rx="1" />
-                                <rect x="14" y="14" width="7" height="7" rx="1" />
-                            </svg>
-                        </div>
-                        <h6>Project Management</h6>
-                        <p>Coordinate and monitor projects</p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ══ SUGGESTED MODULES ═══════════════════════════════════════════ -->
-        <section class="o-sec">
-            <div class="container">
-                <div data-r>
-                    <div class="o-sec-label">Suggested Modules</div>
-                    <h2 class="o-sec-h2">Build a complete return policy ecosystem</h2>
-                    <p class="o-lead mb-40">These modules extend POS Order Return. Install the combination that matches
-                        your
-                        policies.</p>
-                </div>
-                <div class="o-sug-grid">
-
-                    <div class="o-sug-card" data-r data-d="1">
-                        <div class="o-sug-ico t">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
-                            </svg>
-                        </div>
-                        <h6>Return &amp; Exchange</h6>
-                        <p>Let customers swap products in one transaction instead of getting a cash refund.</p>
-                        <span class="o-sug-more">Learn more ›</span>
-                    </div>
-
-                    <div class="o-sug-card" data-r data-d="2">
-                        <div class="o-sug-ico p">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" />
-                                <line x1="9" y1="14" x2="15" y2="14" />
-                            </svg>
-                        </div>
-                        <h6>Blocked Category</h6>
-                        <p>Mark entire product categories as non-returnable. Enforced at the register automatically.</p>
-                        <span class="o-sug-more">Learn more ›</span>
-                    </div>
-
-                    <div class="o-sug-card" data-r data-d="3">
-                        <div class="o-sug-ico t">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="12" cy="12" r="10" />
-                                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-                            </svg>
-                        </div>
-                        <h6>Blocked Products</h6>
-                        <p>Applied to specific products — clearance or promo items. Enforced automatically.</p>
-                        <span class="o-sug-more">Learn more ›</span>
-                    </div>
-
-                    <div class="o-sug-card" data-r data-d="1">
-                        <div class="o-sug-ico p">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20 12V22H4V12" />
-                                <path d="M22 7H2v5h20V7z" />
-                                <path d="M12 22V7" />
-                                <path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z" />
-                                <path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z" />
-                            </svg>
-                        </div>
-                        <h6>Discount &amp; Loyalty Lock</h6>
-                        <p>Prevents customers from returning items to cash out vouchers or free gifts already used.</p>
-                        <span class="o-sug-more">Learn more ›</span>
-                    </div>
-
-                    <div class="o-sug-card" data-r data-d="2">
-                        <div class="o-sug-ico t">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M17.94 17.94A10 10 0 0112 20c-5.52 0-10-4.48-10-10 0-2.04.61-3.93 1.66-5.5" />
-                                <path d="M9.9 4.24A9.12 9.12 0 0112 4c5.52 0 10 4.48 10 10 0 .47-.04.94-.1 1.4" />
-                                <line x1="1" y1="1" x2="23" y2="23" />
-                            </svg>
-                        </div>
-                        <h6>Hide Order List</h6>
-                        <p>Hides order history by default. Cashiers search when needed — keeps the screen clean.</p>
-                        <span class="o-sug-more">Learn more ›</span>
-                    </div>
-
-                    <div class="o-sug-card" data-r data-d="3">
-                        <div class="o-sug-ico p">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="3" y="4" width="18" height="18" rx="2" />
-                                <line x1="16" y1="2" x2="16" y2="6" />
-                                <line x1="8" y1="2" x2="8" y2="6" />
-                                <line x1="3" y1="10" x2="21" y2="10" />
-                                <line x1="8" y1="14" x2="16" y2="14" />
-                            </svg>
-                        </div>
-                        <h6>Return Deadline</h6>
-                        <p>Set how many days after purchase a return is valid. Expired orders are locked automatically.
-                        </p>
-                        <span class="o-sug-more">Learn more ›</span>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ══ FOOTER ══════════════════════════════════════════════════════ -->
-        <div class="o-footer">
-            Developed by <a href="https://connecta.vn" target="_blank">Connecta</a> &nbsp;·&nbsp; Odoo 18 &nbsp;·&nbsp;
-            License LGPL-3
         </div>
     </div>
 
-    <script>
-        (function () {
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
-                });
-            }, { threshold: 0.08 });
-            document.querySelectorAll('[data-r]').forEach(function (el) { io.observe(el); });
-        })();
-    </script>
+    <!-- ══ WHY CHOOSE CONNECTA ═════════════════════════════════════════ -->
+    <section style="background:#fff;padding:64px 0 56px;">
+        <div style="max-width:960px;margin:0 auto;padding:0 24px;">
+
+            <h2
+                style="text-align:center;font-size:2rem;font-weight:800;color:#333;font-style:italic;margin-bottom:36px;letter-spacing:-.01em;">
+                Why Choose Connecta?</h2>
+
+            <div
+                style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:40px;gap:0;">
+                <div
+                    style="display:flex;align-items:center;gap:12px;background:#E8572A;border-radius:10px;padding:10px 20px;color:#fff;flex-shrink:0;">
+                    <span style="font-size:2rem;font-weight:800;line-height:1;">#6</span>
+                    <div>
+                        <div style="font-size:.75rem;font-weight:700;letter-spacing:.3px;">SINCE 2019</div>
+                    </div>
+                </div>
+                <div style="width:1px;height:44px;background:#e8e8e8;margin:0 28px;"></div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                    <span style="font-size:2rem;font-weight:800;color:#333;line-height:1;">100+</span>
+                    <span style="font-size:.82rem;color:#6c757d;line-height:1.4;">Enterprise Businesses<br>Trust
+                        Connecta</span>
+                </div>
+            </div>
+
+            <div style="background:#1B2A4A;border-radius:16px;padding:40px 32px;">
+                <div style="display:flex;gap:0;flex-wrap:wrap;">
+
+                    <div style="flex:1 1 220px;text-align:center;padding:16px 20px;">
+                        <div
+                            style="width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+                            <img src="icon/tech2.png" alt="" style="width: 26px;">
+                        </div>
+                        <h6 style="color:#fff;font-weight:800;font-size:.95rem;margin-bottom:8px;">Technology Expertise
+                        </h6>
+                        <p style="color:rgba(255,255,255,.58);font-size:.8rem;line-height:1.65;margin:0;">Our team
+                            consists of highly experienced specialists in technology design and development.</p>
+                    </div>
+
+                    <div
+                        style="flex:1 1 220px;text-align:center;padding:16px 20px;border-left:1px solid rgba(255,255,255,.1);">
+                        <div
+                            style="width:62px;height:62px;border-radius:50%;background:rgba(0,160,157,.22);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+                            <img src="icon/megaphone.png" alt="" style="width: 26px;">
+                        </div>
+                        <h6 style="color:#fff;font-weight:800;font-size:.95rem;margin-bottom:8px;">Sales &amp; Marketing
+                            Experts</h6>
+                        <p style="color:rgba(255,255,255,.58);font-size:.8rem;line-height:1.65;margin:0;">A team of
+                            top-tier sales and marketing experts with strong customer insight.</p>
+                    </div>
+
+                    <div
+                        style="flex:1 1 220px;text-align:center;padding:16px 20px;border-left:1px solid rgba(255,255,255,.1);">
+                        <div
+                            style="width:62px;height:62px;border-radius:50%;background:rgba(113,75,103,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+                            <img src="icon/cup.png" alt="" style="width: 26px;">
+                        </div>
+                        <h6 style="color:#fff;font-weight:800;font-size:.95rem;margin-bottom:8px;">Operational
+                            Experience</h6>
+                        <p style="color:rgba(255,255,255,.58);font-size:.8rem;line-height:1.65;margin:0;">Proven
+                            expertise across manufacturing, distribution, architecture, services, and retail sectors.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ OVERVIEW ════════════════════════════════════════════════════ -->
+    <section style="padding:72px 0;background:#f8f8f8;">
+        <div style="max-width:960px;margin:0 auto;padding:0 24px;">
+
+            <div style="text-align:center;margin-bottom:40px;">
+                <div
+                    style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#714B67;margin-bottom:10px;">
+                    <span
+                        style="display:inline-block;width:18px;height:3px;background:#714B67;border-radius:2px;"></span>Overview
+                </div>
+                <h2 style="font-size:1.8rem;font-weight:800;letter-spacing:-.02em;color:#333;margin-bottom:0;">POS ORDER
+                    RETURN</h2>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;">
+
+                <!-- Left: TOP 6 badge + ratings -->
+                <div style="flex:0 0 220px;text-align:center;">
+                    <div
+                        style="display:inline-block;background:#714B67;border-radius:14px;padding:18px 24px;text-align:center;margin-bottom:12px;">
+                        <div
+                            style="color:rgba(255,255,255,.65);font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">
+                            ODOO PARTNER</div>
+                        <div style="color:#fff;font-size:2.6rem;font-weight:800;line-height:1;">TOP 6</div>
+                        <div style="color:rgba(255,255,255,.8);font-size:.72rem;font-weight:600;margin-top:2px;">VIETNAM
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 18px;">
+                        <span style="font-weight:900;color:#714B67;font-size:.95rem;letter-spacing:-.02em;">odoo</span>
+                        <span
+                            style="background:#714B67;color:#fff;font-size:.68rem;font-weight:800;padding:3px 10px;border-radius:100px;letter-spacing:.4px;">TOP
+                            6</span>
+                    </div>
+                    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                        <div
+                            style="background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:10px 14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);min-width:88px;">
+                            <div style="font-size:1rem;margin-bottom:3px;color:#F4C431;">★★★★★</div>
+                            <div style="font-style:italic;font-size:.74rem;color:#6c757d;font-weight:600;">Most Rated
+                            </div>
+                        </div>
+                        <div
+                            style="background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:10px 14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);min-width:88px;">
+                            <div style="font-size:1rem;margin-bottom:3px;color:#00A09D;">
+                                <img src="icon/icon_trending.png" alt="" style="width: 18px;">
+                            </div>
+                            <div style="font-style:italic;font-size:.74rem;color:#6c757d;font-weight:600;">Most Selling
+                            </div>
+                        </div>
+                        <div
+                            style="background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:10px 14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);min-width:88px;">
+                            <div style="font-size:1rem;margin-bottom:3px;color:#714B67;">
+                                <img src="icon/icon_shield.png" alt="" style="width: 18px;">
+                            </div>
+                            <div style="font-style:italic;font-size:.74rem;color:#6c757d;font-weight:600;">Most Trusted
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: description + cards -->
+                <div style="flex:1 1 300px;">
+                    <p style="color:#6c757d;font-size:.97rem;line-height:1.8;margin-bottom:24px;">
+                        This platform module provides the ability to manage order returns directly within the Point of
+                        Sale (POS) interface without needing to access the backend.
+                    </p>
+
+                    <div
+                        style="background:#fff;border-radius:12px;border:1px solid #e8e8e8;padding:20px 22px;display:flex;align-items:flex-start;gap:14px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.04);">
+                        <div
+                            style="width:40px;height:40px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#f3eef7;">
+                            <img src="icon/overview_list_one.png" alt="" style="width: 18px;">
+                        </div>
+                        <div>
+                            <h6 style="font-weight:700;font-size:.88rem;margin-bottom:3px;">Cross-session order search
+                            </h6>
+                            <p style="font-size:.81rem;color:#6c757d;line-height:1.6;margin:0;">Find any paid order from
+                                any prior session by receipt number, customer name, or date — without leaving the POS
+                                screen.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        style="background:#fff;border-radius:12px;border:1px solid #e8e8e8;padding:20px 22px;display:flex;align-items:flex-start;gap:14px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.04);">
+                        <div
+                            style="width:40px;height:40px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#f3eef7;">
+                            <img src="icon/overview_list_two.png" alt="" style="width: 18px;">
+                        </div>
+                        <div>
+                            <h6 style="font-weight:700;font-size:.88rem;margin-bottom:3px;">Partial refund by line</h6>
+                            <p style="font-size:.81rem;color:#6c757d;line-height:1.6;margin:0;">Return 2 of 5 items.
+                                Select the specific lines and enter the exact quantity needed.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        style="background:#fff;border-radius:12px;border:1px solid #e8e8e8;padding:20px 22px;display:flex;align-items:flex-start;gap:14px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.04);">
+                        <div
+                            style="width:40px;height:40px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#f3eef7;">
+                            <img src="icon/overview_list_three.png" alt="" style="width: 18px;">
+                        </div>
+                        <div>
+                            <h6 style="font-weight:700;font-size:.88rem;margin-bottom:3px;">Accurate discount
+                                redistribution</h6>
+                            <p style="font-size:.81rem;color:#6c757d;line-height:1.6;margin:0;">Percentage discounts,
+                                fixed amounts, cheapest-item rules — all redistributed proportionally across returned
+                                lines.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ KEY FEATURES ════════════════════════════════════════════════ -->
+    <section style="padding:72px 0;background:#fff;">
+        <div style="max-width:960px;margin:0 auto;padding:0 24px;">
+            <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;margin-bottom:32px;">
+                <div>
+                    <div
+                        style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#714B67;margin-bottom:10px;">
+                        <span
+                            style="display:inline-block;width:18px;height:3px;background:#714B67;border-radius:2px;"></span>Key
+                        Features
+                    </div>
+                    <h2 style="font-size:1.8rem;font-weight:800;letter-spacing:-.02em;color:#333;margin-bottom:12px;">
+                        What this module does, specifically</h2>
+                </div>
+                <div style="max-width:320px;">
+                    <p style="color:#6c757d;font-size:.97rem;line-height:1.8;margin:0;">Three concrete capabilities
+                        built for the POS cashier workflow.</p>
+                </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:20px;">
+
+                <div
+                    style="flex:1 1 240px;background:#fff;border-radius:12px;border:1px solid #e8e8e8;padding:26px 22px;box-shadow:0 1px 6px rgba(0,0,0,.04);position:relative;">
+                    <span
+                        style="position:absolute;top:18px;right:20px;font-size:.72rem;font-weight:800;color:#e8e8e8;letter-spacing:1px;">01</span>
+                    <div
+                        style="width:50px;height:50px;border-radius:13px;background:#f3eef7;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#714B67" stroke-width="1.8"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                        </svg>
+                    </div>
+                    <h5 style="font-size:.95rem;font-weight:700;margin-bottom:7px;">Return Quantity Control</h5>
+                    <p style="font-size:.83rem;color:#6c757d;line-height:1.75;margin:0;">Provides strict control over
+                        the quantity of products that can be returned per transaction.</p>
+                </div>
+
+                <div
+                    style="flex:1 1 240px;background:#fff;border-radius:12px;border:1px solid #e8e8e8;padding:26px 22px;box-shadow:0 1px 6px rgba(0,0,0,.04);position:relative;">
+                    <span
+                        style="position:absolute;top:18px;right:20px;font-size:.72rem;font-weight:800;color:#e8e8e8;letter-spacing:1px;">02</span>
+                    <div
+                        style="width:50px;height:50px;border-radius:13px;background:#e0f5f5;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00A09D" stroke-width="1.8"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="M21 21l-4-4" />
+                        </svg>
+                    </div>
+                    <h5 style="font-size:.95rem;font-weight:700;margin-bottom:7px;">Easy Order Search</h5>
+                    <p style="font-size:.83rem;color:#6c757d;line-height:1.75;margin:0;">Allows cashiers to quickly
+                        search for orders that need to be returned by any field.</p>
+                </div>
+
+                <div
+                    style="flex:1 1 240px;background:#fff;border-radius:12px;border:1px solid #e8e8e8;padding:26px 22px;box-shadow:0 1px 6px rgba(0,0,0,.04);position:relative;">
+                    <span
+                        style="position:absolute;top:18px;right:20px;font-size:.72rem;font-weight:800;color:#e8e8e8;letter-spacing:1px;">03</span>
+                    <div
+                        style="width:50px;height:50px;border-radius:13px;background:#f3eef7;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#714B67" stroke-width="1.8"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                        </svg>
+                    </div>
+                    <h5 style="font-size:.95rem;font-weight:700;margin-bottom:7px;">Promo-Free Return</h5>
+                    <p style="font-size:.83rem;color:#6c757d;line-height:1.75;margin:0;">Enables product return without
+                        being affected by previously applied promotions.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ SCREENSHOTS ══════════════════════════════════════════════════ -->
+    <section style="padding:72px 0;background:#f8f8f8;">
+        <div style="max-width:960px;margin:0 auto;padding:0 24px;">
+            <div>
+                <div
+                    style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#714B67;margin-bottom:10px;">
+                    <span
+                        style="display:inline-block;width:18px;height:3px;background:#714B67;border-radius:2px;"></span>Screenshot
+                </div>
+                <h2 style="font-size:1.8rem;font-weight:800;letter-spacing:-.02em;color:#333;margin-bottom:0;">How it
+                    works — step by step</h2>
+            </div>
+
+            <!-- Step 01 -->
+            <div style="padding:48px 0;border-bottom:1px solid #e8e8e8;">
+                <div style="display:flex;gap:32px;align-items:center;flex-wrap:wrap;">
+                    <div style="flex:0 0 38%;min-width:260px;">
+                        <span
+                            style="display:inline-block;background:#f3eef7;color:#714B67;font-size:.7rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 12px;border-radius:6px;margin-bottom:12px;">Step
+                            01</span>
+                        <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">Open the return screen</h4>
+                        <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">A "Return Order"
+                            button sits in the POS toolbar. Tapping it opens the order history with search across
+                            receipt number, customer name, and date.</p>
+                        <ul style="list-style:none;padding:0;margin:0;">
+                            <li
+                                style="font-size:.84rem;color:#444;padding:4px 0;display:flex;align-items:flex-start;gap:8px;">
+                                <span
+                                    style="display: flex;width:16px;height:16px;border-radius:50%;background:#e0f5f5;flex-shrink:0;margin-top:2px;align-items: center;justify-content: center;">
+                                    <img src="icon/icon_check.png" alt="" width="10px">
+                                </span>
+                                All paid orders accessible — not just today's session
+                            </li>
+                            <li
+                                style="font-size:.84rem;color:#444;padding:4px 0;display:flex;align-items:flex-start;gap:8px;">
+                                <span
+                                    style="display: flex;width:16px;height:16px;border-radius:50%;background:#e0f5f5;flex-shrink:0;margin-top:2px;align-items: center;justify-content: center;">
+                                    <img src="icon/icon_check.png" alt="" width="10px">
+                                </span>
+                                Paginated for performance even with thousands of orders
+                            </li>
+                        </ul>
+                    </div>
+                    <div style="flex:1 1 300px;">
+                        <div
+                            style="background:#fff;border:1px solid #e8e8e8;border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);">
+                            <div
+                                style="height:34px;background:#f0f0f0;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;padding:0 12px;gap:6px;">
+                                <span
+                                    style="width:10px;height:10px;border-radius:50%;background:#FF5F57;display:inline-block;"></span>
+                                <span
+                                    style="width:10px;height:10px;border-radius:50%;background:#FEBC2E;display:inline-block;"></span>
+                                <span
+                                    style="width:10px;height:10px;border-radius:50%;background:#28C840;display:inline-block;"></span>
+                            </div>
+                            <div
+                                style="min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f8f8f8;gap:8px;color:#6c757d;font-size:.8rem;text-align:center;padding:20px;">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#714B67"
+                                    stroke-width="1.2" style="opacity:.18;" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                                    <path d="M8 21h8M12 17v4" />
+                                </svg>
+                                <span>Screenshot — Return button &amp; order search screen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 02 -->
+            <div style="padding:48px 0;border-bottom:1px solid #e8e8e8;">
+                <div style="display:flex;gap:32px;align-items:center;flex-wrap:wrap;flex-direction:row-reverse;">
+                    <div style="flex:0 0 38%;min-width:260px;">
+                        <span
+                            style="display:inline-block;background:#f3eef7;color:#714B67;font-size:.7rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 12px;border-radius:6px;margin-bottom:12px;">Step
+                            02</span>
+                        <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">Select products and quantities
+                        </h4>
+                        <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">After selecting an
+                            order, a dialog lists every product line. The cashier ticks what's being returned and types
+                            the quantity.</p>
+                        <ul style="list-style:none;padding:0;margin:0;">
+                            <li
+                                style="font-size:.84rem;color:#444;padding:4px 0;display:flex;align-items:flex-start;gap:8px;">
+                                <span
+                                    style="display: flex;width:16px;height:16px;border-radius:50%;background:#e0f5f5;flex-shrink:0;margin-top:2px;align-items: center;justify-content: center;">
+                                    <img src="icon/icon_check.png" alt="" width="10px">
+                                </span>
+                                "Select All" for full order returns
+                            </li>
+                            <li
+                                style="font-size:.84rem;color:#444;padding:4px 0;display:flex;align-items:flex-start;gap:8px;">
+                                <span
+                                    style="display: flex;width:16px;height:16px;border-radius:50%;background:#e0f5f5;flex-shrink:0;margin-top:2px;align-items: center;justify-content: center;">
+                                    <img src="icon/icon_check.png" alt="" width="10px">
+                                </span>
+                                Blocked items display a reason instead of an input
+                            </li>
+                        </ul>
+                    </div>
+                    <div style="flex:1 1 300px;">
+                        <div
+                            style="background:#fff;border:1px solid #e8e8e8;border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);">
+                            <div
+                                style="height:34px;background:#f0f0f0;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;padding:0 12px;gap:6px;">
+                                <span
+                                    style="width:10px;height:10px;border-radius:50%;background:#FF5F57;display:inline-block;"></span>
+                                <span
+                                    style="width:10px;height:10px;border-radius:50%;background:#FEBC2E;display:inline-block;"></span>
+                                <span
+                                    style="width:10px;height:10px;border-radius:50%;background:#28C840;display:inline-block;"></span>
+                            </div>
+                            <div
+                                style="min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f8f8f8;gap:8px;color:#6c757d;font-size:.8rem;text-align:center;padding:20px;">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#714B67"
+                                    stroke-width="1.2" style="opacity:.18;" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+                                    <rect x="9" y="3" width="6" height="4" rx="1" />
+                                    <path d="M9 12h6M9 16h4" />
+                                </svg>
+                                <span>Screenshot — Line selection dialog</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 03 -->
+            <div style="padding:48px 0;">
+                <div style="display:flex;gap:32px;align-items:center;flex-wrap:wrap;">
+                    <div style="flex:0 0 38%;min-width:260px;">
+                        <span
+                            style="display:inline-block;background:#f3eef7;color:#714B67;font-size:.7rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 12px;border-radius:6px;margin-bottom:12px;">Step
+                            03</span>
+                        <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">Confirm and process the refund
+                        </h4>
+                        <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Confirming creates
+                            a POS order with negative quantities and correctly recalculated discounts. The cashier
+                            proceeds through the standard payment screen.</p>
+                        <ul style="list-style:none;padding:0;margin:0;">
+                            <li
+                                style="font-size:.84rem;color:#444;padding:4px 0;display:flex;align-items:flex-start;gap:8px;">
+                                <span
+                                    style="display: flex;width:16px;height:16px;border-radius:50%;background:#e0f5f5;flex-shrink:0;margin-top:2px;align-items: center;justify-content: center;">
+                                    <img src="icon/icon_check.png" alt="" width="10px">
+                                </span>
+                                Refund receipt printed from the same POS flow
+                            </li>
+                            <li
+                                style="font-size:.84rem;color:#444;padding:4px 0;display:flex;align-items:flex-start;gap:8px;">
+                                <span
+                                    style="display: flex;width:16px;height:16px;border-radius:50%;background:#e0f5f5;flex-shrink:0;margin-top:2px;align-items: center;justify-content: center;">
+                                    <img src="icon/icon_check.png" alt="" width="10px">
+                                </span>
+                                Source order linked automatically on the backend
+                            </li>
+                        </ul>
+                    </div>
+                    <div style="flex:1 1 300px;">
+                        <div
+                            style="background:#fff;border:1px solid #e8e8e8;border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);">
+                            <div
+                                style="height:34px;background:#f0f0f0;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;padding:0 12px;gap:6px;">
+                                <span
+                                    style="width:10px;height:10px;border-radius:50%;background:#FF5F57;display:inline-block;"></span>
+                                <span
+                                    style="width:10px;height:10px;border-radius:50%;background:#FEBC2E;display:inline-block;"></span>
+                                <span
+                                    style="width:10px;height:10px;border-radius:50%;background:#28C840;display:inline-block;"></span>
+                            </div>
+                            <div
+                                style="min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f8f8f8;gap:8px;color:#6c757d;font-size:.8rem;text-align:center;padding:20px;">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#714B67"
+                                    stroke-width="1.2" style="opacity:.18;" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                                    <path d="M2 10h20" />
+                                </svg>
+                                <span>Screenshot — Payment screen, refund total</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══ OUR SERVICES ════════════════════════════════════════════════ -->
+    <section style="padding:72px 0;background:#1B2A4A;">
+        <div style="max-width:960px;margin:0 auto;padding:0 24px;">
+            <div style="text-align:center;">
+                <div
+                    style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#00A09D;margin-bottom:10px;justify-content:center;">
+                    <span
+                        style="display:inline-block;width:18px;height:3px;background:#00A09D;border-radius:2px;"></span>Our
+                    Services
+                </div>
+                <h2 style="font-size:1.8rem;font-weight:800;letter-spacing:-.02em;color:#fff;margin-bottom:12px;">What
+                    we offer beyond the module</h2>
+                <p
+                    style="color:rgba(255,255,255,.6);font-size:.97rem;line-height:1.8;margin:0 auto;text-align:center;max-width:580px;">
+                    From deployment to long-term support — we cover your entire Odoo journey.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:48px;">
+
+                <div
+                    style="flex:0 0 148px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:26px 16px;text-align:center;">
+                    <div
+                        style="width:60px;height:60px;border-radius:50%;background:rgba(0,160,157,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 13px;">
+                        <img src="icon/icon_our_service_1.png" alt="" width="25px">
+                    </div>
+                    <h6 style="color:#fff;font-weight:800;font-size:.85rem;margin-bottom:5px;">CRM &amp; Sales</h6>
+                    <p style="color:rgba(255,255,255,.48);font-size:.74rem;line-height:1.55;margin:0;">Manage leads and
+                        sales pipeline</p>
+                </div>
+
+                <div
+                    style="flex:0 0 148px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:26px 16px;text-align:center;">
+                    <div
+                        style="width:60px;height:60px;border-radius:50%;background:rgba(0,160,157,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 13px;">
+                        <img src="icon/icon_our_service_2.png" alt="" width="25px">
+                    </div>
+                    <h6 style="color:#fff;font-weight:800;font-size:.85rem;margin-bottom:5px;">Marketing Automation</h6>
+                    <p style="color:rgba(255,255,255,.48);font-size:.74rem;line-height:1.55;margin:0;">Automate
+                        campaigns and engagement</p>
+                </div>
+
+                <div
+                    style="flex:0 0 148px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:26px 16px;text-align:center;">
+                    <div
+                        style="width:60px;height:60px;border-radius:50%;background:rgba(0,160,157,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 13px;">
+                        <img src="icon/icon_our_service_3.png" alt="" width="25px">
+                    </div>
+                    <h6 style="color:#fff;font-weight:800;font-size:.85rem;margin-bottom:5px;">HR &amp; Approval</h6>
+                    <p style="color:rgba(255,255,255,.48);font-size:.74rem;line-height:1.55;margin:0;">Streamline HR
+                        processes and approvals</p>
+                </div>
+
+                <div
+                    style="flex:0 0 148px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:26px 16px;text-align:center;">
+                    <div
+                        style="width:60px;height:60px;border-radius:50%;background:rgba(0,160,157,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 13px;">
+                        <img src="icon/icon_our_service_4.png" alt="" width="25px">
+                    </div>
+                    <h6 style="color:#fff;font-weight:800;font-size:.85rem;margin-bottom:5px;">Production</h6>
+                    <p style="color:rgba(255,255,255,.48);font-size:.74rem;line-height:1.55;margin:0;">Plan and manage
+                        production processes</p>
+                </div>
+
+                <div
+                    style="flex:0 0 148px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:26px 16px;text-align:center;">
+                    <div
+                        style="width:60px;height:60px;border-radius:50%;background:rgba(0,160,157,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 13px;">
+                        <img src="icon/icon_our_service_5.png" alt="" width="25px">
+                    </div>
+                    <h6 style="color:#fff;font-weight:800;font-size:.85rem;margin-bottom:5px;">Project Management</h6>
+                    <p style="color:rgba(255,255,255,.48);font-size:.74rem;line-height:1.55;margin:0;">Coordinate and
+                        monitor projects</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ SUGGESTED MODULES ═══════════════════════════════════════════ -->
+    <section style="padding:72px 0;background:#fff;">
+        <div style="max-width:960px;margin:0 auto;padding:0 24px;">
+            <div>
+                <div
+                    style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#714B67;margin-bottom:10px;">
+                    <span
+                        style="display:inline-block;width:18px;height:3px;background:#714B67;border-radius:2px;"></span>Suggested
+                    Modules
+                </div>
+                <h2 style="font-size:1.8rem;font-weight:800;letter-spacing:-.02em;color:#333;margin-bottom:12px;">Build
+                    a complete return policy ecosystem</h2>
+                <p style="color:#6c757d;font-size:.97rem;line-height:1.8;margin-bottom:40px;">These modules extend POS
+                    Order Return. Install the combination that matches your policies.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:18px;">
+
+                <div
+                    style="flex:1 1 200px;background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:22px 18px;box-shadow:0 1px 6px rgba(0,0,0,.04);">
+                    <div
+                        style="width:44px;height:44px;border-radius:11px;background:#e0f5f5;display:flex;align-items:center;justify-content:center;margin-bottom:13px;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A09D" stroke-width="1.8"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+                        </svg>
+                    </div>
+                    <h6 style="font-weight:700;font-size:.89rem;margin-bottom:5px;">Return &amp; Exchange</h6>
+                    <p style="font-size:.8rem;color:#6c757d;line-height:1.6;margin:0;">Let customers swap products in
+                        one transaction instead of getting a cash refund.</p>
+                </div>
+
+                <div
+                    style="flex:1 1 200px;background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:22px 18px;box-shadow:0 1px 6px rgba(0,0,0,.04);">
+                    <div
+                        style="width:44px;height:44px;border-radius:11px;background:#f3eef7;display:flex;align-items:center;justify-content:center;margin-bottom:13px;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#714B67" stroke-width="1.8"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" />
+                            <line x1="9" y1="14" x2="15" y2="14" />
+                        </svg>
+                    </div>
+                    <h6 style="font-weight:700;font-size:.89rem;margin-bottom:5px;">Blocked Category</h6>
+                    <p style="font-size:.8rem;color:#6c757d;line-height:1.6;margin:0;">Mark entire product categories as
+                        non-returnable. Enforced at the register automatically.</p>
+                </div>
+
+                <div
+                    style="flex:1 1 200px;background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:22px 18px;box-shadow:0 1px 6px rgba(0,0,0,.04);">
+                    <div
+                        style="width:44px;height:44px;border-radius:11px;background:#e0f5f5;display:flex;align-items:center;justify-content:center;margin-bottom:13px;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A09D" stroke-width="1.8"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+                        </svg>
+                    </div>
+                    <h6 style="font-weight:700;font-size:.89rem;margin-bottom:5px;">Blocked Products</h6>
+                    <p style="font-size:.8rem;color:#6c757d;line-height:1.6;margin:0;">Applied to specific products —
+                        clearance or promo items. Enforced automatically.</p>
+                </div>
+
+                <div
+                    style="flex:1 1 200px;background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:22px 18px;box-shadow:0 1px 6px rgba(0,0,0,.04);">
+                    <div
+                        style="width:44px;height:44px;border-radius:11px;background:#f3eef7;display:flex;align-items:center;justify-content:center;margin-bottom:13px;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#714B67" stroke-width="1.8"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 12V22H4V12" />
+                            <path d="M22 7H2v5h20V7z" />
+                            <path d="M12 22V7" />
+                            <path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z" />
+                            <path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z" />
+                        </svg>
+                    </div>
+                    <h6 style="font-weight:700;font-size:.89rem;margin-bottom:5px;">Discount &amp; Loyalty Lock</h6>
+                    <p style="font-size:.8rem;color:#6c757d;line-height:1.6;margin:0;">Prevents customers from returning
+                        items to cash out vouchers or free gifts already used.</p>
+                </div>
+
+                <div
+                    style="flex:1 1 200px;background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:22px 18px;box-shadow:0 1px 6px rgba(0,0,0,.04);">
+                    <div
+                        style="width:44px;height:44px;border-radius:11px;background:#e0f5f5;display:flex;align-items:center;justify-content:center;margin-bottom:13px;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A09D" stroke-width="1.8"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.94 17.94A10 10 0 0112 20c-5.52 0-10-4.48-10-10 0-2.04.61-3.93 1.66-5.5" />
+                            <path d="M9.9 4.24A9.12 9.12 0 0112 4c5.52 0 10 4.48 10 10 0 .47-.04.94-.1 1.4" />
+                            <line x1="1" y1="1" x2="23" y2="23" />
+                        </svg>
+                    </div>
+                    <h6 style="font-weight:700;font-size:.89rem;margin-bottom:5px;">Hide Order List</h6>
+                    <p style="font-size:.8rem;color:#6c757d;line-height:1.6;margin:0;">Hides order history by default.
+                        Cashiers search when needed — keeps the screen clean.</p>
+                </div>
+
+                <div
+                    style="flex:1 1 200px;background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:22px 18px;box-shadow:0 1px 6px rgba(0,0,0,.04);">
+                    <div
+                        style="width:44px;height:44px;border-radius:11px;background:#f3eef7;display:flex;align-items:center;justify-content:center;margin-bottom:13px;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#714B67" stroke-width="1.8"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                            <line x1="8" y1="14" x2="16" y2="14" />
+                        </svg>
+                    </div>
+                    <h6 style="font-weight:700;font-size:.89rem;margin-bottom:5px;">Return Deadline</h6>
+                    <p style="font-size:.8rem;color:#6c757d;line-height:1.6;margin:0;">Set how many days after purchase
+                        a return is valid. Expired orders are locked automatically.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ FOOTER ══════════════════════════════════════════════════════ -->
+    <div
+        style="background:#f8f8f8;border-top:1px solid #e8e8e8;padding:22px 24px;text-align:center;font-size:12.5px;color:#6c757d;">
+        Developed by <a href="https://connecta.vn" target="_blank" style="color:#714B67;font-weight:700;">Connecta</a>
+        &nbsp;·&nbsp; Odoo 18 &nbsp;·&nbsp; License LGPL-3
+    </div>
+
 </body>
 
 </html>

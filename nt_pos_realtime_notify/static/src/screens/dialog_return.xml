@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <template id="template" xml:space='preserve'>
 
-    <t t-name="pos_realtime_notify.RefundOptionsDialogInherit" t-inherit='pos_order_return_v18.RefundOptionsDialog' t-inherit-mode='extension'>
+    <t t-name="pos_realtime_notify.RefundOptionsDialogInherit" t-inherit='nt_pos_order_return.RefundOptionsDialog' t-inherit-mode='extension'>
         <xpath expr="//button[@t-on-click='onConfirmRefund']" position="replace">
             <t t-if="!isShowRefundApproval">
                 <button class="btn btn-primary" t-on-click="onConfirmRefund" t-att-disabled="selectedLinesCount === 0">

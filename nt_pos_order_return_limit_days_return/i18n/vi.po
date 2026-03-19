@@ -1,6 +1,6 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* pos_order_return_v18_limit_days_return
+# 	* nt_pos_order_return_limit_days_return
 #
 msgid ""
 msgstr ""
@@ -15,113 +15,113 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/js/dialog_return.js:0
 msgid " (deadline: "
 msgstr " (hạn chót: "
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/js/dialog_return.js:0
 msgid " - Refund not allowed"
 msgstr " - Không được phép hoàn tiền"
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/js/dialog_return.js:0
 msgid " day "
 msgstr " ngày "
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/js/dialog_return.js:0
 msgid " days left to request a refund "
 msgstr " ngày còn lại để yêu cầu hoàn tiền "
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/js/dialog_return.js:0
 msgid "1 day left to request a refund "
 msgstr "Còn 1 ngày để yêu cầu hoàn tiền "
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/xml/dialog_return.xml:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/xml/dialog_return.xml:0
 msgid "Cashier:"
 msgstr "Thu ngân: "
 
-#. module: pos_order_return_v18_limit_days_return
-#: model:ir.model,name:pos_order_return_v18_limit_days_return.model_res_config_settings
+#. module: nt_pos_order_return_limit_days_return
+#: model:ir.model,name:nt_pos_order_return_limit_days_return.model_res_config_settings
 msgid "Config Settings"
 msgstr "Cài đặt cấu hình"
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/system_order_screen.js:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/js/system_order_screen.js:0
 msgid "Could not load order details."
 msgstr "Không thể tải chi tiết đơn hàng."
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/system_order_screen.js:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/js/system_order_screen.js:0
 msgid "Deadline: "
 msgstr "Hạn chót:"
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/system_order_screen.js:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/js/system_order_screen.js:0
 msgid "Error"
 msgstr "Lỗi"
 
-#. module: pos_order_return_v18_limit_days_return
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_limit_days_return.res_config_settings_view_form_inherit_pos_order_return_v18
+#. module: nt_pos_order_return_limit_days_return
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_limit_days_return.res_config_settings_view_form_inherit_nt_pos_order_return
 msgid "Limit day return order in POS"
 msgstr "Giới hạn ngày trả lại đơn hàng trong điểm bán hàng"
 
-#. module: pos_order_return_v18_limit_days_return
-#: model:ir.model.fields,field_description:pos_order_return_v18_limit_days_return.field_res_config_settings__limit_day_return
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_limit_days_return.res_config_settings_view_form_inherit_pos_order_return_v18
+#. module: nt_pos_order_return_limit_days_return
+#: model:ir.model.fields,field_description:nt_pos_order_return_limit_days_return.field_res_config_settings__limit_day_return
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_limit_days_return.res_config_settings_view_form_inherit_nt_pos_order_return
 msgid "Maximum Return Period (Days)"
 msgstr "Giới hạn ngày trả lại"
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/xml/dialog_return.xml:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/xml/dialog_return.xml:0
 msgid "Note:"
 msgstr "Ghi chú: "
 
-#. module: pos_order_return_v18_limit_days_return
-#: model:ir.model,name:pos_order_return_v18_limit_days_return.model_pos_order
+#. module: nt_pos_order_return_limit_days_return
+#: model:ir.model,name:nt_pos_order_return_limit_days_return.model_pos_order
 msgid "Point of Sale Orders"
 msgstr "Đơn hàng điểm bán hàng"
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/js/dialog_return.js:0
 msgid "Refunded order"
 msgstr "Đơn hàng đã hoàn tiền"
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/xml/system_order_screen.xml:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/xml/system_order_screen.xml:0
 msgid "Return Date"
 msgstr "Ngày trả hàng"
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/js/dialog_return.js:0
 msgid "The order is "
 msgstr "Đơn hàng đã "
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/js/dialog_return.js:0
 msgid "The order is 1 day past the refund deadline "
 msgstr "Đơn hàng đã quá hạn hoàn tiền 1 ngày "
 
-#. module: pos_order_return_v18_limit_days_return
+#. module: nt_pos_order_return_limit_days_return
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_limit_days_return/static/src/js/dialog_return.js:0
+#: code:addons/nt_pos_order_return_limit_days_return/static/src/js/dialog_return.js:0
 msgid "Today is the last day to request a refund "
 msgstr "Hôm nay là ngày cuối cùng để yêu cầu hoàn tiền "

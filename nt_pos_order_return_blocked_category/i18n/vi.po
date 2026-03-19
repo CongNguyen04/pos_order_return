@@ -1,6 +1,6 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* pos_order_return_v18_blocked_category
+# 	* nt_pos_order_return_blocked_category
 #
 msgid ""
 msgstr ""
@@ -15,47 +15,47 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
-#. module: pos_order_return_v18_blocked_category
-#: model:ir.model,name:pos_order_return_v18_blocked_category.model_res_company
+#. module: nt_pos_order_return_blocked_category
+#: model:ir.model,name:nt_pos_order_return_blocked_category.model_res_company
 msgid "Companies"
 msgstr "Công ty"
 
-#. module: pos_order_return_v18_blocked_category
-#: model:ir.model,name:pos_order_return_v18_blocked_category.model_res_config_settings
+#. module: nt_pos_order_return_blocked_category
+#: model:ir.model,name:nt_pos_order_return_blocked_category.model_res_config_settings
 msgid "Config Settings"
 msgstr "Cài đặt cấu hình"
 
-#. module: pos_order_return_v18_blocked_category
-#: model:ir.model.fields,field_description:pos_order_return_v18_blocked_category.field_product_category__is_blocked_return_pos
-#: model:ir.model.fields,field_description:pos_order_return_v18_blocked_category.field_res_company__blocked_category_return_order_pos
-#: model:ir.model.fields,help:pos_order_return_v18_blocked_category.field_product_category__is_blocked_return_pos
-#: model:ir.model.fields,help:pos_order_return_v18_blocked_category.field_res_config_settings__blocked_category_return_order_pos
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_category.res_config_setting_inherit_pos_order_return_v18_blocked_category
+#. module: nt_pos_order_return_blocked_category
+#: model:ir.model.fields,field_description:nt_pos_order_return_blocked_category.field_product_category__is_blocked_return_pos
+#: model:ir.model.fields,field_description:nt_pos_order_return_blocked_category.field_res_company__blocked_category_return_order_pos
+#: model:ir.model.fields,help:nt_pos_order_return_blocked_category.field_product_category__is_blocked_return_pos
+#: model:ir.model.fields,help:nt_pos_order_return_blocked_category.field_res_config_settings__blocked_category_return_order_pos
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_blocked_category.res_config_setting_inherit_nt_pos_order_return_blocked_category
 msgid "Non-Returnable Product Categories"
 msgstr "Danh mục sản phẩm không áp dụng hoàn trả"
 
-#. module: pos_order_return_v18_blocked_category
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_category.res_config_setting_inherit_pos_order_return_v18_blocked_category
+#. module: nt_pos_order_return_blocked_category
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_blocked_category.res_config_setting_inherit_nt_pos_order_return_blocked_category
 msgid "Non-Returnable Product Categories return order in POS"
 msgstr "Danh mục sản phẩm không áp dụng hoàn trả trên POS"
 
-#. module: pos_order_return_v18_blocked_category
-#: model:ir.model.fields,field_description:pos_order_return_v18_blocked_category.field_res_config_settings__blocked_category_return_order_pos
+#. module: nt_pos_order_return_blocked_category
+#: model:ir.model.fields,field_description:nt_pos_order_return_blocked_category.field_res_config_settings__blocked_category_return_order_pos
 msgid "Non-Returnable Product CategoriesS"
 msgstr "Danh mục sản phẩm không áp dụng hoàn trả"
 
-#. module: pos_order_return_v18_blocked_category
-#: model:ir.model,name:pos_order_return_v18_blocked_category.model_product_category
+#. module: nt_pos_order_return_blocked_category
+#: model:ir.model,name:nt_pos_order_return_blocked_category.model_product_category
 msgid "Product Category"
 msgstr "Danh mục sản phẩm"
 
-#. module: pos_order_return_v18_blocked_category
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_category.res_config_setting_inherit_pos_order_return_v18_blocked_category
+#. module: nt_pos_order_return_blocked_category
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_blocked_category.res_config_setting_inherit_nt_pos_order_return_blocked_category
 msgid "Select category blocked return in POS"
 msgstr "Chọn danh mục sản phẩm không được hoàn trả tại POS "
 
-#. module: pos_order_return_v18_blocked_category
+#. module: nt_pos_order_return_blocked_category
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_blocked_category/static/src/js/dialog_return.js:0
+#: code:addons/nt_pos_order_return_blocked_category/static/src/js/dialog_return.js:0
 msgid "The product belongs to a restricted category and cannot be refunded."
 msgstr "Sản phẩm thuộc danh mục bị hạn chế và không thể hoàn trả"

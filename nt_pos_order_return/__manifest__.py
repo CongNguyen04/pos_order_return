@@ -1,14 +1,16 @@
 # -*- coding: utf-8 -*-
 {
     "name": "POS Order Return",
-    "summary": "Quản lý hoàn trả đơn hàng trong POS",
+    "summary": "Efficient product returns and partial refunds directly in Odoo POS with optimized loading and simplified discount display",
     "description": """
-        POS Order Return
-        ================
-        Module mở rộng cho Odoo POS:
-        - Cho phép hoàn trả đơn hàng trực tiếp từ POS.
-        - Quản lý số lượng hàng hoàn trả.
-        - Hỗ trợ quy trình xác nhận hoàn đơn.
+        This native Odoo Point of Sale extension streamlines the return process, allowing cashiers to handle full or partial returns and refunds seamlessly within the POS interface — without switching to the backend. It delivers superior performance through optimized order loading, a cleaner and more intuitive return dialog, and consolidated discount visualization for faster, error-free processing.
+        Key Features:
+        • Optimized order loading mechanism to minimize performance impact, even with large order histories
+        • Modern, user-friendly return dialog with clear layout for quick selection of items and quantities
+        • Consolidated discount display: all line-level discounts are converted and shown as a single final discount rate per product — no need to scan multiple discount lines
+        • Support full or partial returns/refunds with automatic recalculation of amounts and compatible payment methods
+        • Intuitive integration into the existing POS workflow for minimal training required
+        • Full compatibility with standard Odoo POS features, including receipt printing and multi-payment handling
     """,
     "author": "Connecta",
     "website": "https://connecta.vn",
@@ -17,6 +19,7 @@
     "version": "18.0.1.0.0",
     "depends": [
         "base",
+        "pos_loyalty",
         "point_of_sale",
     ],
     "data": [

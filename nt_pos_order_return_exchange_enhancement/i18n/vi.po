@@ -1,6 +1,6 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* pos_order_return_v18_exchange_enhancement
+# 	* nt_pos_order_return_exchange_enhancement
 #
 msgid ""
 msgstr ""
@@ -15,91 +15,91 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
-#. module: pos_order_return_v18_exchange_enhancement
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.view_pos_config_form
+#. module: nt_pos_order_return_exchange_enhancement
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_exchange_enhancement.view_pos_config_form
 msgid "Allow Exchange Only with Equal or Higher Priced Products"
 msgstr "Chỉ cho phép đổi sang sản phẩm mới có giá tương đương hoặc cao hơn"
 
-#. module: pos_order_return_v18_exchange_enhancement
-#: model:ir.model.fields,field_description:pos_order_return_v18_exchange_enhancement.field_pos_config__exchange_allow_equal_or_higher
+#. module: nt_pos_order_return_exchange_enhancement
+#: model:ir.model.fields,field_description:nt_pos_order_return_exchange_enhancement.field_pos_config__exchange_allow_equal_or_higher
 msgid "Allow Exchange with Equal or Higher Price"
 msgstr "Cho phép đổi hàng với giá tương đương hoặc cao hơn"
 
-#. module: pos_order_return_v18_exchange_enhancement
+#. module: nt_pos_order_return_exchange_enhancement
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_exchange_enhancement/static/src/js/dialog_return.js:0
+#: code:addons/nt_pos_order_return_exchange_enhancement/static/src/js/dialog_return.js:0
 msgid "An error occurred while processing the refund: "
 msgstr "Đã xảy ra lỗi khi xử lý hoàn trả"
 
-#. module: pos_order_return_v18_exchange_enhancement
-#: model:ir.model,name:pos_order_return_v18_exchange_enhancement.model_res_company
+#. module: nt_pos_order_return_exchange_enhancement
+#: model:ir.model,name:nt_pos_order_return_exchange_enhancement.model_res_company
 msgid "Companies"
 msgstr "Công ty"
 
-#. module: pos_order_return_v18_exchange_enhancement
-#: model:ir.model,name:pos_order_return_v18_exchange_enhancement.model_res_config_settings
+#. module: nt_pos_order_return_exchange_enhancement
+#: model:ir.model,name:nt_pos_order_return_exchange_enhancement.model_res_config_settings
 msgid "Config Settings"
 msgstr "Cài đặt cấu hình"
 
-#. module: pos_order_return_v18_exchange_enhancement
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.res_config_setting_view_inherit_pos_order_return_v18
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.view_pos_config_form
+#. module: nt_pos_order_return_exchange_enhancement
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_exchange_enhancement.res_config_setting_view_inherit_nt_pos_order_return
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_exchange_enhancement.view_pos_config_form
 msgid "Enable Product Exchange"
 msgstr "Cho phép đổi hàng"
 
-#. module: pos_order_return_v18_exchange_enhancement
-#: model:ir.model.fields,field_description:pos_order_return_v18_exchange_enhancement.field_pos_config__enable_exchange_pos
-#: model:ir.model.fields,field_description:pos_order_return_v18_exchange_enhancement.field_res_company__is_enabled_exchange
-#: model:ir.model.fields,field_description:pos_order_return_v18_exchange_enhancement.field_res_config_settings__is_enabled_exchange
+#. module: nt_pos_order_return_exchange_enhancement
+#: model:ir.model.fields,field_description:nt_pos_order_return_exchange_enhancement.field_pos_config__enable_exchange_pos
+#: model:ir.model.fields,field_description:nt_pos_order_return_exchange_enhancement.field_res_company__is_enabled_exchange
+#: model:ir.model.fields,field_description:nt_pos_order_return_exchange_enhancement.field_res_config_settings__is_enabled_exchange
 msgid "Enable product exchange feature in POS"
 msgstr "Kích hoạt tính năng đổi sản phảm trong POS"
 
-#. module: pos_order_return_v18_exchange_enhancement
+#. module: nt_pos_order_return_exchange_enhancement
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_exchange_enhancement/static/src/xml/dialog_return.xml:0
+#: code:addons/nt_pos_order_return_exchange_enhancement/static/src/xml/dialog_return.xml:0
 msgid "Exchange"
 msgstr "Đổi hàng"
 
-#. module: pos_order_return_v18_exchange_enhancement
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.res_config_setting_view_inherit_pos_order_return_v18
+#. module: nt_pos_order_return_exchange_enhancement
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_exchange_enhancement.res_config_setting_view_inherit_nt_pos_order_return
 msgid "If enabled, this POS Enable product Exchange in POS"
 msgstr "Khi bật tính năng này, POS sẽ cho phép thực hiện đổi hàng"
 
-#. module: pos_order_return_v18_exchange_enhancement
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.view_pos_config_form
+#. module: nt_pos_order_return_exchange_enhancement
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_exchange_enhancement.view_pos_config_form
 msgid "If enabled, this POS allows Exchange with Equal or Higher Price"
 msgstr "Khi bật tinh năng này, POS chỉ cho phép đổi hàng với sản phẩm có giá tương đương hoặc cao hơn"
 
-#. module: pos_order_return_v18_exchange_enhancement
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_exchange_enhancement.view_pos_config_form
+#. module: nt_pos_order_return_exchange_enhancement
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_exchange_enhancement.view_pos_config_form
 msgid "If enabled, this POS allows product exchanges."
 msgstr "Khi bật tính năng này, POS cho phép thực hiện đổi hàng"
 
-#. module: pos_order_return_v18_exchange_enhancement
+#. module: nt_pos_order_return_exchange_enhancement
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_exchange_enhancement/static/src/xml/product_screen.xml:0
+#: code:addons/nt_pos_order_return_exchange_enhancement/static/src/xml/product_screen.xml:0
 msgid "Payment"
 msgstr "Thanh toán"
 
-#. module: pos_order_return_v18_exchange_enhancement
-#: model:ir.model,name:pos_order_return_v18_exchange_enhancement.model_pos_config
+#. module: nt_pos_order_return_exchange_enhancement
+#: model:ir.model,name:nt_pos_order_return_exchange_enhancement.model_pos_config
 msgid "Point of Sale Configuration"
 msgstr "Cấu hình điểm bán hàng"
 
-#. module: pos_order_return_v18_exchange_enhancement
+#. module: nt_pos_order_return_exchange_enhancement
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_exchange_enhancement/static/src/js/dialog_return.js:0
+#: code:addons/nt_pos_order_return_exchange_enhancement/static/src/js/dialog_return.js:0
 msgid "Refund Error"
 msgstr "Lỗi hoàn tiền"
 
-#. module: pos_order_return_v18_exchange_enhancement
+#. module: nt_pos_order_return_exchange_enhancement
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_exchange_enhancement/static/src/xml/payment_screen.xml:0
+#: code:addons/nt_pos_order_return_exchange_enhancement/static/src/xml/payment_screen.xml:0
 msgid "eWallet"
 msgstr "ví điện tử"
 
-#. module: pos_order_return_v18_exchange_enhancement
+#. module: nt_pos_order_return_exchange_enhancement
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_exchange_enhancement/static/src/xml/payment_screen.xml:0
+#: code:addons/nt_pos_order_return_exchange_enhancement/static/src/xml/payment_screen.xml:0
 msgid "eWallet Refund"
 msgstr "hoàn tiền qua ví điện tử"

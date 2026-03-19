@@ -1,6 +1,6 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* pos_order_return_v18_hide_list
+# 	* nt_pos_order_return_hide_list
 #
 msgid ""
 msgstr ""
@@ -15,24 +15,24 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
-#. module: pos_order_return_v18_hide_list
-#: model:ir.model,name:pos_order_return_v18_hide_list.model_res_company
+#. module: nt_pos_order_return_hide_list
+#: model:ir.model,name:nt_pos_order_return_hide_list.model_res_company
 msgid "Companies"
 msgstr "Công ty"
 
-#. module: pos_order_return_v18_hide_list
-#: model:ir.model,name:pos_order_return_v18_hide_list.model_res_config_settings
+#. module: nt_pos_order_return_hide_list
+#: model:ir.model,name:nt_pos_order_return_hide_list.model_res_config_settings
 msgid "Config Settings"
 msgstr "Cài đặt cấu hình"
 
-#. module: pos_order_return_v18_hide_list
-#: model:ir.model.fields,field_description:pos_order_return_v18_hide_list.field_res_company__hide_list_order_pos
-#: model:ir.model.fields,field_description:pos_order_return_v18_hide_list.field_res_config_settings__hide_list_order_pos_id
+#. module: nt_pos_order_return_hide_list
+#: model:ir.model.fields,field_description:nt_pos_order_return_hide_list.field_res_company__hide_list_order_pos
+#: model:ir.model.fields,field_description:nt_pos_order_return_hide_list.field_res_config_settings__hide_list_order_pos_id
 msgid "Hide list order in pos"
 msgstr "Ẩn danh sách đơn hàng trong POS"
 
-#. module: pos_order_return_v18_hide_list
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_hide_list.res_config_setting_inherit_pos_order_return_v18_hide_list
+#. module: nt_pos_order_return_hide_list
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_hide_list.res_config_setting_inherit_nt_pos_order_return_hide_list
 msgid ""
 "Hide the order list in POS. Users must search orders by reference or other "
 "criteria instead of browsing the list."
@@ -40,7 +40,7 @@ msgstr ""
 "Ẩn danh sách đơn hàng trong POS. Người dùng phải tìm kiếm đơn hàng theo mã "
 "dựa trên tiêu chí thay vì duyệt danh sách."
 
-#. module: pos_order_return_v18_hide_list
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_hide_list.res_config_setting_inherit_pos_order_return_v18_hide_list
+#. module: nt_pos_order_return_hide_list
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_hide_list.res_config_setting_inherit_nt_pos_order_return_hide_list
 msgid "Load Orders Only on Search"
 msgstr "Chỉ tải đơn hàng khi thực hiện tìm kiếm"

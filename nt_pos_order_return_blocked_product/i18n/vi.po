@@ -1,6 +1,6 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* pos_order_return_v18_blocked_product
+# 	* nt_pos_order_return_blocked_product
 #
 msgid ""
 msgstr ""
@@ -16,42 +16,42 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
-#. module: pos_order_return_v18_blocked_product
-#: model:ir.model,name:pos_order_return_v18_blocked_product.model_res_company
+#. module: nt_pos_order_return_blocked_product
+#: model:ir.model,name:nt_pos_order_return_blocked_product.model_res_company
 msgid "Companies"
 msgstr "Công ty"
 
-#. module: pos_order_return_v18_blocked_product
-#: model:ir.model,name:pos_order_return_v18_blocked_product.model_res_config_settings
+#. module: nt_pos_order_return_blocked_product
+#: model:ir.model,name:nt_pos_order_return_blocked_product.model_res_config_settings
 msgid "Config Settings"
 msgstr "Cài đặt cấu hình"
 
-#. module: pos_order_return_v18_blocked_product
-#: model:ir.model.fields,field_description:pos_order_return_v18_blocked_product.field_product_product__is_blocked_return_pos
-#: model:ir.model.fields,field_description:pos_order_return_v18_blocked_product.field_res_company__blocked_product_return_order_in_pos
-#: model:ir.model.fields,field_description:pos_order_return_v18_blocked_product.field_res_config_settings__blocked_product_return_order_in_pos
-#: model:ir.model.fields,help:pos_order_return_v18_blocked_product.field_product_product__is_blocked_return_pos
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_product.res_config_setting_inherit_pos_order_return_v18_blocked_product
+#. module: nt_pos_order_return_blocked_product
+#: model:ir.model.fields,field_description:nt_pos_order_return_blocked_product.field_product_product__is_blocked_return_pos
+#: model:ir.model.fields,field_description:nt_pos_order_return_blocked_product.field_res_company__blocked_product_return_order_in_pos
+#: model:ir.model.fields,field_description:nt_pos_order_return_blocked_product.field_res_config_settings__blocked_product_return_order_in_pos
+#: model:ir.model.fields,help:nt_pos_order_return_blocked_product.field_product_product__is_blocked_return_pos
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_blocked_product.res_config_setting_inherit_nt_pos_order_return_blocked_product
 msgid "Non-Returnable Products"
 msgstr "Sản phẩm không được phép hoàn trả"
 
-#. module: pos_order_return_v18_blocked_product
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_product.res_config_setting_inherit_pos_order_return_v18_blocked_product
+#. module: nt_pos_order_return_blocked_product
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_blocked_product.res_config_setting_inherit_nt_pos_order_return_blocked_product
 msgid "Non-Returnable Products return order in POS"
 msgstr "Sản phẩm không áp dụng hoàn trả trên POS"
 
-#. module: pos_order_return_v18_blocked_product
-#: model:ir.model,name:pos_order_return_v18_blocked_product.model_product_product
+#. module: nt_pos_order_return_blocked_product
+#: model:ir.model,name:nt_pos_order_return_blocked_product.model_product_product
 msgid "Product Variant"
 msgstr "Biến thể sản phẩm"
 
-#. module: pos_order_return_v18_blocked_product
-#: model_terms:ir.ui.view,arch_db:pos_order_return_v18_blocked_product.res_config_setting_inherit_pos_order_return_v18_blocked_product
+#. module: nt_pos_order_return_blocked_product
+#: model_terms:ir.ui.view,arch_db:nt_pos_order_return_blocked_product.res_config_setting_inherit_nt_pos_order_return_blocked_product
 msgid "Select product blocked return order in POS"
 msgstr "Chọn sản phẩm bị chặn cho trả lại đơn hàng tại điểm bán"
 
-#. module: pos_order_return_v18_blocked_product
+#. module: nt_pos_order_return_blocked_product
 #. odoo-javascript
-#: code:addons/pos_order_return_v18_blocked_product/static/src/js/dialog_return.js:0
+#: code:addons/nt_pos_order_return_blocked_product/static/src/js/dialog_return.js:0
 msgid "The product is blocked and cannot be refunded."
 msgstr "Sản phẩm này đã bị chặn và không thể hoàn tiền."

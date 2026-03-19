@@ -1,16 +1,17 @@
 # -*- coding: utf-8 -*-
 {
     "name": "POS Order Return - Hide List with Search",
-    "summary": "Ẩn danh sách đơn hàng hoàn trả, cho phép tìm kiếm đơn theo nhu cầu",
+    "summary": "Hide the default order history list in Odoo POS to improve speed and prevent selection errors",
     "description": """
-    POS Order Return - Hide List with Search
-    ========================================
-    Module mở rộng cho **POS Order Return**:
-    - Thêm cấu hình trong POS Config cho phép bật/tắt danh sách đơn hàng hoàn trả.
-    - Khi danh sách bị ẩn, người dùng vẫn có thể tìm kiếm đơn hàng hoàn trả theo:
-    * Mã đơn hàng
-    * Thông tin liên quan khác
-    - Giúp đơn giản hóa giao diện POS, nhưng vẫn đảm bảo tra cứu đơn khi cần.
+        This extension cleans up the Odoo Point of Sale interface by optionally hiding the entire order history list view by default. Cashiers must actively search for past orders using specific criteria (receipt number, customer name, date, cashier, etc.) before any orders are displayed — reducing clutter, improving loading performance with high order volumes, and minimizing the risk of accidentally selecting the wrong order during returns.
+        - Key features:
+        • Global toggle in POS configuration: Enable/disable the "Hide Order History List" option from the main POS settings — applies to all sessions
+        • Hidden by default when activated: The full order list is concealed on the return/refund screen to keep the interface clean and fast
+        • Search-required access: Orders only appear after the cashier enters a valid search query (e.g., receipt number, customer name, order date, cashier name, or other filters)
+        • Enhanced accuracy: Eliminates scrolling through long lists and reduces human error when selecting orders for return or exchange
+        • No impact on core functionality: Searching and returning still work seamlessly once the correct order is found
+        • Ideal for busy retail environments with high transaction volumes — faster POS response and cleaner workflow
+        • Full compatibility with standard Odoo POS return process and other return-related modules
     """,
     "author": "Connecta",
     "website": "https://connecta.vn",
@@ -28,7 +29,7 @@
     ],
     "assets": {
         "point_of_sale._assets_pos": [
-            "pos_order_return_v18_hide_list/static/src/**/*",
+            "nt_pos_order_return_hide_list/static/src/**/*",
         ],
     },
     "images": [

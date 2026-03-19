@@ -1,5 +1,5 @@
 {
-    "name": "POS Realtime Notification System",
+    "name": "POS Order Return Approval Real-Time Manager Authorization Workflow",
     "version": "18.0.1.0.0",
     "category": "Point of Sale",
     "summary": "Real-time manager approval workflow for POS returns and refunds via notifications",
@@ -29,10 +29,10 @@
     ],
     "assets": {
         "point_of_sale._assets_pos": [
-            "nt_pos_realtime_notify/static/src/**/*",
+            "nt_pos_order_return_approval/static/src/**/*",
         ],
         "web.assets_backend": [
-            "nt_pos_realtime_notify/static/src/backend/**/*",
+            "nt_pos_order_return_approval/static/src/backend/**/*",
         ],
     },
     "data": [

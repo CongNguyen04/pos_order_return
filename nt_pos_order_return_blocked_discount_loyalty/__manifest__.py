@@ -36,7 +36,7 @@
     },
     "demo": [],
     "images": [
-        "static/description/banner_module_blocked_discount_loyalty.png",
+        "static/description/banner_module_discount_loyalty.png",
     ],
     "license": "OPL-1",
     "application": False,

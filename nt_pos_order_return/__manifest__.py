@@ -34,7 +34,7 @@
     },
     "demo": [],
     "images": [
-        "static/description/background.png",
+        "static/description/banner_module_base.png",
     ],
     "license": "OPL-1",
     "application": False,

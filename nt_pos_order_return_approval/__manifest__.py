@@ -46,7 +46,7 @@
         "wizard/refund_reply_wizard.xml",
     ],
     "images": [
-        "static/description/background.png",
+        "static/description/banner_module_approval.png",
     ],
     "installable": True,
     "application": False,

@@ -29,7 +29,7 @@
         ],
     },
     "images": [
-        "static/description/background.png",
+        "static/description/banner_module_limit.png",
     ],
     "demo": [],
     "license": "OPL-1",

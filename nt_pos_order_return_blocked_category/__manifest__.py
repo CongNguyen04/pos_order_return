@@ -33,7 +33,7 @@
     },
     "demo": [],
     "images": [
-        "static/description/background.png",
+        "static/description/banner_module_blocked_category.png",
     ],
     "license": "OPL-1",
     "application": False,

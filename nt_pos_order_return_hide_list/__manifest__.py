@@ -33,7 +33,7 @@
         ],
     },
     "images": [
-        "static/description/background.png",
+        "static/description/banner_module_hide.png",
     ],
     "demo": [],
     "license": "OPL-1",

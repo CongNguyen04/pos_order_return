@@ -31,7 +31,7 @@
         ],
     },
     "images": [
-        "static/description/background.png",
+        "static/description/banner_module_exchange.png",
     ],
     "installable": True,
     "application": False,

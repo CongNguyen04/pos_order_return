@@ -520,16 +520,8 @@
                     <table style="width:100%;border-collapse:collapse;">
                         <tr>
                             <td style="vertical-align:middle;width:30%;padding-right:20px;">
-                                <span
-                                    style="display:inline-block;background-color:#f3eef7;color:#714B67;font-size:.7rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 12px;border-radius:6px;margin-bottom:12px;">Step
-                                    01</span>
-                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">Kích hoạt tính năng ẩn
-                                    danh
-                                    sách đơn hàng cho toàn bộ POS</h4>
-                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Tối ưu hiệu
-                                    năng bằng cách chỉ tải đơn hàng khi tìm kiếm, tránh hiển thị danh sách lớn gây chậm
-                                    hệ
-                                    thống</p>
+                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">Enable "Hide Order List" for All POS </h4>
+                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Optimize system performance by loading orders only during searches, preventing lag caused by large data sets.</p>
                                 <table style="border-collapse:collapse;">
                                     <tr>
                                         <td style="vertical-align:top;padding-bottom:6px;">
@@ -539,7 +531,7 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Thêm tùy chọn bật/tắt trong Point of Sale Settings
+                                                Configuration: Added a toggle option in Point of Sale Settings
                                             </span>
                                         </td>
                                     </tr>
@@ -551,9 +543,9 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Khi bật “Load Orders Only on Search”:
+                                               Feature: "Load Orders Only on Search" Once enabled, orders will not pre-load by default
                                                 <ul>
-                                                    <li>Áp dụng cho tất cả POS</li>
+                                                    <li>Applies globally across all POS sessions</li>
                                                 </ul>
                                             </span>
                                         </td>
@@ -588,8 +580,7 @@
                                     style="display:inline-block;width:16px;height:16px;border-radius:50%;background-color:#e0f5f5;text-align:center;margin-right:8px;vertical-align:middle;">
                                     <img src="icon/icon_check.png" alt="" width="10px" style="vertical-align:text-top;">
                                 </span>
-                                <span style="font-size:.84rem;color:#444;">Ẩn danh sách
-                                    đơn hàng mặc định trong màn hình hoàn hàng</span>
+                                <span style="font-size:.84rem;color:#444;">Orders will no longer be pre-loaded by default in the return interface to ensure faster loading times</span>
                             </td>
                         </tr>
                         <tr>
@@ -615,12 +606,8 @@
                         </tr>
                         <tr>
                             <td style="vertical-align:middle;width:30%;padding-right:20px;">
-                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 20px;">Tìm
-                                    kiếm
-                                    đơn hàng</h4>
-                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Nhân viên
-                                    phải
-                                    tìm kiếm để hiển thị đơn hàng cần xử lý.</p>
+                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 20px;">Order Search Required</h4>
+                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Staff must manually search to retrieve specific orders for processing.</p>
                                 <table style="border-collapse:collapse;">
                                     <tr>
                                         <td style="vertical-align:top;padding-bottom:6px;">
@@ -630,7 +617,7 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Không hiển thị danh sách đơn hàng khi truy cập màn hình
+                                                Interface Behavior: The order list remains hidden upon entering the screen
                                             </span>
                                         </td>
                                     </tr>
@@ -642,7 +629,7 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Bắt buộc nhập từ khóa để tìm kiếm
+                                                Mandatory Action: A search keyword is required to fetch and display data
                                             </span>
                                         </td>
                                     </tr>
@@ -654,13 +641,13 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Hỗ trợ tìm kiếm theo:
+                                                Search Criteria Supported:
                                                 <ul>
-                                                    <li>Mã đơn hàng</li>
-                                                    <li>Tên đơn hàng</li>
+                                                    <li>Order Reference</li>
+                                                    <li>Order Name</li>
                                                     <li>Ngày</li>
-                                                    <li>Khách hàng</li>
-                                                    <li>Điểm bán hàng</li>
+                                                    <li>Date</li>
+                                                    <li>Point of Sale</li>
                                                 </ul>
                                             </span>
                                         </td>
@@ -692,12 +679,8 @@
 
                         <tr>
                             <td style="vertical-align:middle;width:30%;padding-right:20px;">
-                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 20px;">Hiển
-                                    thị
-                                    kết quả</h4>
-                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Chỉ hiển
-                                    thị
-                                    các đơn hàng phù hợp với điều kiện tìm kiếm.</p>
+                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 20px;">Search Results</h4>
+                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Only orders matching the search criteria will be displayed.</p>
                                 <table style="border-collapse:collapse;">
                                     <tr>
                                         <td style="vertical-align:top;padding-bottom:6px;">
@@ -707,7 +690,7 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Sau khi tìm kiếm, hệ thống hiển thị danh sách đơn hàng tương ứng
+                                                Dynamic Loading: After a search is performed, the system populates a list of corresponding orders
                                             </span>
                                         </td>
                                     </tr>
@@ -719,7 +702,7 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Cho phép chọn đơn hàng để thực hiện hoàn trả
+                                                Selection: Users can then select an order to initiate the return process
                                             </span>
                                         </td>
                                     </tr>

@@ -503,16 +503,11 @@
                     <table style="width:100%;border-collapse:collapse;">
                         <tr>
                             <td style="vertical-align:middle;width:30%;padding-right:20px;">
-                                <span
-                                    style="display:inline-block;background-color:#f3eef7;color:#714B67;font-size:.7rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 12px;border-radius:6px;margin-bottom:12px;">Step
-                                    01</span>
-                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">Giới hạn POS theo người
-                                    dùng</h4>
-                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Thiết lập
-                                    danh
-                                    sách POS mà mỗi người dùng được phép sử dụng, đảm bảo kiểm soát chặt chẽ hoạt động
-                                    bán
-                                    hàng.</p>
+                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">Restrict POS Access by
+                                    User</h4>
+                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Define
+                                    which POS terminals each user is allowed to access, ensuring tighter control over
+                                    sales operations.</p>
                                 <table style="border-collapse:collapse;">
                                     <tr>
                                         <td style="vertical-align:top;padding-bottom:6px;">
@@ -522,7 +517,8 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Thêm trường cấu hình trong User Settings để chọn POS được phép sử dụng
+                                                Add a configuration field in User Settings to select permitted POS
+                                                terminals
                                             </span>
                                         </td>
                                     </tr>
@@ -534,9 +530,9 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Nếu không cấu hình:
+                                                If not configured:
                                                 <ul>
-                                                    <li>Người dùng có quyền truy cập tất cả POS</li>
+                                                    <li>The user can access all POS terminals</li>
                                                 </ul>
                                             </span>
                                         </td>
@@ -549,7 +545,7 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Áp dụng cho toàn bộ luồng bán hàng và hoàn hàng
+                                                Applies across the entire sales and refund workflows
                                             </span>
                                         </td>
                                     </tr>
@@ -579,14 +575,11 @@
                         </tr>
                         <tr>
                             <td style="vertical-align:middle;width:30%;padding-right:20px;">
-                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 25px;">Phân
-                                    quyền
-                                    người dùng cho quy trình phê duyệt trên POS</h4>
-                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Xây dựng
-                                    quy
-                                    trình phê duyệt rõ ràng với nhiều cấp quyền, cho phép kiểm soát hành động của từng
-                                    nhóm
-                                    người dùng trên POS.</p>
+                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 25px;">User
+                                    Access Control for POS Approval Workflow</h4>
+                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Establish a
+                                    structured approval workflow with role-based permissions, enabling precise control
+                                    over user actions on POS.</p>
                                 <table style="border-collapse:collapse;">
                                     <tr>
                                         <td style="vertical-align:top;padding-bottom:6px;">
@@ -596,11 +589,14 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Gán quyền cho người dùng có thể:
+                                                Assign permissions so users can:
                                                 <ul>
-                                                    <li>Xem yêu cầu hoàn hàng</li>
-                                                    <li>Phê duyệt hoặc từ chối</li>
-                                                    <li>Có thể nhìn thấy toàn bộ yêu cầu của toàn hệ thống</li>
+                                                    <li>View refund requests
+                                                    </li>
+                                                    <li>Approve or reject requests
+                                                    </li>
+                                                    <li>Access all requests across the entire system
+                                                    </li>
                                                 </ul>
                                             </span>
                                         </td>
@@ -640,7 +636,7 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Hiển thị tab mới “POS Return Approval” trên giao diện POS
+                                                Display a new “POS Return Approval” tab on the POS interface
                                             </span>
                                         </td>
                                     </tr>
@@ -671,12 +667,10 @@
 
                         <tr>
                             <td style="vertical-align:middle;width:30%;padding-right:20px;">
-                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 20px;">Kích
-                                    hoạt
-                                    tính năng phê duyệt hoàn hàng cho toàn bộ POS</h4>
-                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Cho phép
-                                    bật
-                                    tính năng phê duyệt hoàn hàng mới trên toàn hệ thống chỉ với một cấu hình duy nhất.
+                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 20px;">Enable
+                                    Refund Approval Across All POS</h4>
+                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Allow the
+                                    refund approval feature to be activated system-wide with a single configuration.
                                 </p>
                                 <table style="border-collapse:collapse;">
                                     <tr>
@@ -687,7 +681,7 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Thêm tùy chọn trong Point of Sale Settings
+                                                Add an option in Point of Sale Settings
                                             </span>
                                         </td>
                                     </tr>
@@ -699,10 +693,15 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Khi bật “Require Manager Approval for Refunds”:
+                                                When “Require Manager Approval for Refunds” is enabled:
                                                 <ul>
-                                                    <li>Áp dụng cho tất cả POS</li>
-                                                    <li>Bắt buộc gửi yêu cầu trước khi hoàn</li>
+                                                    <li>
+                                                        Applies to all POS configurations
+                                                    </li>
+                                                    <li>
+                                                        Requires submitting an approval request before processing any
+                                                        refund
+                                                    </li>
                                                 </ul>
                                             </span>
                                         </td>
@@ -734,11 +733,10 @@
 
                         <tr>
                             <td style="vertical-align:middle;width:30%;padding-right:20px;">
-                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 20px;">Cấu
-                                    hình
-                                    phê duyệt hoàn hàng theo từng POS</h4>
-                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Linh hoạt
-                                    bật/tắt tính năng phê duyệt hoàn hàng theo từng máy bán hàng.</p>
+                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 20px;">
+                                    Configure Refund Approval per POS</h4>
+                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Flexibly
+                                    enable or disable the refund approval feature for each individual POS terminal.</p>
                                 <table style="border-collapse:collapse;">
                                     <tr>
                                         <td style="vertical-align:top;padding-bottom:6px;">
@@ -748,7 +746,7 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Có thể cấu hình riêng trong từng POS
+                                                Allows custom configuration for each POS
                                             </span>
                                         </td>
                                     </tr>
@@ -760,7 +758,7 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Phù hợp với các cửa hàng không muốn áp dụng đồng bộ
+                                                Suitable for stores that do not require uniform settings
                                             </span>
                                         </td>
                                     </tr>
@@ -795,14 +793,9 @@
                     <table style="width:100%;border-collapse:collapse;">
                         <tr>
                             <td style="vertical-align:middle;width:30%;padding-right:20px;">
-                                <span
-                                    style="display:inline-block;background-color:#f3eef7;color:#714B67;font-size:.7rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 12px;border-radius:6px;margin-bottom:12px;">Step
-                                    02</span>
-                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">Gửi yêu cầu hoàn hàng
+                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">Submit Refund Request
                                 </h4>
-                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Nhân viên
-                                    phải
-                                    gửi yêu cầu phê duyệt trước khi hoàn hàng.</p>
+                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Staff must submit an approval request before processing a refund.</p>
                                 <table style="border-collapse:collapse;">
                                     <tr>
                                         <td style="vertical-align:top;padding-bottom:6px;">
@@ -811,8 +804,7 @@
                                                 <img src="icon/icon_check.png" alt="" width="10px"
                                                     style="vertical-align:text-top;">
                                             </span>
-                                            <span style="font-size:.84rem;color:#444;">Khi vào dialog hoàn hàng thì nút
-                                                "Confirm Refund" sẽ được đổi thành "Send Refund Request"</span>
+                                            <span style="font-size:.84rem;color:#444;">In the refund dialog, the “Confirm Refund” button is replaced with “Send Refund Request”</span>
                                         </td>
                                     </tr>
                                     <tr>
@@ -822,8 +814,7 @@
                                                 <img src="icon/icon_check.png" alt="" width="10px"
                                                     style="vertical-align:text-top;">
                                             </span>
-                                            <span style="font-size:.84rem;color:#444;">Áp dụng cho tất cả các đơn cần
-                                                hoàn</span>
+                                            <span style="font-size:.84rem;color:#444;">Applies to all orders requiring a refund</span>
                                         </td>
                                     </tr>
                                 </table>
@@ -852,12 +843,8 @@
                         </tr>
                         <tr>
                             <td style="vertical-align:middle;width:30%;padding-right:20px;">
-                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 25px;">Tạo
-                                    yêu
-                                    cầu phê duyệt</h4>
-                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Gửi yêu cầu
-                                    đến
-                                    người có quyền phê duyệt.</p>
+                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 25px;">Create Approval Request</h4>
+                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Send a request to users with approval permissions.</p>
                                 <table style="border-collapse:collapse;">
                                     <tr>
                                         <td style="vertical-align:top;padding-bottom:6px;">
@@ -866,8 +853,7 @@
                                                 <img src="icon/icon_check.png" alt="" width="10px"
                                                     style="vertical-align:text-top;">
                                             </span>
-                                            <span style="font-size:.84rem;color:#444;">Sau khi chọn sản phẩm hoàn gửi
-                                                request</span>
+                                            <span style="font-size:.84rem;color:#444;">After selecting products for refund, submit the request</span>
                                         </td>
                                     </tr>
                                     <tr>
@@ -877,11 +863,11 @@
                                                 <img src="icon/icon_check.png" alt="" width="10px"
                                                     style="vertical-align:text-top;">
                                             </span>
-                                            <span style="font-size:.84rem;color:#444;">Hệ thống ghi nhận:
+                                            <span style="font-size:.84rem;color:#444;">The system records:
                                                 <ul>
-                                                    <li>Đơn hàng</li>
-                                                    <li>Sản phẩm</li>
-                                                    <li>Số tiền hoàn</li>
+                                                    <li>Order</li>
+                                                    <li>Products</li>
+                                                    <li>Refund amount</li>
                                                 </ul>
                                             </span>
 
@@ -914,12 +900,8 @@
 
                         <tr>
                             <td style="vertical-align:middle;width:30%;padding-right:20px;">
-                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 25px;">Quản
-                                    lý
-                                    yêu cầu phê duyệt</h4>
-                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Người quản
-                                    lý
-                                    xử lý yêu cầu trong giao diện riêng.</p>
+                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 25px;">Manage Approval Requests</h4>
+                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Managers handle requests within a dedicated interface.</p>
                                 <table style="border-collapse:collapse;">
                                     <tr>
                                         <td style="vertical-align:top;padding-bottom:6px;">
@@ -929,10 +911,10 @@
                                                     style="vertical-align:text-top;">
                                             </span>
                                             <span style="font-size:.84rem;color:#444;">
-                                                Tab “POS Return Approval” hiển thị:
+                                                The “POS Return Approval” tab displays:
                                                 <ul>
-                                                    <li>Danh sách yêu cầu</li>
-                                                    <li>Chỉ các POS được phép truy cập</li>
+                                                    <li>List of requests</li>
+                                                    <li>Only POS terminals the user is authorized to access</li>
                                                 </ul>
                                             </span>
 
@@ -945,8 +927,7 @@
                                                 <img src="icon/icon_check.png" alt="" width="10px"
                                                     style="vertical-align:text-top;">
                                             </span>
-                                            <span style="font-size:.84rem;color:#444;">Có thể mở chi tiết từng yêu
-                                                cầu</span>
+                                            <span style="font-size:.84rem;color:#444;">Allows viewing detailed information for each request</span>
                                         </td>
                                     </tr>
                                 </table>
@@ -976,12 +957,8 @@
 
                         <tr>
                             <td style="vertical-align:middle;width:30%;padding-right:20px;">
-                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 25px;">Phê
-                                    duyệt
-                                    hoàn hàng</h4>
-                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Cho phép
-                                    hoàn
-                                    hàng sau khi được chấp thuận.</p>
+                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 25px;">Approve Refund</h4>
+                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Enable refund processing once the request is approved.</p>
                                 <table style="border-collapse:collapse;">
                                     <tr>
                                         <td style="vertical-align:top;padding-bottom:6px;">
@@ -990,7 +967,7 @@
                                                 <img src="icon/icon_check.png" alt="" width="10px"
                                                     style="vertical-align:text-top;">
                                             </span>
-                                            <span style="font-size:.84rem;color:#444;">Nút:
+                                            <span style="font-size:.84rem;color:#444;">Action buttons:
                                                 <ul>
                                                     <li>Approve Refund</li>
                                                     <li>Reject Refund</li>
@@ -1005,10 +982,10 @@
                                                 <img src="icon/icon_check.png" alt="" width="10px"
                                                     style="vertical-align:text-top;">
                                             </span>
-                                            <span style="font-size:.84rem;color:#444;">Khi phê duyệt:
+                                            <span style="font-size:.84rem;color:#444;">When approved:
                                                 <ul>
-                                                    <li>Cập nhật trạng thái</li>
-                                                    <li>Lưu người phê duyệt</li>
+                                                    <li>Update request status</li>
+                                                    <li>Record the approver</li>
                                                 </ul>
                                             </span>
                                         </td>
@@ -1040,12 +1017,8 @@
 
                         <tr>
                             <td style="vertical-align:middle;width:30%;padding-right:20px;">
-                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 25px;">Từ
-                                    chối
-                                    yêu cầu</h4>
-                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Bắt buộc
-                                    nhập
-                                    lý do khi từ chối.</p>
+                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 25px;">Reject Request</h4>
+                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Require a reason when rejecting a request.</p>
                                 <table style="border-collapse:collapse;">
                                     <tr>
                                         <td style="vertical-align:top;padding-bottom:6px;">
@@ -1054,9 +1027,9 @@
                                                 <img src="icon/icon_check.png" alt="" width="10px"
                                                     style="vertical-align:text-top;">
                                             </span>
-                                            <span style="font-size:.84rem;color:#444;">Khi nhấn Reject Refund:
+                                            <span style="font-size:.84rem;color:#444;">When clicking Reject Refund:
                                                 <ul>
-                                                    <li>Yêu cầu nhập ghi chú</li>
+                                                    <li>Prompt for a note</li>
                                                 </ul>
                                             </span>
 
@@ -1069,7 +1042,7 @@
                                                 <img src="icon/icon_check.png" alt="" width="10px"
                                                     style="vertical-align:text-top;">
                                             </span>
-                                            <span style="font-size:.84rem;color:#444;">Ghi nhận lý do từ chối</span>
+                                            <span style="font-size:.84rem;color:#444;">Store the rejection reason</span>
                                         </td>
                                     </tr>
                                 </table>
@@ -1098,12 +1071,8 @@
                         </tr>
                         <tr>
                             <td style="vertical-align:middle;width:30%;padding-right:20px;">
-                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 25px;">Đồng
-                                    bộ
-                                    trạng thái về POS</h4>
-                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Hiển thị
-                                    trạng
-                                    thái phê duyệt ngay trên giao diện hoàn hàng.</p>
+                                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;margin-top: 25px;">Sync Status Back to POS</h4>
+                                <p style="font-size:.9rem;color:#6c757d;line-height:1.8;margin-bottom:12px;">Display the approval status directly within the refund interface.</p>
                                 <table style="border-collapse:collapse;">
                                     <tr>
                                         <td style="vertical-align:top;padding-bottom:6px;">
@@ -1112,10 +1081,10 @@
                                                 <img src="icon/icon_check.png" alt="" width="10px"
                                                     style="vertical-align:text-top;">
                                             </span>
-                                            <span style="font-size:.84rem;color:#444;">Nếu Approved:
+                                            <span style="font-size:.84rem;color:#444;">If Approved:
                                                 <ul>
-                                                    <li>Hiển thị thông báo đã phê duyệt</li>
-                                                    <li>Kích hoạt lại nút Confirm Refund</li>
+                                                    <li>Show approval notification</li>
+                                                    <li>Re-enable the “Confirm Refund” button</li>
                                                 </ul>
                                             </span>
                                         </td>
@@ -1155,10 +1124,10 @@
                                                 <img src="icon/icon_check.png" alt="" width="10px"
                                                     style="vertical-align:text-top;">
                                             </span>
-                                            <span style="font-size:.84rem;color:#444;">Nếu Rejected:
+                                            <span style="font-size:.84rem;color:#444;">If Rejected:
                                                 <ul>
-                                                    <li>Hiển thị thông báo từ chối + ghi chú</li>
-                                                    <li>Disable toàn bộ thao tác hoàn hàng</li>
+                                                    <li>Display rejection message along with the note</li>
+                                                    <li>Disable all refund actions</li>
                                                 </ul>
                                             </span>
                                         </td>

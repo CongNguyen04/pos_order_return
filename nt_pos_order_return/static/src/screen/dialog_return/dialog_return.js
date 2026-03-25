@@ -195,8 +195,8 @@ export class RefundOptionsDialog extends Component {
         if (is_order_blocked_discount_loyalty) {
             return true
         }
-        const is_blocked_return_pos = line?.product_id?.is_blocked_return_pos
-        if (is_blocked_return_pos === true) {
+        const is_blocked_product_return_pos = line?.product_id?.is_blocked_return_pos
+        if (is_blocked_product_return_pos === true) {
             return true
         }
         if (line.qty <= 0 || this.getMaxRefundQty(line) == 0) {
@@ -205,6 +205,10 @@ export class RefundOptionsDialog extends Component {
         const type_order = this.get_order_waring_type;
         if (type_order === 'expired') {
             return true;
+        }
+        const is_blocked_category_return_pos = line?.product_id?.categ_id?.is_blocked_return_pos
+        if (is_blocked_category_return_pos === true) {
+            return true
         }
         return false
     }
@@ -578,6 +582,11 @@ export class RefundOptionsDialog extends Component {
         const is_blocked_return_pos = line?.product_id?.is_blocked_return_pos
         if (is_blocked_return_pos === true) {
             return _t("The product is blocked and cannot be refunded.")
+        }
+        const is_blocked_category_return_pos = line?.product_id?.categ_id?.is_blocked_return_pos
+        console.log(is_blocked_category_return_pos);
+        if (is_blocked_category_return_pos === true) {
+            return _t("The product belongs to a restricted category and cannot be refunded.")
         }
         return ""
     }

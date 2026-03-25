@@ -42,6 +42,14 @@ class ResConfigSetting(models.TransientModel):
         index=True,
         string="Non-Returnable Products",
     )
+    blocked_category_return_order_pos = fields.Many2many(
+        'product.category',
+        related='company_id.blocked_category_return_order_pos',
+        readonly=False,
+        string='Non-Returnable Product CategoriesS',
+        help='Non-Returnable Product Categories',
+        index=True
+    )
 
     @api.constrains("limit_day_return")
     def _check_limit_day_return(self):
@@ -62,6 +70,7 @@ class ResConfigSetting(models.TransientModel):
         res = super().set_values()
         self.update_enabled_refund_pos()
         self._update_product_blocked_status()
+        self._update_category_blocked_status()
         return res
 
     def update_enabled_refund_pos(self):
@@ -103,6 +112,25 @@ class ResConfigSetting(models.TransientModel):
                     f"Blocked {len(self.blocked_product_return_order_in_pos)} products"
                 )
 
+        except Exception as e:
+            _logger.error(f"Error updating product status: {e}")
+
+    def _update_category_blocked_status(self):
+        """
+            Method xử lý logic nghiệp vụ: 
+            Cập nhật trường is_blocked_return_pos của category dựa trên settings
+        """
+        try:
+            # Reset categories  
+            all_categories = self.env['product.category'].search([('is_blocked_return_pos', '=', True)])
+            all_categories.write({'is_blocked_return_pos': False})
+            _logger.info(f"Reset {len(all_categories)} categories to ALLOW return")
+            
+            # Set blocked categories
+            if self.blocked_category_return_order_pos:
+                self.blocked_category_return_order_pos.write({'is_blocked_return_pos':True})
+                _logger.info(f"Blocked {len(self.blocked_category_return_order_pos)} categories {self.blocked_category_return_order_pos}")
+                
         except Exception as e:
             _logger.error(f"Error updating product status: {e}")
 

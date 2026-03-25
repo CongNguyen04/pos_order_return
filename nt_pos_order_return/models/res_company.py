@@ -22,6 +22,14 @@ class ResCompany(models.Model):
         "product_id",
         string="Non-Returnable Products",
     )
+    blocked_category_return_order_pos = fields.Many2many(
+        "product.category",
+        "company_blocked_category_pos_rel",
+        "company_id",
+        "category_id",
+        string="Non-Returnable Product Categories",
+    )
+
 
     @api.model
     def _load_pos_data_fields(self, config_id):

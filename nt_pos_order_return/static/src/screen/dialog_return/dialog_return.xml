@@ -132,10 +132,33 @@ Deselect All
                                 <i class="fa fa-eye me-1"/>
                                 View Details
                             </button>
-                            <button class="btn btn-primary" t-on-click="onConfirmRefund" t-att-disabled="selectedLinesCount === 0">
-                                <i class="fa fa-check me-1"/>
-                                Confirm Refund
-                            </button>
+                            <t t-if="!isShowRefundApproval">
+                                <button class="btn btn-primary" t-on-click="onConfirmRefund" t-att-disabled="selectedLinesCount === 0">
+                                    <i class="fa fa-check me-1"/>
+                                    Confirm Refund
+                                </button>
+                            </t>
+                            <t t-else="">
+                                <t t-if="isRequireRefundApproval()">
+                                    <button class="btn btn-primary" t-on-click='sendRefundApproved' t-att-disabled="selectedLinesCount === 0">
+                                        <i class="fa fa-check me-1"/>
+                                        Send Refund Request
+                                    </button>
+                                </t>
+                                <!-- Hiển thị trạng thái đang chờ -->
+                                <t t-if="isRefundSend()">
+                                    <button class="btn btn-warning" disabled="disabled">
+                                        <i class="fa fa-clock-o me-1"/>
+                                        Pending Approval...
+                                    </button>
+                                </t>
+                                <t t-if="isRefund()">
+                                    <button class="btn btn-primary" t-on-click="onConfirmRefund" t-att-disabled="selectedLinesCount === 0">
+                                        <i class="fa fa-check me-1"/>
+                                        Confirm Refund
+                                    </button>
+                                </t>
+                            </t>
                             <t t-if="isShowRefundApproval">
                                 <t t-if="enableButtonExchange and isRefund()">
                                     <button class="btn btn-primary" t-on-click="onConfirmExchange" t-att-disabled="selectedLinesCount === 0">
@@ -160,6 +183,29 @@ Deselect All
                                 <span class='text-warning' t-if='is_show_messages_order_blocked_discount' t-esc='text_messages_order_blocked_discount' />
                             </div>
                         </div>
+                        <t t-if="isRefundCancel()">
+                            <div class="">
+                                <p class="text-warning m-0">
+                                    Your return request has been rejected
+                                </p>
+                                <p class="text-warning m-0">
+                                    Reason: 
+                                    <t t-if="message_reject_reason">
+                                        <span t-esc="message_reject_reason"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span t-esc="refundState.rejectReason"/>
+                                    </t>
+                                </p>
+                            </div>
+                        </t>
+                        <t t-if="message_approved_reason">
+                            <div class="">
+                                <p class="text-success m-0">
+                                    Your return request has been approved
+                                </p>
+                            </div>
+                        </t>
                     </div>
                 </t>
             </div>

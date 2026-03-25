@@ -110,6 +110,9 @@ class PosOrderLine(models.Model):
     is_blocked_reward_limit = fields.Boolean(
         string="Reward products can be returned with limits", index=True
     )
+    notification_id = fields.Many2one(
+        "pos.notification", string="Notification", ondelete="set null", index=True
+    )
 
     @api.model_create_multi
     def create(self, vals_list):

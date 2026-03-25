@@ -50,6 +50,13 @@ class ResConfigSetting(models.TransientModel):
         help='Non-Returnable Product Categories',
         index=True
     )
+    require_refund_approval = fields.Boolean(
+        related="company_id.require_refund_approval",
+        readonly=False,
+        string="Require Refund Approval",
+        help="If enabled, refund orders require approval from another user",
+        index=True,
+    )
 
     @api.constrains("limit_day_return")
     def _check_limit_day_return(self):
@@ -71,7 +78,35 @@ class ResConfigSetting(models.TransientModel):
         self.update_enabled_refund_pos()
         self._update_product_blocked_status()
         self._update_category_blocked_status()
+        self.update_enabled_approval_pos()
         return res
+    
+    def update_enabled_approval_pos(self):
+        try:
+            _logger.info(f"update pos debt")
+            if self.require_refund_approval:
+                pos_config = self.search_pos_approval(False)
+                if pos_config:
+                    pos_config.write({"require_refund_approval": True})
+            else:
+                pos_config = self.search_pos_approval(True)
+                if pos_config:
+                    pos_config.write({"require_refund_approval": False})
+        except Exception as e:
+            _logger.error(f"Error update pos debt {e}")
+
+    def search_pos_approval(self, state):
+        try:
+            _logger.info("Search pos debt")
+            pos_config = self.env["pos.config"].search(
+                [
+                    ("require_refund_approval", "=", state),
+                    ("company_id", "=", self.company_id.id),
+                ]
+            )
+            return pos_config
+        except Exception as e:
+            _logger.error(f"Error search pos debt")
 
     def update_enabled_refund_pos(self):
         try:

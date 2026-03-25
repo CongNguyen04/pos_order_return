@@ -29,7 +29,10 @@ class ResCompany(models.Model):
         "category_id",
         string="Non-Returnable Product Categories",
     )
-
+    require_refund_approval = fields.Boolean(
+        string="Require Refund Approval",
+        help="If enabled, refund orders require approval from another user",
+    )
 
     @api.model
     def _load_pos_data_fields(self, config_id):

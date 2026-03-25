@@ -19,21 +19,32 @@
     "version": "18.0.1.0.0",
     "depends": [
         "base",
+        "bus",
+        "hr",
+        "web",
+        "mail",
         "product",
         "pos_loyalty",
         "point_of_sale",
     ],
     "data": [
+        "security/pos_notification_security.xml",
         "security/ir.model.access.csv",
         "views/product_product_view.xml",
         "views/product_category_views.xml",
         "views/loyalty_program_views.xml",
         "views/res_config_setting_view.xml",
         "views/pos_config_view.xml",
+        "views/pos_notification_views.xml",
+        "views/pos_order_view.xml",
+        "views/res_users_views.xml",
     ],
     "assets": {
         "point_of_sale._assets_pos": [
             "nt_pos_order_return/static/src/**/*",
+        ],
+        "web.assets_backend": [
+            "nt_pos_order_return/static/src/backend/**/*",
         ],
     },
     "demo": [],

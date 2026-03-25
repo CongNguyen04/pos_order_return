@@ -9,6 +9,9 @@
                 <setting id="is_enabled_refund" string="Enable POS Refunds" help="If enabled, this POS enabled refund new in POS">
                     <field name="is_enabled_refund" />
                 </setting>
+                <setting id="require_refund_approval" string="Require Refund Approval" help="If enabled, refund orders require approval from another user">
+                    <field name="require_refund_approval" />
+                </setting>
             </xpath>
         </field>
     </record>

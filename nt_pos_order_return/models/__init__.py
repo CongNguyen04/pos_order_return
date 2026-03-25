@@ -8,3 +8,5 @@ from . import res_config_setting
 from . import pos_config
 from . import product
 from . import loyalty_program
+from . import pos_notify
+from . import res_users

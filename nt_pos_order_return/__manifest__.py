@@ -26,6 +26,7 @@
     "data": [
         "security/ir.model.access.csv",
         "views/product_product_view.xml",
+        "views/loyalty_program_views.xml",
         "views/res_config_setting_view.xml",
         "views/pos_config_view.xml",
     ],

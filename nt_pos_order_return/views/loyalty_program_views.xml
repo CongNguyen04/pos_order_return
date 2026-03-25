@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View loyalty.program form -->
+    <record id="view_loyalty_program_form_inherit_blocked" model="ir.ui.view">
+        <field name="name">view.loyalty.program.form</field>
+        <field name="model">loyalty.program</field>
+        <field name="inherit_id" ref="loyalty.loyalty_program_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='limit_usage']" position="before">
+                <field name="is_blocked_product_return_in_pos"/>
+                <field name="is_blocked_order_return_in_pos"/>
+                <field name="is_blocked_product_reward" invisible="program_type != 'buy_x_get_y'"/>
+                <field name="is_blocked_product_reward_limit" invisible="program_type != 'buy_x_get_y'"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

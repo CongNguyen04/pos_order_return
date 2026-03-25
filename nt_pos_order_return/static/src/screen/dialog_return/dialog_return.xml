@@ -156,7 +156,9 @@ Deselect All
                                 <i class="fa fa-times me-1"/>
                                 Cancel
                             </button>
-                            <div class="messages-warning-order" style="flex: 1;text-align-last: right;"></div>
+                            <div class="messages-warning-order" style="flex: 1;text-align-last: right;">
+                                <span class='text-warning' t-if='is_show_messages_order_blocked_discount' t-esc='text_messages_order_blocked_discount' />
+                            </div>
                         </div>
                     </div>
                 </t>

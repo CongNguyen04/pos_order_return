@@ -101,6 +101,15 @@ class PosOrderLine(models.Model):
     product_barcode = fields.Char(
         string="Barcode", related="product_id.barcode", store=True, readonly=True
     )
+    is_blocked_discount_loyalty = fields.Boolean(
+        string="Returns blocked for loyalty discounts", index=True
+    )
+    is_blocked_reward = fields.Boolean(
+        string="Free reward products cannot be returned", index=True
+    )
+    is_blocked_reward_limit = fields.Boolean(
+        string="Reward products can be returned with limits", index=True
+    )
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -143,7 +152,10 @@ class PosOrderLine(models.Model):
                 "discount_product_ids",
                 "is_global_discount",
                 "product_barcode",
-                "pos_global_discount"
+                "pos_global_discount",
+                "is_blocked_discount_loyalty",
+                "is_blocked_reward",
+                "is_blocked_reward_limit",
             ]
         )
         return fields_list
@@ -290,7 +302,7 @@ class PosOrderLine(models.Model):
                             reward.display_name,
                         )
 
-                reward_mappings.setdefault(tax_id,[]).append(mapping_info)
+                reward_mappings.setdefault(tax_id, []).append(mapping_info)
 
             except Exception as e:
                 _logger.error(
@@ -366,7 +378,11 @@ class PosOrderLine(models.Model):
                     # PURE FUNCTIONS - return new data instead of mutating
                     if discount_type == CHEAPEST:
                         new_discounts = self._process_cheapest_discount(
-                            target_lines, discount, discount_amount, reward_id, reward_line
+                            target_lines,
+                            discount,
+                            discount_amount,
+                            reward_id,
+                            reward_line,
                         )
                         product_line_discounts = self._merge_discounts(
                             product_line_discounts, new_discounts
@@ -374,7 +390,11 @@ class PosOrderLine(models.Model):
 
                     elif discount_type == FIXED_AMOUNT:
                         new_discounts = self._process_fixed_amount_discount(
-                            target_lines, discount, discount_amount, reward_id, reward_line
+                            target_lines,
+                            discount,
+                            discount_amount,
+                            reward_id,
+                            reward_line,
                         )
                         product_line_discounts = self._merge_discounts(
                             product_line_discounts, new_discounts
@@ -382,7 +402,11 @@ class PosOrderLine(models.Model):
 
                     else:  # percentage
                         new_discounts = self._process_percentage_discount(
-                            target_lines, discount, discount_amount, reward_id, reward_line
+                            target_lines,
+                            discount,
+                            discount_amount,
+                            reward_id,
+                            reward_line,
                         )
                         product_line_discounts = self._merge_discounts(
                             product_line_discounts, new_discounts
@@ -417,30 +441,34 @@ class PosOrderLine(models.Model):
             return {}
 
         result: Dict[int, OrderLineDiscountCalculationResult] = {}
-        
+
         for target_line in target_lines:
             line_id = target_line.id
             price_unit = None
             tax_id = target_line.tax_ids[0].id
             if not tax_id:
                 raise ValidationError("Tax id is none in process percentage discout")
-            lines_tax_filter = target_lines.filtered(lambda l: l.tax_ids[0].id == tax_id)
+            lines_tax_filter = target_lines.filtered(
+                lambda l: l.tax_ids[0].id == tax_id
+            )
             total_price = sum(
                 (
                     line.price_unit
                     if line.tax_ids[0].price_include == True
-                    else (
-                        line.price_unit * (1 + (int(line.tax_ids[0].amount)) /  100)
-                    )
-                ) * line.qty for line in lines_tax_filter
+                    else (line.price_unit * (1 + (int(line.tax_ids[0].amount)) / 100))
+                )
+                * line.qty
+                for line in lines_tax_filter
             )
             if total_price == 0:
                 _logger.warning("Total price is 0 for percentage discount distribution")
-            
+
             if target_lines.tax_ids[0].price_include == True:
                 price_unit = target_line.price_unit
             else:
-                price_unit = target_line.price_unit * (1+(int(target_line.tax_ids[0].amount))/100)
+                price_unit = target_line.price_unit * (
+                    1 + (int(target_line.tax_ids[0].amount)) / 100
+                )
             line_total = price_unit * target_line.qty
             line_discount_amount = (line_total / total_price) * discount_amount
 
@@ -643,7 +671,7 @@ class PosOrderLine(models.Model):
         return False
 
     def _get_target_lines_for_reward(
-        self, reward: models.BaseModel, order_lines: models.BaseModel, tax_id:int
+        self, reward: models.BaseModel, order_lines: models.BaseModel, tax_id: int
     ):
         """Find POS product lines eligible for discount"""
         non_reward_lines = order_lines.filtered(
@@ -655,7 +683,8 @@ class PosOrderLine(models.Model):
         # Case 1: Specific products
         if reward.discount_product_ids:
             product_lines = non_reward_lines.filtered(
-                lambda l: l.product_id in reward.discount_product_ids and l.tax_ids[0].id == tax_id
+                lambda l: l.product_id in reward.discount_product_ids
+                and l.tax_ids[0].id == tax_id
             )
             target_lines |= product_lines
 

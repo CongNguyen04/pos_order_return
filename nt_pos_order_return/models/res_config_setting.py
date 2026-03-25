@@ -23,6 +23,18 @@ class ResConfigSetting(models.TransientModel):
         related='company_id.hide_list_order_pos',
         readonly=False
     )
+    is_enabled_exchange = fields.Boolean(
+        related="company_id.is_enabled_exchange",
+        readonly=False,
+        string="Enable product exchange feature in POS",
+        index=True,
+    )
+    exchange_allow_equal_or_higher = fields.Boolean(
+        related="company_id.exchange_allow_equal_or_higher",
+        readonly=False,
+        string="Allow Exchange with Equal or Higher Price",
+        index=True,
+    )
 
     @api.constrains("limit_day_return")
     def _check_limit_day_return(self):

@@ -16,6 +16,12 @@
                     <setting string="Load Orders Only on Search" help="Hide the order list in POS. Users must search orders by reference or other criteria instead of browsing the list.">
                         <field name="hide_list_order_pos_id"/>
                     </setting>
+                    <setting id="is_enabled_exchange" string="Enable Product Exchange" help="If enabled, this POS allows product exchanges.">
+                        <field name="is_enabled_exchange"/>
+                    </setting>
+                    <setting id="exchange_allow_equal_or_higher" string="Allow Exchange Only with Equal or Higher Priced Products" help="If enabled, this POS allows Exchange with Equal or Higher Price" invisible="not is_enabled_exchange">
+                        <field name="exchange_allow_equal_or_higher" invisible='is_enabled_exchange == False'/>
+                    </setting>
                 </block>
             </xpath>
         </field>

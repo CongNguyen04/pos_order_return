@@ -130,15 +130,31 @@ Deselect All
                         <div style="border-top: 1px solid #d8dadd;margin-left: -1rem;margin-right: -1rem;width: 103.4% !important;" class="box-button modal-footer justify-content-around justify-content-md-start flex-wrap gap-1 w-100">
                             <button class="btn btn-secondary" t-on-click="onViewDetails">
                                 <i class="fa fa-eye me-1"/>
-View Details
+                                View Details
                             </button>
                             <button class="btn btn-primary" t-on-click="onConfirmRefund" t-att-disabled="selectedLinesCount === 0">
                                 <i class="fa fa-check me-1"/>
-Confirm Refund
+                                Confirm Refund
                             </button>
+                            <t t-if="isShowRefundApproval">
+                                <t t-if="enableButtonExchange and isRefund()">
+                                    <button class="btn btn-primary" t-on-click="onConfirmExchange" t-att-disabled="selectedLinesCount === 0">
+                                        <i class="fa fa-exchange me-1"/>
+                                        Exchange
+                                    </button>
+                                </t>
+                            </t>
+                            <t t-else="">
+                                <t t-if="enableButtonExchange">
+                                    <button class="btn btn-primary" t-on-click="onConfirmExchange" t-att-disabled="selectedLinesCount === 0">
+                                        <i class="fa fa-exchange me-1"/>
+                                        Exchange
+                                    </button>
+                                </t>
+                            </t>
                             <button class="btn btn-outline-secondary" t-on-click="props.close">
                                 <i class="fa fa-times me-1"/>
-Cancel
+                                Cancel
                             </button>
                             <div class="messages-warning-order" style="flex: 1;text-align-last: right;"></div>
                         </div>

@@ -7,10 +7,21 @@ class ResCompany(models.Model):
     is_enabled_refund = fields.Boolean(
         string="Enable POS Refunds", default=True, index=True
     )
-    hide_list_order_pos = fields.Boolean(string='Hide list order in pos', default=False)
+    hide_list_order_pos = fields.Boolean(string="Hide list order in pos", default=False)
+    is_enabled_exchange = fields.Boolean(
+        string="Enable product exchange feature in POS",
+        index=True,
+    )
+    exchange_allow_equal_or_higher = fields.Boolean(
+        string="Allow Exchange with Equal or Higher Price", index=True, default=True
+    )
 
     @api.model
     def _load_pos_data_fields(self, config_id):
         list_fields = super()._load_pos_data_fields(config_id)
-        list_fields += ['hide_list_order_pos']
+        list_fields += [
+            "hide_list_order_pos",
+            "is_enabled_exchange",
+            "exchange_allow_equal_or_higher",
+        ]
         return list_fields

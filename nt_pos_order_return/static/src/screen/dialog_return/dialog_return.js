@@ -681,9 +681,26 @@ export class RefundOptionsDialog extends Component {
     get get_order_warning_text() {
         return this.getOrderWarningText(this?.props?.order_limit_infor);
     }
-    
+
     get get_order_waring_type() {
         return this.getOrderWarningType(this?.props?.order_limit_infor);
+    }
+
+    get enableButtonExchange() {
+        const company_id = this?.pos?.company
+        return company_id?.is_enabled_exchange
+    }
+
+    async onConfirmExchange() {
+        this.onConfirmRefund(true)
+    }
+
+    get isShowRefundApproval() {
+        return super.isShowRefundApproval
+    }
+    
+    isRefund() {
+        return super.isRefund()
     }
 
     formatCurrency(amount) {

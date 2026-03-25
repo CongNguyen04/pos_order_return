@@ -13,6 +13,9 @@
                     <setting string="Maximum Return Period (Days)" help="Limit day return order in POS">
                         <field name="limit_day_return"/>
                     </setting>
+                    <setting string="Load Orders Only on Search" help="Hide the order list in POS. Users must search orders by reference or other criteria instead of browsing the list.">
+                        <field name="hide_list_order_pos_id"/>
+                    </setting>
                 </block>
             </xpath>
         </field>

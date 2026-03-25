@@ -18,6 +18,11 @@ class ResConfigSetting(models.TransientModel):
         string="Maximum Return Period (Days)",
         config_parameter="nt_pos_order_return_limit_days_return.limit_day_return_order_pos",
     )
+    hide_list_order_pos_id = fields.Boolean(
+        string='Hide list order in pos',
+        related='company_id.hide_list_order_pos',
+        readonly=False
+    )
 
     @api.constrains("limit_day_return")
     def _check_limit_day_return(self):

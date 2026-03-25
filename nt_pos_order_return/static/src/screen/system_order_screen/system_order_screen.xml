@@ -138,12 +138,24 @@
                                 </div>
                             </t>
                         </t>
+                        <t t-if="get_status_hide_list">
+                            <!-- Nếu hide_list tắt và chưa nhập gì -->
+                            <CenteredIcon t-if="!get_status_hide_list and !state.loading and !_filteredOrderList.length and !state.search.searchTerm" icon="'fa-inbox fa-4x'" text="'Please enter a search term to find orders'" class="'h-100'"/>
 
-                        <!-- Loading state -->
-                        <CenteredIcon t-if="state.loading" icon="'fa-spinner fa-spin'" text="'Loading system orders...'" class="'h-100'"/>
+                            <!-- Nếu hide_list tắt và có search nhưng không tìm thấy -->
+                            <CenteredIcon t-elif="!get_status_hide_list and !state.loading and !_filteredOrderList.length and state.search.searchTerm" icon="'fa-search'" text="'No results found for your search'" class="'h-100'"/>
 
-                        <!-- Empty state -->
-                        <CenteredIcon t-elif="_filteredOrderList.length === 0" icon="'fa-shopping-cart fa-4x'" text="'No paid orders found'" class="'h-100'"/>
+                            <!-- Nếu hide_list bật thì vẫn hiển thị thông báo -->
+                            <CenteredIcon t-elif="get_status_hide_list and !state.loading and !_filteredOrderList.length" icon="'fa-inbox fa-4x'" text="'Enter a search to find orders'" class="'h-100'"/>
+                        </t>
+                        <t t-else="">
+                            <!-- Loading state -->
+                            <CenteredIcon t-if="state.loading" icon="'fa-spinner fa-spin'" text="'Loading system orders...'" class="'h-100'"/>
+
+                            <!-- Empty state -->
+                            <CenteredIcon t-elif="_filteredOrderList.length === 0" icon="'fa-shopping-cart fa-4x'" text="'No paid orders found'" class="'h-100'"/>
+                        </t>
+
                     </div>
 
                     <!-- Summary footer -->

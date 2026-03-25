@@ -35,9 +35,15 @@ export class SystemOrdersScreen extends Component {
             loading: false,
         });
 
-        onMounted(() => {
-            setTimeout(() => this._fetchSystemOrders());
-        });
+        if (!this.get_status_hide_list) {
+            onMounted(() => {
+                setTimeout(() => this._fetchSystemOrders())
+            })
+        }
+    }
+
+    get get_status_hide_list() {
+        return this?.pos?.company?.hide_list_order_pos
     }
 
     // Search handlers
@@ -249,6 +255,14 @@ export class SystemOrdersScreen extends Component {
     }
 
     async _fetchSystemOrders() {
+        if (this.get_status_hide_list) {
+            const { searchTerm } = this.state.search
+            if (!searchTerm) {
+                this.state.orders = []
+                this.state.totalCount = 0
+                return
+            }
+        }
         this.state.loading = true;
         try {
             const domain = this._computeSearchDomain();

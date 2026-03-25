@@ -42,6 +42,7 @@
                                 <div class="col narrow p-2">Point of Sale</div>
                                 <div class="col narrow p-2">Cashier</div>
                                 <div class="col narrow p-2">Total</div>
+                                <div class="col narrow p-2">Return Date</div>
                                 <div class="col narrow p-2">Status</div>
                                 <div class="col narrow p-2 text-center">Actions</div>
                             </div>
@@ -82,6 +83,11 @@
                                     <div class="col narrow p-2">
                                         <div>
                                             <t t-esc="getTotal(order)"></t>
+                                        </div>
+                                    </div>
+                                    <div class="col narrow p-2">
+                                        <div>
+                                            <t t-esc="get_messages_note(order)"></t>
                                         </div>
                                     </div>
                                     <div class="col narrow p-2">

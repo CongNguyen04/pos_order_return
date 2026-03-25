@@ -15,6 +15,7 @@ export class RefundOptionsDialog extends Component {
         order: Object,
         onViewDetails: Function,
         close: Function,
+        order_limit_infor: Object
     };
 
     setup() {
@@ -154,7 +155,7 @@ export class RefundOptionsDialog extends Component {
                     }
                     for (const l of order_lines) {
                         if (
-                            l?.product_id?.id ===  product_id
+                            l?.product_id?.id === product_id
                         ) {
                             l.program_type = 'buy_x_get_y'
                             l.gift_qty = line.qty
@@ -185,6 +186,10 @@ export class RefundOptionsDialog extends Component {
     onCheckDisabledInput(line) {
         if (line.qty <= 0 || this.getMaxRefundQty(line) == 0) {
             return true
+        }
+        const type_order = this.get_order_waring_type;
+        if (type_order === 'expired') {
+            return true;
         }
         return false
     }
@@ -257,35 +262,35 @@ export class RefundOptionsDialog extends Component {
 
     calculateLineSubtotalForRefund(line, refund_qty) {
         if (refund_qty <= 0) return 0;
-        
+
         const original_qty = line.qty;
         const original_gift_qty = line.gift_qty || 0;
         const original_payable_qty = original_qty - (line.is_blocked_reward_limit ? 0 : original_gift_qty);
-        
+
         const refund_gift_qty = (refund_qty / original_qty) * original_gift_qty;
         const refund_payable_qty = refund_qty - (line.is_blocked_reward_limit ? 0 : refund_gift_qty);
-        
+
         if (refund_payable_qty <= 0) return 0;
-        
+
         // Lấy giá cuối cùng từ line gốc
         const data = this.computeLineDiscountData(line);
-        
+
         // Tính theo tỷ lệ
         return (data.final_line_price * refund_payable_qty) / original_payable_qty;
     }
 
     get totalRefundAmount() {
         let total = 0;
-        
+
         for (const line of this.refundableLines) {
             const lineId = this.getLineId(line);
             const refund_qty = this.state.refundQuantities[lineId] || 0;
-            
+
             if (refund_qty > 0) {
                 total += this.calculateLineSubtotalForRefund(line, refund_qty);
             }
         }
-        
+
         return total;
     }
 
@@ -346,72 +351,72 @@ export class RefundOptionsDialog extends Component {
         const original_payable_qty = original_qty - (line.is_blocked_reward_limit ? 0 : gift_qty);
         const refund_gift_qty = (refund_qty / original_qty) * gift_qty;
         const refund_payable_qty = refund_qty - (line.is_blocked_reward_limit ? 0 : refund_gift_qty);
-        
+
         // Nếu không có qty payable, return 100% discount
         if (refund_payable_qty <= 0) {
             return 100;
         }
-        
+
         //Tính discount theo CHÍNH XÁC logic của computeLineDiscountData
         const price_unit = line.price_unit_with_discount;
         const discount_percent = line.discount || 0;
-        
+
         // Các loại discount amount
         const discount_amount_on_specific = line.discount_amount_on_specific_product || 0;
         const discount_cash_on_cheapest = line.discount_cash_amount_on_cheapest_product || 0;
         const discount_cash_on_specific = line.discount_cash_amount_on_specific_product || 0;
         const total_discount_product = discount_amount_on_specific + discount_cash_on_cheapest + discount_cash_on_specific;
-        
+
         // Giá sau discount percent
         const subtotal_after_discount_percent = line.price_subtotal_after_discount_percent;
-        
+
         // Tính order_subtotal để phân bổ global discount
         const orderLineFilter = this.getOrderLines().filter(line => line.is_global_discount !== true && line.pos_global_discount !== true)
         const order_subtotal = orderLineFilter.reduce((total, l) => {
             const price_after_discount = l.get_all_prices_not_round(l.qty).priceWithTax;
             return total + price_after_discount;
         }, 0);
-        
+
         // Global discount
         const total_global_discount = this.totalRewardOrderLine() || 0;
-        
+
         // Phân bổ global discount cho line này
         const allocated_global_discount = order_subtotal > 0
             ? ((subtotal_after_discount_percent - total_discount_product) / order_subtotal) * total_global_discount
             : 0;
-        
+
         // Tổng discount cho line gốc
         const total_line_discount = total_discount_product + allocated_global_discount;
-        
+
         // Giá cuối cùng của line gốc
         const final_line_price = subtotal_after_discount_percent - total_line_discount;
-        
+
         // Tính % discount effective cho ORIGINAL LINE
         const original_subtotal_incl = line.price_subtotal_incl_unrounded;
         const effective_discount_original = original_subtotal_incl > 0
             ? ((original_subtotal_incl - final_line_price) / original_subtotal_incl) * 100
             : 0;
-        
+
         // Điều chỉnh discount cho REFUND QTY (có gift)
         if (gift_qty > 0 && refund_qty !== original_qty) {
             // Tỷ lệ payable trong refund
             const refund_payable_ratio = refund_payable_qty / refund_qty;
-            
+
             // Tỷ lệ payable trong original
             const original_payable_ratio = original_payable_qty / original_qty;
-            
+
             // Discount effective cho refund
             const discount_multiplier = (1 - effective_discount_original / 100);
             const adjusted_multiplier = discount_multiplier * (original_payable_ratio / refund_payable_ratio);
             const refund_discount = (1 - adjusted_multiplier) * 100;
-            
+
             return Math.max(0, Math.min(100, refund_discount));
         }
-        
+
         // Không có gift hoặc refund full dùng discount gốc
         return effective_discount_original;
     }
-    
+
     calculateLineSubtotal(line) {
         const lineId = this.getLineId(line);
         const refund_qty = this.state.refundQuantities[lineId] || 0;
@@ -427,7 +432,7 @@ export class RefundOptionsDialog extends Component {
             for (const line of this.refundableLines) {
                 const lineId = this.getLineId(line);
                 const refund_qty = this.state.refundQuantities[lineId] || 0;
-                
+
                 if (refund_qty > 0) {
                     // Lấy thông tin gốc từ line
                     let price_unit = undefined;
@@ -437,10 +442,10 @@ export class RefundOptionsDialog extends Component {
                     } else {
                         price_unit = line.lst_price;   // Giá niêm yết
                     }
-                    
+
                     //QUAN TRỌNG: Tính discount cho REFUND QTY
                     const discount_for_refund = this.computeRefundDiscount(line, refund_qty);
-                    
+
                     refundData.push({
                         originalLine: line,
                         line_id: line.id,
@@ -481,7 +486,7 @@ export class RefundOptionsDialog extends Component {
         // Tạo orderline với thông tin CHÍNH XÁC
         for (const refundItem of refundData) {
             const originalLine = this.findOriginalOrderLine(refundItem.originalLine);
-            
+
             this.pos.models["pos.order.line"].create({
                 qty: -refundItem.qty,                    // Số lượng âm (refund)
                 price_unit: refundItem.price_unit,       // Giá GỐC từ pricelist/lst_price
@@ -545,6 +550,140 @@ export class RefundOptionsDialog extends Component {
     onViewDetails() {
         this.props.onViewDetails(this.props.order);
         this.props.close();
+    }
+
+    /**
+     * Calculate the number of days since the order was placed
+     * @param {Object} order - Order object
+     * @returns {number} Number of days passed
+    */
+    getDaysFromOrder(order) {
+        if (!order.date_order) {
+            return 0;
+        }
+
+        const today = new Date();
+        const orderDate = new Date(order.date_order);
+
+        // Reset time to compare only by date
+        today.setHours(0, 0, 0, 0);
+        orderDate.setHours(0, 0, 0, 0);
+
+        return Math.floor((today - orderDate) / (1000 * 60 * 60 * 24));
+    }
+
+    getDeadlineDate(order) {
+        if (!order.date_order || !order.limit_day) {
+            return null;
+        }
+        const orderDate = new Date(order.date_order);
+        orderDate.setHours(0, 0, 0, 0);
+        // Deadline = order date + limited days
+        orderDate.setDate(orderDate.getDate() + order.limit_day);
+        return orderDate;
+    }
+
+    /**
+     * Calculate remaining or expired days
+     * @param {Object} order - Order object
+     * @returns {Object} Time limit information
+     */
+    getRefundTimeInfo(order) {
+        // If the order has already been refunded => override
+        if (order.refunded_order_id) {
+            return {
+                type: 'refunded',
+                days: 0,
+                daysPassed: this.getDaysFromOrder(order),
+                deadline: null,
+                message: _t('Refunded order'),
+            };
+        }
+
+        const limitDay = order.limit_day || 0;
+        const deadline = this.getDeadlineDate(order);
+        const deadlineText = deadline
+            ? _t(' (deadline: ') + `${deadline.toLocaleDateString("vi-VN")})`
+            : '';
+
+        if (limitDay === 0) {
+            return {
+                type: 'no_limit',
+                days: 0,
+                deadline: null,
+                message: '',
+            };
+        }
+
+        const daysPassed = this.getDaysFromOrder(order);
+        const remainingDays = limitDay - daysPassed;
+
+        if (remainingDays > 0) {
+            return {
+                type: 'valid',
+                days: remainingDays,
+                daysPassed,
+                deadline,
+                message:
+                    remainingDays === 1
+                        ? _t('1 day left to request a refund ') + `${deadlineText}`
+                        : `${remainingDays}` + _t(' days left to request a refund ') + `${deadlineText}`,
+            };
+        } else if (remainingDays === 0) {
+            return {
+                type: 'last_day',
+                days: 0,
+                daysPassed,
+                deadline,
+                message: _t(`Today is the last day to request a refund `) + `${deadlineText}`,
+            };
+        } else {
+            const expiredDays = Math.abs(remainingDays);
+            return {
+                type: 'expired',
+                days: expiredDays,
+                daysPassed,
+                deadline,
+                message:
+                    expiredDays === 1
+                        ? _t(`The order is 1 day past the refund deadline `) + `${deadlineText}` + _t(` - Refund not allowed`)
+                        : _t(`The order is `) + `${expiredDays}` + _t(' day ') + `${deadlineText}` + _t(' - Refund not allowed'),
+            };
+        }
+    }
+
+    /**
+     * Get the refund warning message for the order - ALWAYS show the time info
+     * @param {Object} order - Order object  
+     * @returns {string} Warning text
+     */
+    getOrderWarningText(order) {
+        const timeInfo = this.getRefundTimeInfo(order);
+
+        // No time limit
+        if (timeInfo.type === 'no_limit') {
+            return '';
+        }
+
+        return timeInfo.message;
+    }
+
+    /**
+     * Get the refund warning type for the order
+     * @param {Object} order - Order object  
+     * @returns {string} Warning type
+     */
+    getOrderWarningType(order) {
+        const timeInfo = this.getRefundTimeInfo(order);
+        return timeInfo.type;
+    }
+
+    get get_order_warning_text() {
+        return this.getOrderWarningText(this?.props?.order_limit_infor);
+    }
+    
+    get get_order_waring_type() {
+        return this.getOrderWarningType(this?.props?.order_limit_infor);
     }
 
     formatCurrency(amount) {

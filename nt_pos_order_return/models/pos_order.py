@@ -3,6 +3,7 @@ import logging
 
 _logger = logging.getLogger(__name__)
 
+
 class PosOrder(models.Model):
     _inherit = "pos.order"
 
@@ -27,22 +28,30 @@ class PosOrder(models.Model):
     )
     # Tổng tiền được giảm cho tổng đơn hàng từ cskm và ck trực tiếp trên pos cho cả đơn hàng
     global_discount_cash_amount_total = fields.Float(
-        string='Global discount cash amount total',
-        help='Total amount discount pos and discount percent'
+        string="Global discount cash amount total",
+        help="Total amount discount pos and discount percent",
     )
 
     def _update_global_discount(self, reward_line, reward):
         if reward_line or reward:
-            if reward.discount_mode == 'percent' or reward_line.get('pos_global_discount'): 
+            if reward.discount_mode == "percent" or reward_line.get(
+                "pos_global_discount"
+            ):
                 if reward.discount_max_amount > 0:
-                    self.global_discount_amount += abs(reward_line.get('price_subtotal_incl', 0))
-                    _logger.info(f'{self.global_discount_amount}')
+                    self.global_discount_amount += abs(
+                        reward_line.get("price_subtotal_incl", 0)
+                    )
+                    _logger.info(f"{self.global_discount_amount}")
                 else:
                     self.global_discount_percent = reward.discount
-                    self.global_discount_cash_amount_total += abs(reward_line.get('price_subtotal_incl', 0))
-                    _logger.info(f'{self.global_discount_cash_amount_total}')
-            elif reward.discount_mode == 'per_order':
-                self.global_discount_amount = abs(reward_line.get('price_subtotal_incl'))
+                    self.global_discount_cash_amount_total += abs(
+                        reward_line.get("price_subtotal_incl", 0)
+                    )
+                    _logger.info(f"{self.global_discount_cash_amount_total}")
+            elif reward.discount_mode == "per_order":
+                self.global_discount_amount = abs(
+                    reward_line.get("price_subtotal_incl")
+                )
 
     @api.model
     def search_system_paid_orders_full(self, domain=None, limit=30, offset=0):
@@ -75,6 +84,32 @@ class PosOrder(models.Model):
 
     def _get_order_base_data(self, order):
         """Lấy thông tin cơ bản của order"""
+
+        limit_day = int(
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_param(
+                "nt_pos_order_return_limit_days_return.limit_day_return_order_pos", 0
+            )
+        )
+        _logger.info(f"Limit day: {limit_day}")
+
+        can_refund = True
+        if limit_day > 0 and order.date_order:
+            today = fields.Date.today()
+            order_date = order.date_order.date()
+
+            # Tính số ngày từ ngày đặt hàng đến hôm nay
+            days_passed = (today - order_date).days
+            # Chỉ cho phép refund trong khoảng thời gian quy định
+            can_refund = days_passed <= limit_day
+
+            _logger.info(
+                f"Order {order.name}: order_date={order_date}, days_passed={days_passed}, can_refund={can_refund}"
+            )
+
+        _logger.info(f"can_refund: {can_refund}")
+
         return {
             "id": order.id,
             "name": order.name,
@@ -114,4 +149,11 @@ class PosOrder(models.Model):
             "to_invoice": order.to_invoice,
             "is_invoiced": order.is_invoiced,
             "access_token": order.access_token or "",
+            "can_refund": can_refund,
+            "limit_day": limit_day,
+            "refunded_order_id": (
+                [order.refunded_order_id.id, order.refunded_order_id.pos_reference]
+                if order.refunded_order_id
+                else None
+            ),
         }

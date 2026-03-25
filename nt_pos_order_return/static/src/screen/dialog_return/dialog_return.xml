@@ -15,6 +15,9 @@
                             <br/>
                             <strong>Date: </strong>
                             <t t-esc="this.getDate()"/>
+                            <br/>
+                            <strong>Cashier: </strong>
+                            <t t-esc="props.order.cashier"/>
                         </div>
                         <div class="col-md-6">
                             <strong>Customer: </strong>
@@ -25,6 +28,9 @@
                             <br/>
                             <strong>Status: </strong>
                             <t t-esc="getStatus(props.order)"/>
+                            <br/>
+                            <strong>Note: </strong>
+                            <t t-esc="get_order_warning_text"/>
                         </div>
                     </div>
                 </div>

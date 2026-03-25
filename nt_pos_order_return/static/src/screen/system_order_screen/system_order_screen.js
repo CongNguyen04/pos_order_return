@@ -95,8 +95,14 @@ export class SystemOrdersScreen extends Component {
                 const fullOrderData = this.pos.models["pos.order"].get(orderId);
 
                 if (fullOrderData) {
+                    const order_limit_infor = {
+                        'can_refund': order.can_refund,
+                        'limit_day': order.limit_day,
+                        'date_order': order.date_order,
+                        'refunded_order_id': order.refunded_order_id ? order?.refunded_order_id[0] : order.refunded_order_id
+                    }
                     this.state.selectedOrder = fullOrderData;
-                    this.showRefundOptions(fullOrderData);
+                    this.showRefundOptions(fullOrderData, order_limit_infor);
                 } else {
                     throw new Error("Order not found in cache");
                 }
@@ -112,10 +118,11 @@ export class SystemOrdersScreen extends Component {
         }
     }
 
-    showRefundOptions(order) {
+    showRefundOptions(order, order_limit_infor) {
         console.log('order show details', order);
         this.dialog.add(RefundOptionsDialog, {
             order: order,
+            order_limit_infor: order_limit_infor,
             onViewDetails: this.onViewOrderDetails.bind(this)
         });
     }
@@ -271,6 +278,24 @@ export class SystemOrdersScreen extends Component {
         } finally {
             this.state.loading = false;
         }
+    }
+    getDeadlineDate(order) {
+        if (!order.date_order || !order.limit_day) {
+            return null;
+        }
+        const orderDate = new Date(order.date_order);
+        orderDate.setHours(0, 0, 0, 0);
+        // hạn cuối = ngày đặt hàng + số ngày giới hạn
+        orderDate.setDate(orderDate.getDate() + order.limit_day);
+        return orderDate;
+    }
+    get_messages_note(order) {
+        const deadline = this.getDeadlineDate(order);
+        const deadlineText = deadline
+            ? _t('Deadline: ') + `${deadline.toLocaleDateString("vi-VN")}`
+            : '';
+
+        return deadlineText
     }
 }
 

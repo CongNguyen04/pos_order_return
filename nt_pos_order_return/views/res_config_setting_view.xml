@@ -10,6 +10,9 @@
                     <setting id="is_enabled_refund" string="Enable POS Refunds" help="If enabled, this POS enabled refund new in POS">
                         <field name="is_enabled_refund" />
                     </setting>
+                    <setting string="Maximum Return Period (Days)" help="Limit day return order in POS">
+                        <field name="limit_day_return"/>
+                    </setting>
                 </block>
             </xpath>
         </field>

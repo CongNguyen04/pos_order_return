@@ -22,6 +22,9 @@
                     <setting id="exchange_allow_equal_or_higher" string="Allow Exchange Only with Equal or Higher Priced Products" help="If enabled, this POS allows Exchange with Equal or Higher Price" invisible="not is_enabled_exchange">
                         <field name="exchange_allow_equal_or_higher" invisible='is_enabled_exchange == False'/>
                     </setting>
+                    <setting string="Non-Returnable Products" help="Non-Returnable Products return order in POS">
+                        <field name="blocked_product_return_order_in_pos" widget="many2many_tags" placeholder="Select product blocked return order in POS"/>
+                    </setting>
                 </block>
             </xpath>
         </field>

@@ -184,6 +184,10 @@ export class RefundOptionsDialog extends Component {
     }
 
     onCheckDisabledInput(line) {
+        const is_blocked_return_pos = line?.product_id?.is_blocked_return_pos
+        if (is_blocked_return_pos === true) {
+            return true
+        }
         if (line.qty <= 0 || this.getMaxRefundQty(line) == 0) {
             return true
         }
@@ -544,6 +548,10 @@ export class RefundOptionsDialog extends Component {
     }
 
     getTextBlockedProductCategory(line) {
+        const is_blocked_return_pos = line?.product_id?.is_blocked_return_pos
+        if (is_blocked_return_pos === true) {
+            return _t("The product is blocked and cannot be refunded.")
+        }
         return ""
     }
 

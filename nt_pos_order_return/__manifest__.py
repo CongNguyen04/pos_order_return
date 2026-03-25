@@ -19,11 +19,13 @@
     "version": "18.0.1.0.0",
     "depends": [
         "base",
+        "product",
         "pos_loyalty",
         "point_of_sale",
     ],
     "data": [
         "security/ir.model.access.csv",
+        "views/product_product_view.xml",
         "views/res_config_setting_view.xml",
         "views/pos_config_view.xml",
     ],

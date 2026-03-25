@@ -15,6 +15,13 @@ class ResCompany(models.Model):
     exchange_allow_equal_or_higher = fields.Boolean(
         string="Allow Exchange with Equal or Higher Price", index=True, default=True
     )
+    blocked_product_return_order_in_pos = fields.Many2many(
+        "product.product",
+        "company_blocked_product_pos_rel",
+        "company_id",
+        "product_id",
+        string="Non-Returnable Products",
+    )
 
     @api.model
     def _load_pos_data_fields(self, config_id):

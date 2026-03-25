@@ -35,6 +35,13 @@ class ResConfigSetting(models.TransientModel):
         string="Allow Exchange with Equal or Higher Price",
         index=True,
     )
+    blocked_product_return_order_in_pos = fields.Many2many(
+        "product.product",
+        related="company_id.blocked_product_return_order_in_pos",
+        readonly=False,
+        index=True,
+        string="Non-Returnable Products",
+    )
 
     @api.constrains("limit_day_return")
     def _check_limit_day_return(self):
@@ -54,6 +61,7 @@ class ResConfigSetting(models.TransientModel):
     def set_values(self):
         res = super().set_values()
         self.update_enabled_refund_pos()
+        self._update_product_blocked_status()
         return res
 
     def update_enabled_refund_pos(self):
@@ -69,6 +77,34 @@ class ResConfigSetting(models.TransientModel):
                     pos_config.write({"is_enabled_refund": False})
         except Exception as e:
             _logger.error(f"Error update pos debt {e}")
+
+    def _update_product_blocked_status(self):
+        """
+        Method xử lý logic nghiệp vụ:
+        Cập nhật trường is_blocked_return_pos của products dựa trên settings
+        """
+        try:
+            # Tìm tất cả products hiện đang bị block
+            all_products = self.env["product.product"].search(
+                [("is_blocked_return_pos", "=", True)]
+            )
+            all_products.write({"is_blocked_return_pos": False})
+            _logger.info(f"Reset {len(all_products)} products")
+
+            _logger.info(
+                f"ID Products Blocked {self.blocked_product_return_order_in_pos.ids} "
+            )
+            # Set blocked products thành True
+            if self.blocked_product_return_order_in_pos:
+                self.blocked_product_return_order_in_pos.write(
+                    {"is_blocked_return_pos": True}
+                )
+                _logger.info(
+                    f"Blocked {len(self.blocked_product_return_order_in_pos)} products"
+                )
+
+        except Exception as e:
+            _logger.error(f"Error updating product status: {e}")
 
     def search_pos_enabled_refund(self, state):
         try:

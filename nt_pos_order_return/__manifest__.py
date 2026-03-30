@@ -35,6 +35,7 @@
         "views/pos_notification_views.xml",
         "views/pos_order_view.xml",
         "views/res_users_views.xml",
+        "wizard/refund_reply_wizard.xml"
     ],
     "assets": {
         "point_of_sale._assets_pos": [

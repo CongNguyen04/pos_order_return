@@ -47,7 +47,7 @@
     },
     "demo": [],
     "images": [
-        "static/description/banner_module_base.png",
+        "static/description/banner.png",
     ],
     "license": "OPL-1",
     "application": False,

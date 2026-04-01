@@ -22,7 +22,7 @@
         <field name="model">pos.notification</field>
         <field name="arch" type="xml">
             <form string="Notification Details">
-                <header groups="nt_pos_order_return.group_pos_notification_manager">
+                <header groups="ct_pos_order_return.group_pos_notification_manager">
                     <button invisible="state == 'approved' or state == 'rejected'" name="action_send_reply" string="Approve Refund" type="object" class="oe_highlight" confirm="Are you sure you want to approve this refund request?"/>
                     <button invisible="state == 'approved' or state == 'rejected'" name="action_send_reply_not_v2" string="Reject Refund" type="object"/>
                     <field name="state" widget="statusbar" statusbar_visible="pending,approved,rejected"/>

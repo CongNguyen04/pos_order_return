@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <template id="template" xml:space='preserve'>
 
-    <t t-name="nt_pos_order_return.ActionpadWidget" t-inherit='point_of_sale.ActionpadWidget' t-inherit-mode='extension'>
+    <t t-name="ct_pos_order_return.ActionpadWidget" t-inherit='point_of_sale.ActionpadWidget' t-inherit-mode='extension'>
         <xpath expr="//button[@class='pay pay-order-button button btn btn-primary btn-lg py-3 d-flex align-items-center justify-content-center flex-fill']" position="replace">
             <button class="pay pay-order-button button btn btn-primary btn-lg py-3 d-flex align-items-center justify-content-center flex-fill" t-on-click="props.actionToTrigger" t-esc="props.actionName" t-att-disabled="props.disablePayment" />
         </xpath>

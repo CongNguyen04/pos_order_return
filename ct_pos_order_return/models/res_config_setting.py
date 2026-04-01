@@ -16,12 +16,12 @@ class ResConfigSetting(models.TransientModel):
     )
     limit_day_return = fields.Char(
         string="Maximum Return Period (Days)",
-        config_parameter="nt_pos_order_return_limit_days_return.limit_day_return_order_pos",
+        config_parameter="ct_pos_order_return_limit_days_return.limit_day_return_order_pos",
     )
     hide_list_order_pos_id = fields.Boolean(
-        string='Hide list order in pos',
-        related='company_id.hide_list_order_pos',
-        readonly=False
+        string="Hide list order in pos",
+        related="company_id.hide_list_order_pos",
+        readonly=False,
     )
     is_enabled_exchange = fields.Boolean(
         related="company_id.is_enabled_exchange",
@@ -43,12 +43,12 @@ class ResConfigSetting(models.TransientModel):
         string="Non-Returnable Products",
     )
     blocked_category_return_order_pos = fields.Many2many(
-        'product.category',
-        related='company_id.blocked_category_return_order_pos',
+        "product.category",
+        related="company_id.blocked_category_return_order_pos",
         readonly=False,
-        string='Non-Returnable Product CategoriesS',
-        help='Non-Returnable Product Categories',
-        index=True
+        string="Non-Returnable Product CategoriesS",
+        help="Non-Returnable Product Categories",
+        index=True,
     )
     require_refund_approval = fields.Boolean(
         related="company_id.require_refund_approval",
@@ -72,7 +72,6 @@ class ResConfigSetting(models.TransientModel):
             if value <= 0:
                 raise ValidationError(_("Number of days must be greater than 0."))
 
-
     def set_values(self):
         res = super().set_values()
         self.update_enabled_refund_pos()
@@ -80,7 +79,7 @@ class ResConfigSetting(models.TransientModel):
         self._update_category_blocked_status()
         self.update_enabled_approval_pos()
         return res
-    
+
     def update_enabled_approval_pos(self):
         try:
             _logger.info(f"update pos debt")
@@ -152,20 +151,26 @@ class ResConfigSetting(models.TransientModel):
 
     def _update_category_blocked_status(self):
         """
-            Method xử lý logic nghiệp vụ: 
-            Cập nhật trường is_blocked_return_pos của category dựa trên settings
+        Method xử lý logic nghiệp vụ:
+        Cập nhật trường is_blocked_return_pos của category dựa trên settings
         """
         try:
-            # Reset categories  
-            all_categories = self.env['product.category'].search([('is_blocked_return_pos', '=', True)])
-            all_categories.write({'is_blocked_return_pos': False})
+            # Reset categories
+            all_categories = self.env["product.category"].search(
+                [("is_blocked_return_pos", "=", True)]
+            )
+            all_categories.write({"is_blocked_return_pos": False})
             _logger.info(f"Reset {len(all_categories)} categories to ALLOW return")
-            
+
             # Set blocked categories
             if self.blocked_category_return_order_pos:
-                self.blocked_category_return_order_pos.write({'is_blocked_return_pos':True})
-                _logger.info(f"Blocked {len(self.blocked_category_return_order_pos)} categories {self.blocked_category_return_order_pos}")
-                
+                self.blocked_category_return_order_pos.write(
+                    {"is_blocked_return_pos": True}
+                )
+                _logger.info(
+                    f"Blocked {len(self.blocked_category_return_order_pos)} categories {self.blocked_category_return_order_pos}"
+                )
+
         except Exception as e:
             _logger.error(f"Error updating product status: {e}")
 

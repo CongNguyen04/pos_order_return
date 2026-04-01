@@ -35,14 +35,14 @@
         "views/pos_notification_views.xml",
         "views/pos_order_view.xml",
         "views/res_users_views.xml",
-        "wizard/refund_reply_wizard.xml"
+        "wizard/refund_reply_wizard.xml",
     ],
     "assets": {
         "point_of_sale._assets_pos": [
-            "nt_pos_order_return/static/src/**/*",
+            "ct_pos_order_return/static/src/**/*",
         ],
         "web.assets_backend": [
-            "nt_pos_order_return/static/src/backend/**/*",
+            "ct_pos_order_return/static/src/backend/**/*",
         ],
     },
     "demo": [],

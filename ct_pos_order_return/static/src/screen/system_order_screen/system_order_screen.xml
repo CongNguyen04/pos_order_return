@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates id="template" xml:space="preserve">
 
-    <t t-name="nt_pos_order_return.SystemOrdersScreen">
+    <t t-name="ct_pos_order_return.SystemOrdersScreen">
         <t t-set="_filteredOrderList" t-value="getFilteredOrderList()" />
         <div class="system-orders-screen screen h-100 bg-100">
             <div class="screen-full-width d-flex w-100 h-100">

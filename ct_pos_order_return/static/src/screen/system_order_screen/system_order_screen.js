@@ -14,7 +14,7 @@ import { parseUTCString } from "@point_of_sale/utils";
 const NBR_BY_PAGE = 30;
 
 export class SystemOrdersScreen extends Component {
-    static template = "nt_pos_order_return.SystemOrdersScreen";
+    static template = "ct_pos_order_return.SystemOrdersScreen";
     static components = {
         CenteredIcon,
         SearchBar,

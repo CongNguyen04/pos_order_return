@@ -9,7 +9,7 @@ import { parseUTCString } from "@point_of_sale/utils";
 import { formatDateTime } from "@web/core/l10n/dates";
 
 export class RefundOptionsDialog extends Component {
-    static template = "nt_pos_order_return.RefundOptionsDialog";
+    static template = "ct_pos_order_return.RefundOptionsDialog";
     static components = { Dialog };
     static props = {
         order: Object,

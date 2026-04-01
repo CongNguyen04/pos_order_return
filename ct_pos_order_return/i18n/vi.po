@@ -6,11 +6,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e-20251220\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-19 03:53+0000\n"
-"PO-Revision-Date: 2026-01-19 03:53+0000\n"
+"POT-Creation-Date: 2026-04-01 07:23+0000\n"
+"PO-Revision-Date: 2026-04-01 07:23+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -18,9 +17,123 @@ msgstr ""
 
 #. module: ct_pos_order_return
 #. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid " (deadline: "
+msgstr " (hạn chót: "
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid " - Refund not allowed"
+msgstr " - Không được phép hoàn tiền"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid " .At POS "
+msgstr " .trên POS "
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid " day "
+msgstr " ngày "
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid " days left to request a refund "
+msgstr " ngày còn lại để yêu cầu hoàn tiền "
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid "1 day left to request a refund "
+msgstr "Còn 1 ngày để yêu cầu hoàn tiền "
+
+#. module: ct_pos_order_return
+#. odoo-python
+#: code:addons/ct_pos_order_return/models/pos_config.py:0
+msgid ""
+"<p>Request to approve the reimbursement.</p><p>From: <b>%s</b></p><p>To: "
+"<b>%s</b></p><p>Please review and approve: <a href=\"%s\" "
+"target=\"_blank\">%s</a></p><p>View and approve reimbursement form ID "
+"<b>%s</b></p>"
+msgstr ""
+
+#. module: ct_pos_order_return
+#. odoo-python
+#: code:addons/ct_pos_order_return/models/pos_config.py:0
+msgid ""
+"<p>Request to approve the reimbursement.</p><p>From: <b>%s</b></p><p>To: "
+"<b>%s</b></p><p>Your return request has been rejected: <a href=\"%s\" "
+"target=\"_blank\">%s</a></p><p>Order ID: <b>%s</b></p><p>Order Ref: "
+"<b>%s</b></p><p>Receipt Number: <b>%s</b></p><p>POS: <b>%s</b></p><p>Note: "
+"<b>%s</b></p>"
+msgstr ""
+
+#. module: ct_pos_order_return
+#. odoo-python
+#: code:addons/ct_pos_order_return/models/pos_config.py:0
+msgid ""
+"<p>Request to approve the reimbursement.</p><p>From: <b>%s</b></p><p>To: "
+"<b>%s</b></p><p>Your return request has been successfully approved: <a "
+"href=\"%s\" target=\"_blank\">%s</a></p><p>Order ID: <b>%s</b></p><p>Order "
+"Ref: <b>%s</b></p><p>Receipt Number: <b>%s</b></p><p>POS: <b>%s</b></p>"
+msgstr ""
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid "A return request has been submitted by "
+msgstr "Một yêu cầu hoàn trả đã được gửi bởi "
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ct_pos_order_return
+#. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Actions"
 msgstr "Thao tác"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "Allow Exchange Only with Equal or Higher Priced Products"
+msgstr "Chỉ cho phép đổi sang sản phẩm mới có giá tương đương hoặc cao hơn"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_company__exchange_allow_equal_or_higher
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_config_settings__exchange_allow_equal_or_higher
+msgid "Allow Exchange with Equal or Higher Price"
+msgstr "Cho phép đổi hàng với giá tương đương hoặc cao hơn"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_loyalty_program__is_blocked_product_reward_limit
+msgid "Allow Limited Return of Gifted Products"
+msgstr "Cho phép trả sản phẩm được tặng có giới hạn"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -30,13 +143,71 @@ msgstr "Đã xảy ra lỗi trong quá trình xử lý hoàn tiền: "
 
 #. module: ct_pos_order_return
 #. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid "An error occurred while sending the return request"
+msgstr "Đã xảy ra lỗi khi gửi yêu cầu hoàn trả"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields.selection,name:ct_pos_order_return.selection__pos_notification__state__approved
+msgid "Approval"
+msgstr "Phê duyệt"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_refund_reply_wizard__note
+msgid "Approval Note / Reason"
+msgstr "Ghi chú phê duyệt / Lý do"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
+msgid "Approve Refund"
+msgstr "Phê duyệt hoàn tiền"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order__user_approve
+msgid "Approved By User"
+msgstr "Được phê duyệt bởi người dùng"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
+msgid "Are you sure you want to approve this refund request?"
+msgstr "Bạn có chắc chắn muốn phê duyệt yêu cầu hoàn tiền này không?"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ct_pos_order_return
+#. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Back"
-msgstr "Quay lại"
+msgstr "Thoát"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order_line__product_barcode
+msgid "Barcode"
+msgstr "Mã vạch"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_loyalty_program__is_blocked_return_in_pos
+#: model:ir.model.fields,help:ct_pos_order_return.field_loyalty_program__is_blocked_return_in_pos
+msgid "Blocked loyalty and discount return in POS"
+msgstr "Không cho phép hoàn trả điểm tích lũy và chiết khấu trên POS"
+
+#. module: ct_pos_order_return
+#: model:res.groups,comment:ct_pos_order_return.group_pos_notification_user
+msgid "Can view POS notifications"
+msgstr "Được phép xem thông báo POS"
+
+#. module: ct_pos_order_return
+#: model:res.groups,comment:ct_pos_order_return.group_pos_notification_manager
+msgid "Can view and approve POS notifications"
+msgstr "Được phép xem và phê duyệt thông báo POS"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_refund_reply_wizard_form
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -54,9 +225,35 @@ msgid "Cashier"
 msgstr "Thu ngân"
 
 #. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Cashier:"
+msgstr "Thu ngân: "
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order_line__discount_cash_amount_on_cheapest_product
+msgid "Cheapest Product Discount"
+msgstr "Giảm giá sản phẩm rẻ nhất"
+
+#. module: ct_pos_order_return
+#: model:ir.model,name:ct_pos_order_return.model_res_company
+msgid "Companies"
+msgstr "Công ty"
+
+#. module: ct_pos_order_return
 #: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
 msgid "Config Return Order in POS"
 msgstr "Cấu hình đơn hàng trả lại trong POS"
+
+#. module: ct_pos_order_return
+#: model:ir.model,name:ct_pos_order_return.model_res_config_settings
+msgid "Config Settings"
+msgstr "Cài đặt cấu hình"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_refund_reply_wizard_form
+msgid "Confirm"
+msgstr "Xác nhận"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -74,7 +271,28 @@ msgstr "Không thể tải đơn hàng từ hệ thống."
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.js:0
 msgid "Could not load order details."
-msgstr "Không thể tải chi tiết đơn hàng"
+msgstr "Không thể tải chi tiết đơn hàng."
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__create_uid
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_refund_reply_wizard__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_refund_reply_wizard__create_date
+msgid "Created on"
+msgstr "Được tạo trên"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_search
+msgid "Creation Date"
+msgstr "Ngày tạo"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order_line__discount_custom
+msgid "Custom Discount (%)"
+msgstr ""
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -93,6 +311,8 @@ msgstr "Khách hàng: "
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.js:0
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.xml:0
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__create_date
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_list
 msgid "Date"
 msgstr "Ngày"
 
@@ -101,6 +321,12 @@ msgstr "Ngày"
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "Date: "
 msgstr "Ngày: "
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.js:0
+msgid "Deadline: "
+msgstr "Hạn chót: "
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -117,6 +343,7 @@ msgstr "Chi tiết"
 #. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
 msgid "Discount"
 msgstr "Chiết khấu"
 
@@ -131,24 +358,45 @@ msgid "Discount Products"
 msgstr "Sản phẩm được giảm giá"
 
 #. module: ct_pos_order_return
-#. odoo-python
-#: code:addons/ct_pos_order_return/models/pos_config.py:0
-#: code:addons/ct_pos_order_return/models/res_company.py:0
-#: code:addons/ct_pos_order_return/models/res_config_setting.py:0
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order_line__discount_cash_amount_on_cheapest_product
+msgid "Discount amount for the cheapest product"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order_line__discount_amount_on_specific_product
+msgid "Discount amount for the specific percent product"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order_line__discount_custom
+msgid "Discount percentage applied to the line."
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__display_name
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_refund_reply_wizard__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_config__is_enabled_refund
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_company__is_enabled_refund
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_config_settings__is_enabled_refund
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.pos_config_form_view_inherit_point_of_sale
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
 msgid "Enable POS Refunds"
 msgstr "Cho phép hoàn tiền trên POS"
 
 #. module: ct_pos_order_return
 #: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
-#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.pos_config_form_view_inherit_point_of_sale
-msgid "Enable POS Refunds"
-msgstr "Cho phép hoàn tiền trên POS"
+msgid "Enable Product Exchange"
+msgstr "Cho phép đổi hàng"
 
 #. module: ct_pos_order_return
-#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.pos_config_form_view_inherit_point_of_sale
-#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
-msgid "If enabled, this POS enabled refund new in POS"
-msgstr "Nếu bật, POS sẽ cho phép tạo hoàn tiền mới ngay trong POS"
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_company__is_enabled_exchange
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_config_settings__is_enabled_exchange
+msgid "Enable product exchange feature in POS"
+msgstr "Kích hoạt tính năng đổi sản phảm trong POS"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -159,9 +407,261 @@ msgstr "Lỗi"
 #. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid "Error send messages to discuss"
+msgstr "Lỗi khi gửi tin nhắn vào thảo luận"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Exchange"
+msgstr "Đổi hàng"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order_line__discount_cash_amount_on_specific_product
+msgid "Fixed amount discount for specific product per order"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__message_follower_ids
+msgid "Followers"
+msgstr "Người theo dõi"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Người theo dõi (Đối tác)"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_notification__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order_line__is_blocked_reward
+msgid "Free reward products cannot be returned"
+msgstr "Sản phẩm được tặng kèm không thể bị hoàn trả"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__sender_employees_id
+msgid "From Cashier"
+msgstr "Từ thu ngân"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__sender_user_id
+msgid "From User"
+msgstr "Từ người dùng"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order_line__is_global_discount
+msgid "Global Discount"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order__global_discount_percent
+msgid "Global Discount (%)"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order__global_discount_amount
+msgid "Global Discount Amount"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order__global_discount_amount
+msgid "Global discount amount applied to entire order"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order__global_discount_cash_amount_total
+msgid "Global discount cash amount total"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order__global_discount_percent
+msgid "Global discount percentage applied to entire order"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_search
+msgid "Group By"
+msgstr "Nhóm theo"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__has_message
+msgid "Has Message"
+msgstr "Có tin nhắn"
+
+#. module: ct_pos_order_return
+#: model:res.groups,comment:ct_pos_order_return.group_pos_notification_supper_manager
+msgid "Has full access to manage POS notifications"
+msgstr "Có toàn quyền quản lý thông báo POS"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_company__hide_list_order_pos
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_config_settings__hide_list_order_pos_id
+msgid "Hide list order in pos"
+msgstr "Ẩn danh sách đơn hàng trong POS"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid ""
+"Hide the order list in POS. Users must search orders by reference or other "
+"criteria instead of browsing the list."
+msgstr ""
+"Ẩn danh sách đơn hàng trong POS. Người dùng phải tìm kiếm đơn hàng theo mã tham chiếu hoặc các"
+"tiêu chí khác thay vì duyệt danh sách."
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__id
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_refund_reply_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__activity_exception_icon
+msgid "Icon"
+msgstr "Biểu tượng"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_notification__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Biểu tượng để chỉ ra một hoạt động ngoại lệ."
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_notification__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Nếu được chọn, các tin nhắn mới cần bạn chú ý."
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_notification__message_has_error
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_notification__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Khi bật tùy chọn này, một số tin nhắn sẽ có lỗi gửi."
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_config__require_refund_approval
+#: model:ir.model.fields,help:ct_pos_order_return.field_res_company__require_refund_approval
+#: model:ir.model.fields,help:ct_pos_order_return.field_res_config_settings__require_refund_approval
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.pos_config_form_view_inherit_point_of_sale
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "If enabled, refund orders require approval from another user"
+msgstr "Khi bật tùy chọn này, đơn hoàn trả phải được người dùng khác phê duyệt"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "If enabled, this POS allows Exchange with Equal or Higher Price"
+msgstr "Khi bật tinh năng này, POS chỉ cho phép đổi hàng với sản phẩm có giá tương đương hoặc cao hơn"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "If enabled, this POS allows product exchanges."
+msgstr "Khi bật tính năng này, POS cho phép thực hiện đổi hàng."
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.pos_config_form_view_inherit_point_of_sale
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "If enabled, this POS enabled refund new in POS"
+msgstr "Nếu bật, POS sẽ cho phép tạo hoàn tiền mới ngay trong POS"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_users_form_inherit
+msgid "If left empty, the user can see all POS locations"
+msgstr "Nếu để trống, người dùng có thể xem tất cả các điểm bán POS"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order_line__product_barcode
+msgid "International Article Number used for product identification."
+msgstr "Mã số bài viết quốc tế được dùng để nhận diện sản phẩm."
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.js:0
 msgid "Invoiced"
 msgstr "Đã xuất hóa đơn"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__message_is_follower
+msgid "Is Follower"
+msgstr "Là người theo dõi"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order_line__is_global_discount
+msgid "Is Global Discount applied to the line."
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_search
+msgid "Last 30 Days"
+msgstr "30 ngày gần nhất"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_search
+msgid "Last 7 Days"
+msgstr "7 ngày gần nhất"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__write_uid
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_refund_reply_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__write_date
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_refund_reply_wizard__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối trên"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "Limit day return order in POS"
+msgstr "Giới hạn ngày trả lại đơn hàng trong điểm bán hàng"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "Load Orders Only on Search"
+msgstr "Chỉ tải đơn hàng khi thực hiện tìm kiếm"
+
+#. module: ct_pos_order_return
+#: model:ir.model,name:ct_pos_order_return.model_loyalty_program
+msgid "Loyalty Program"
+msgstr "Chương trình khách hàng thân thiết"
+
+#. module: ct_pos_order_return
+#: model:ir.module.category,description:ct_pos_order_return.module_category_pos_notification
+msgid "Manage permissions for POS refund notifications"
+msgstr "Quản lý quyền cho thông báo hoàn tiền trên POS"
+
+#. module: ct_pos_order_return
+#: model:res.groups,name:ct_pos_order_return.group_pos_notification_supper_manager
+msgid "Manager"
+msgstr "Quản lý"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_config_settings__limit_day_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "Maximum Return Period (Days)"
+msgstr "Giới hạn ngày trả lại"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__message
+msgid "Message"
+msgstr "Tin nhắn"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__message_has_error
+msgid "Message Delivery error"
+msgstr "Lỗi gửi tin nhắn"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__message_ids
+msgid "Messages"
+msgstr "Tin nhắn"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -169,6 +669,21 @@ msgstr "Đã xuất hóa đơn"
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.js:0
 msgid "New"
 msgstr "Mới"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -183,10 +698,50 @@ msgid "No discount product found"
 msgstr "Không tìm thấy sản phẩm giảm giá."
 
 #. module: ct_pos_order_return
+#: model_terms:ir.actions.act_window,help:ct_pos_order_return.action_pos_notification
+msgid "No notifications yet!"
+msgstr "Không có thông báo!"
+
+#. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
 msgid "No refundable items available."
 msgstr "Không có sản phẩm nào có thể hoàn tiền."
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_product_category__is_blocked_return_pos
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_company__blocked_category_return_order_pos
+#: model:ir.model.fields,help:ct_pos_order_return.field_product_category__is_blocked_return_pos
+#: model:ir.model.fields,help:ct_pos_order_return.field_res_config_settings__blocked_category_return_order_pos
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "Non-Returnable Product Categories"
+msgstr "Danh mục sản phẩm không áp dụng hoàn trả"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "Non-Returnable Product Categories return order in POS"
+msgstr "Danh mục sản phẩm không áp dụng hoàn trả trên POS"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_config_settings__blocked_category_return_order_pos
+msgid "Non-Returnable Product CategoriesS"
+msgstr "Danh mục sản phẩm không áp dụng hoàn trả"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_product_product__is_blocked_return_pos
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_product_template__is_blocked_return_pos
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_company__blocked_product_return_order_in_pos
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_config_settings__blocked_product_return_order_in_pos
+#: model:ir.model.fields,help:ct_pos_order_return.field_product_product__is_blocked_return_pos
+#: model:ir.model.fields,help:ct_pos_order_return.field_product_template__is_blocked_return_pos
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "Non-Returnable Products"
+msgstr "Sản phẩm không được phép hoàn trả"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "Non-Returnable Products return order in POS"
+msgstr "Sản phẩm không áp dụng hoàn trả trên POS"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -196,16 +751,123 @@ msgstr "Ghi chú"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Note:"
+msgstr "Ghi chú:"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order_line__notification_id
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_refund_reply_wizard__notification_id
+msgid "Notification"
+msgstr "Thông báo"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
+msgid "Notification Details"
+msgstr "Chi tiết thông báo"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.actions.act_window,help:ct_pos_order_return.action_pos_notification
+msgid "Notifications will be automatically updated when new requests arrive."
+msgstr "Thông báo sẽ được tự động cập nhật khi có yêu cầu mới đến."
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Số lượng thao tác"
+
+#. module: ct_pos_order_return
+#. odoo-python
+#: code:addons/ct_pos_order_return/models/res_config_setting.py:0
+msgid "Number of days must be an integer."
+msgstr "Số ngày phải là một số nguyên."
+
+#. module: ct_pos_order_return
+#. odoo-python
+#: code:addons/ct_pos_order_return/models/res_config_setting.py:0
+msgid "Number of days must be greater than 0."
+msgstr "Số ngày phải lớn hơn 0."
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__message_has_error_counter
+msgid "Number of errors"
+msgstr "Số lượng lỗi"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_notification__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Số lượng tin nhắn cần xử lý"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_notification__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Số lượng tin nhắn bị lỗi gửi""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__order_line_ids
+msgid "Order Lines"
+msgstr "Các dòng sản phẩm trong đơn"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.js:0
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Order Number"
 msgstr "Sô đơn hàng"
 
 #. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order__is_blocked_discount_loyalty
+msgid "Order returns are blocked by loyalty promotion rules"
+msgstr "Không thể hoàn trả đơn hàng do quy định chương trình tích điểm"
+
+#. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Order: "
-msgstr "Đơn hàng: "
+msgid "Order:"
+msgstr "Đơn hàng"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__pos_config_id
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_search
+msgid "POS"
+msgstr "POS"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order__pos_global_discount_percent
+msgid "POS Global Discount Percent"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order__pos_global_discount_percent
+msgid "POS Global discount percent applied to entire order"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.module.category,name:ct_pos_order_return.module_category_pos_notification
+msgid "POS Notification Refund"
+msgstr "Thông báo hoàn tiền trên POS"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__order_id
+msgid "POS Order"
+msgstr "Đơn hàng POS"
+
+#. module: ct_pos_order_return
+#: model:ir.actions.act_window,name:ct_pos_order_return.action_pos_notification
+#: model:ir.ui.menu,name:ct_pos_order_return.menu_pos_notifications
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_list
+msgid "POS Return Approvals"
+msgstr "Phê duyệt trả hàng trên POS"
+
+#. module: ct_pos_order_return
+#: model:ir.model,name:ct_pos_order_return.model_pos_notification
+msgid "POS Return Notification"
+msgstr "Thông báo trả hàng trên POS"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__session_id
+msgid "POS Session"
+msgstr "Phiên POS"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -216,10 +878,48 @@ msgstr "Đã thanh toán"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/js/product_screen/product_screen.xml:0
+msgid "Payment"
+msgstr "Thanh toán"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields.selection,name:ct_pos_order_return.selection__pos_notification__state__pending
+msgid "Pending Approval"
+msgstr "Chờ phê duyệt"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Pending Approval..."
+msgstr "Chờ phê duyệt..."
+
+#. module: ct_pos_order_return
+#. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.js:0
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.xml:0
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_users__pos_config_ids
 msgid "Point of Sale"
 msgstr "Điểm bán hàng"
+
+#. module: ct_pos_order_return
+#: model:ir.model,name:ct_pos_order_return.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Cấu hình POS"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
+msgid "Point of Sale Information"
+msgstr "Thông tin điểm bán hàng"
+
+#. module: ct_pos_order_return
+#: model:ir.model,name:ct_pos_order_return.model_pos_order_line
+msgid "Point of Sale Order Lines"
+msgstr "Chi tiết đơn hàng POS"
+
+#. module: ct_pos_order_return
+#: model:ir.model,name:ct_pos_order_return.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Đơn hàng POS"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -227,6 +927,21 @@ msgstr "Điểm bán hàng"
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.js:0
 msgid "Posted"
 msgstr "Đã ghi sổ"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_loyalty_program__is_blocked_product_reward
+msgid "Prevent Return of Gifted Products"
+msgstr "Không cho phép hoàn trả sản phẩm được tặng"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_loyalty_program__is_blocked_order_return_in_pos
+msgid "Prevent Return of Orders with Promotions"
+msgstr "Không cho phép hoàn trả đơn hàng áp dụng khuyến mãi"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_loyalty_program__is_blocked_product_return_in_pos
+msgid "Prevent Return of Promoted Lines"
+msgstr "Không cho phép hoàn trả dòng sản phẩm có khuyến mãi"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -240,16 +955,60 @@ msgid "Price Unit (Not Tax)"
 msgstr "Đơn giá"
 
 #. module: ct_pos_order_return
-#. odoo-javascript
-#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Product"
-msgstr "Sản phẩm"
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order_line__price_unit_not_tax
+msgid "Price unit without tax, used for displaying in POS order lines."
+msgstr "Đơn giá chưa bao gồm thuế, được dùng để hiển thị trên dòng đơn hàng POS."
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__state
+msgid "Processing Status"
+msgstr "Trạng thái xử lý"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+#: model:ir.model,name:ct_pos_order_return.model_product_template
+msgid "Product"
+msgstr "Sản phẩm"
+
+#. module: ct_pos_order_return
+#: model:ir.model,name:ct_pos_order_return.model_product_category
+msgid "Product Category"
+msgstr "Danh mục sản phẩm"
+
+#. module: ct_pos_order_return
+#: model:ir.model,name:ct_pos_order_return.model_product_product
+msgid "Product Variant"
+msgstr "Biến thể sản phẩm"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order_line__discount_product_id
+msgid "Product that receives the discount from reward program"
+msgstr "Sản phẩm nhận chiết khấu từ chương trình khuyến mãi"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order_line__discount_product_ids
+msgid "Products that receive discounts from reward program"
+msgstr "Các sản phẩm nhận chiết khấu từ chương trình khuyến mãi"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
 msgid "Quantity"
 msgstr "Số lượng"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/app/model/pos_order_line.js:0
+msgid "Quantity not allowed"
+msgstr "Số lượng không được phép"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Reason:"
+msgstr "Lý do: "
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -261,15 +1020,37 @@ msgstr "Số biên lai"
 #. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Receipt: "
+msgid "Receipt:"
 msgstr "Biên lai: "
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__recipient_id
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
+msgid "Recipients"
+msgstr "Người nhận"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/js/control_buttons/control_buttons.xml:0
+#: code:addons/ct_pos_order_return/static/src/js/ticket_screen/ticket_screen.xml:0
 #: code:addons/ct_pos_order_return/static/src/screen/controll_button/control_button.xml:0
 msgid "Refund"
 msgstr "Hoàn tiền"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_refund_reply_wizard_form
+msgid "Refund Approval"
+msgstr "Phê duyệt hoàn tiền"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order__refund_approved
+msgid "Refund Approved"
+msgstr "Phê duyệt hoàn tiền"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order__refund_cancel
+msgid "Refund Cancel"
+msgstr "Hủy hoàn tiền"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -281,19 +1062,111 @@ msgstr "Lỗi hoàn tiền"
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
 msgid "Refund Order"
-msgstr "Đơn hoàn trả"
+msgstr "Đơn hàng hoàn trả"
+
+#. module: ct_pos_order_return
+#: model:ir.model,name:ct_pos_order_return.model_refund_reply_wizard
+msgid "Refund Reply Wizard"
+msgstr "Trình phản hồi yêu cầu hoàn tiền"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order__refund_send
+msgid "Refund Sent"
+msgstr "Gửi yêu cầu hoàn tiền"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Refundable: "
-msgstr "Có thể hoàn tiền: "
+msgid "Refundable:"
+msgstr "Có thể hoàn tiền"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid "Refunded order"
+msgstr "Đơn hàng đã hoàn tiền"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Refunded:"
+msgid "Refunded: "
 msgstr "Đã hoàn tiền: "
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
+msgid "Reject Refund"
+msgstr "Từ chối hoàn tiền"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields.selection,name:ct_pos_order_return.selection__pos_notification__state__rejected
+msgid "Rejected"
+msgstr "Từ chối"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order__user_reject
+msgid "Rejected By User"
+msgstr "Từ chối bởi người dùng"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__reject_reason
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order__reject_reason
+msgid "Rejection Reason"
+msgstr "Lý do từ chối"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
+msgid "Related Products"
+msgstr "Sản phẩm liên quan"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "Require Manager Approval for Refunds"
+msgstr "Yêu cầu quản lý phê duyệt hoàn tiền"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_config__require_refund_approval
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_company__require_refund_approval
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_res_config_settings__require_refund_approval
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.pos_config_form_view_inherit_point_of_sale
+msgid "Require Refund Approval"
+msgstr "Yêu cầu phê duyệt hoàn tiền"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__activity_user_id
+msgid "Responsible User"
+msgstr "Người phụ trách"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.xml:0
+msgid "Return Date"
+msgstr "Ngày trả hàng"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid "Return request has been sent successfully!"
+msgstr "Yêu cầu trả hàng đã được gửi thành công!"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order_line__is_blocked_discount_loyalty
+msgid "Returns blocked for loyalty discounts"
+msgstr "Chiết khấu tích điểm không áp dụng hoàn trả"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order_line__is_blocked_reward_limit
+msgid "Reward products can be returned with limits"
+msgstr "Sản phẩm có thể hoàn trả trong phạm vi giới hạn"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_search
+msgid "Search Notifications"
+msgstr "Tìm kiếm thông báo"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -308,10 +1181,41 @@ msgid "Select All"
 msgstr "Chọn tất cả"
 
 #. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "Select category blocked return in POS"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.res_config_settings_view_form_inherit_
+msgid "Select product blocked return order in POS"
+msgstr "Chọn danh mục sản phẩm không được hoàn trả tại POS"
+
+#. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Selected: "
 msgstr "Đã chọn: "
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Send Refund Request"
+msgstr "Gửi yêu cầu hoàn tiền"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
+msgid "Send to..."
+msgstr "Gửi đến..."
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_search
+msgid "Sender"
+msgstr "Người gửi"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
+msgid "Sender Information"
+msgstr "Thông tin người gửi"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -320,22 +1224,134 @@ msgid "Showing"
 msgstr "Đang hiển thị"
 
 #. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order_line__discount_cash_amount_on_specific_product
+msgid "Specific Amount Discount"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order_line__discount_amount_on_specific_product
+msgid "Specific Percent Product Discount"
+msgstr ""
+
+#. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "Status"
 msgstr "Trạng thái"
 
 #. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_notification__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Status: "
+msgid "Status:"
 msgstr "Trạng thái: "
 
 #. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
 msgid "Subtotal"
 msgstr "Tạm tính"
+
+#. module: ct_pos_order_return
+#: model:res.groups,name:ct_pos_order_return.group_pos_notification_manager
+msgid "Supervisor"
+msgstr "Người giám sát"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/controll_button/contronl_button.js:0
+msgid ""
+"The discount product seems misconfigured. Make sure it is flagged as 'Can be"
+" Sold' and 'Available in Point of Sale'."
+msgstr ""
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/app/model/pos_order_line.js:0
+msgid "The maximum returnable quantity is "
+msgstr "Số lượng tối đa có thể hoàn trả là "
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid "The order is "
+msgstr "Đơn hàng đã "
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid "The order is 1 day past the refund deadline "
+msgstr "Đơn hàng đã quá hạn hoàn tiền 1 ngày "
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid "The product belongs to a restricted category and cannot be refunded."
+msgstr "Sản phẩm thuộc danh mục bị hạn chế và không thể hoàn trả"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid "The product is blocked and cannot be refunded."
+msgstr "Sản phẩm này đã bị chặn và không thể hoàn tiền."
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order__refund_approved
+msgid "The refund request has been approved."
+msgstr "Yêu cầu hoàn tiền đã được phê duyệt"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order__refund_cancel
+msgid "The refund request has been canceled."
+msgstr "Yêu cầu hoàn tiền đã bị hủy"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order__refund_send
+msgid "The refund request has been sent."
+msgstr "Yêu cầu hoàn tiền đã được gửi"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_order_line__pos_global_discount
+msgid ""
+"This is a discount line applied directly on the POS for the entire order"
+msgstr ""
+
+#. module: ct_pos_order_return
+#: model_terms:ir.actions.act_window,help:ct_pos_order_return.action_pos_notification
+msgid "This is where you receive return approval requests from POS cashiers."
+msgstr "Đây là nơi bạn nhận các yêu cầu phê duyệt trả hàng từ thu ngân POS."
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__name
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_list
+msgid "Title"
+msgstr "Tiêu đề"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_search
+msgid "Title / Message"
+msgstr "Tiêu đề / Tin nhắn"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_search
+msgid "Today"
+msgstr "Hôm nay"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.js:0
+msgid "Today is the last day to request a refund "
+msgstr "Hôm nay là ngày cuối cùng để yêu cầu hoàn tiền "
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -346,20 +1362,37 @@ msgstr "Tổng"
 #. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Total Refund Amount: "
+msgid "Total Refund Amount:"
 msgstr "Tổng số tiền hoàn: "
 
 #. module: ct_pos_order_return
-#. odoo-javascript
-#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
-msgid "Total: "
-msgstr "Tổng: "
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_order__global_discount_cash_amount_total
+msgid "Total amount discount pos and discount percent"
+msgstr ""
 
 #. module: ct_pos_order_return
 #. odoo-javascript
 #: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Total:"
+msgstr "Tổng: "
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_notification__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Loại hoạt động ngoại lệ của bản ghi."
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
 msgid "Unit Price"
 msgstr "Đơn giá"
+
+#. module: ct_pos_order_return
+#: model:ir.model,name:ct_pos_order_return.model_res_users
+#: model:res.groups,name:ct_pos_order_return.group_pos_notification_user
+msgid "User"
+msgstr "Người dùng"
 
 #. module: ct_pos_order_return
 #. odoo-javascript
@@ -367,6 +1400,50 @@ msgstr "Đơn giá"
 #: code:addons/ct_pos_order_return/static/src/screen/system_order_screen/system_order_screen.xml:0
 msgid "View Details"
 msgstr "Xem thông tin chi tiết"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,field_description:ct_pos_order_return.field_pos_notification__website_message_ids
+msgid "Website Messages"
+msgstr "Tin nhắn trên website"
+
+#. module: ct_pos_order_return
+#: model:ir.model.fields,help:ct_pos_order_return.field_pos_notification__website_message_ids
+msgid "Website communication history"
+msgstr "Lịch sử trao đổi trên website"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_search
+msgid "With Order"
+msgstr "kèm theo đơn hàng"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Your return request has been approved"
+msgstr "Yêu cầu hoàn trả của bạn đã được phê duyệt"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/screen/dialog_return/dialog_return.xml:0
+msgid "Your return request has been rejected"
+msgstr "Yêu cầu hoàn trả của bạn đã bị từ chối"
+
+#. module: ct_pos_order_return
+#: model_terms:ir.ui.view,arch_db:ct_pos_order_return.view_pos_notification_form
+msgid "e.g. Refund Request"
+msgstr "VD: Yêu cầu hoàn tiền"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/js/payment_screen/payment_screen.xml:0
+msgid "eWallet"
+msgstr "ví điện tử"
+
+#. module: ct_pos_order_return
+#. odoo-javascript
+#: code:addons/ct_pos_order_return/static/src/js/payment_screen/payment_screen.xml:0
+msgid "eWallet Refund"
+msgstr "hoàn tiền qua ví điện tử"
 
 #. module: ct_pos_order_return
 #. odoo-javascript

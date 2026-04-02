@@ -53,6 +53,6 @@
     "application": False,
     "installable": True,
     "auto_install": False,
-    "price": 150.000,
+    "price": 150,
     "currency": "USD",
 }

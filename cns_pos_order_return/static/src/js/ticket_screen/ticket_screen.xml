@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <template id="template" xml:space='preserve'>
 
-    <t t-name="cn_pos_order_return.TicketScreen" t-inherit='point_of_sale.TicketScreen' t-inherit-mode='extension'>
+    <t t-name="cns_pos_order_return.TicketScreen" t-inherit='point_of_sale.TicketScreen' t-inherit-mode='extension'>
         <xpath expr="//ActionpadWidget" position="replace">
             <ActionpadWidget partner="getSelectedOrder()?.get_partner()" actionName.translate="Refund" actionToTrigger.bind="onDoRefund" disablePayment="is_disbaled_refund" />
         </xpath>

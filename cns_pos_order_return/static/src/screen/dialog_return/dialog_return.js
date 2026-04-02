@@ -9,7 +9,7 @@ import { parseUTCString } from "@point_of_sale/utils";
 import { formatDateTime } from "@web/core/l10n/dates";
 
 export class RefundOptionsDialog extends Component {
-    static template = "cn_pos_order_return.RefundOptionsDialog";
+    static template = "cns_pos_order_return.RefundOptionsDialog";
     static components = { Dialog };
     static props = {
         order: Object,
@@ -890,9 +890,9 @@ export class RefundOptionsDialog extends Component {
                     order_id: result.order_id,
                 }
             );
-            if(res.success){
+            if (res.success) {
                 console.log("send messages to discuss successfully");
-                
+
             }
         } catch (error) {
             console.error(`Error send messages to discuss ${error}`);

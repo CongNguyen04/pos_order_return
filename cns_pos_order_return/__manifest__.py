@@ -39,10 +39,10 @@
     ],
     "assets": {
         "point_of_sale._assets_pos": [
-            "cn_pos_order_return/static/src/**/*",
+            "cns_pos_order_return/static/src/**/*",
         ],
         "web.assets_backend": [
-            "cn_pos_order_return/static/src/backend/**/*",
+            "cns_pos_order_return/static/src/backend/**/*",
         ],
     },
     "demo": [],

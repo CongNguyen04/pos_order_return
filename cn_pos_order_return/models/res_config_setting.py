@@ -16,7 +16,7 @@ class ResConfigSetting(models.TransientModel):
     )
     limit_day_return = fields.Char(
         string="Maximum Return Period (Days)",
-        config_parameter="ct_pos_order_return_limit_days_return.limit_day_return_order_pos",
+        config_parameter="cn_pos_order_return_limit_days_return.limit_day_return_order_pos",
     )
     hide_list_order_pos_id = fields.Boolean(
         string="Hide list order in pos",

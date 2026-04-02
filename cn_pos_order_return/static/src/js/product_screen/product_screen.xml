@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <template id="template" xml:space='preserve'>
 
-    <t t-name="ct_pos_order_return_exchange_enhancement.ProductScreen" t-inherit='point_of_sale.ProductScreen' t-inherit-mode='extension'>
+    <t t-name="cn_pos_order_return_exchange_enhancement.ProductScreen" t-inherit='point_of_sale.ProductScreen' t-inherit-mode='extension'>
         <xpath expr="//ActionpadWidget" position="replace">
             <ActionpadWidget partner="currentOrder?.get_partner()" onClickMore.bind="displayAllControlPopup" actionName.translate="Payment" actionToTrigger="() => pos.pay()" showActionButton="!currentOrder?.is_empty()" disablePayment="!canPayExchange.value" />
         </xpath>

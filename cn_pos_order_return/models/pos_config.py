@@ -102,10 +102,10 @@ class PosConfig(models.Model):
             [("pos_config_ids", "in", self.id)]
         )
         user_supper_manager = self.env.ref(
-            "ct_pos_order_return.group_pos_notification_supper_manager"
+            "cn_pos_order_return.group_pos_notification_supper_manager"
         ).users
         user_manager = self.env.ref(
-            "ct_pos_order_return.group_pos_notification_manager"
+            "cn_pos_order_return.group_pos_notification_manager"
         ).users
 
         if user_base_and_manager_pos or user_supper_manager or user_manager:
@@ -139,7 +139,7 @@ class PosConfig(models.Model):
                 list_user_ids_fillter.remove(sender_user.id)
             scheme = request.httprequest.scheme
             host = request.httprequest.host
-            action_id = self.env.ref("ct_pos_order_return.action_pos_notification").id
+            action_id = self.env.ref("cn_pos_order_return.action_pos_notification").id
             web_base_url = None
             if not scheme or not host:
                 web_base_url = (

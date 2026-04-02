@@ -227,7 +227,7 @@ class PosOrder(models.Model):
             self.env["ir.config_parameter"]
             .sudo()
             .get_param(
-                "ct_pos_order_return_limit_days_return.limit_day_return_order_pos", 0
+                "cn_pos_order_return_limit_days_return.limit_day_return_order_pos", 0
             )
         )
         _logger.info(f"Limit day: {limit_day}")

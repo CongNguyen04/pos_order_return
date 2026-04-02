@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates>
-    <t t-name="ct_pos_order_return.RefundOptionsDialog">
+    <t t-name="cn_pos_order_return.RefundOptionsDialog">
         <Dialog size="'lg'" title="title_dialog + ' - ' + props.order.name">
             <div class="refund-options-dialog position-relative">
                 <!-- Order Info Header -->

@@ -39,10 +39,10 @@
     ],
     "assets": {
         "point_of_sale._assets_pos": [
-            "ct_pos_order_return/static/src/**/*",
+            "cn_pos_order_return/static/src/**/*",
         ],
         "web.assets_backend": [
-            "ct_pos_order_return/static/src/backend/**/*",
+            "cn_pos_order_return/static/src/backend/**/*",
         ],
     },
     "demo": [],
@@ -53,6 +53,6 @@
     "application": False,
     "installable": True,
     "auto_install": False,
-    "price": 35.0,
+    "price": 150.000,
     "currency": "USD",
 }

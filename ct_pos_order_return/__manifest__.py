@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
-    "name": "All-in-One POS Return Management & Policy Enforcement",
-    "summary": "A comprehensive all-in-one return management solution for Odoo Point of Sale, enabling controlled, policy-driven returns, exchanges, and approvals with optimized performance and enhanced user experience",
+    "name": "All-in-One POS Order Return & Refund Order Management with Policy Enforcement",
+    "summary": "A powerful all-in-one return order and refund order management solution for Odoo Point of Sale, enabling policy-driven returns, partial/full refunds, exchanges, and approval workflows with optimized performance and strict validation control.",
     "description": """
         This powerful extension transforms the default Odoo Point of Sale return workflow into a fully controlled, high-performance, and policy-compliant system. It combines multiple advanced features into a single unified solution, allowing businesses to manage returns, refunds, and exchanges with precision while preventing abuse and improving operational efficiency.
         Designed for real-world retail environments, the module supports everything from basic return handling to complex policy enforcement — including product/category restrictions, promotion-based blocking, return time limits, and real-time manager approvals.

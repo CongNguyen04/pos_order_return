@@ -2,15 +2,15 @@
 <template id="template" xml:space='preserve'>
 
     <t t-name="pos_order_retrun_v18_exchange_enhancement.PaymentScreenButtons" t-inherit='point_of_sale.PaymentScreenButtons' t-inherit-mode='extension'>
-        <xpath expr="//div[@class='payment-buttons d-flex flex-column gap-2']" position="before">
-            <button class="button btn btn-light btn-lg w-100 lh-lg mb-2" t-on-click="onClickWallet" >
-                <i class="fa fa-credit-card me-2"/>
-                <t t-if="currentOrder.get_total_with_tax() &lt; 0">
-                eWallet Refund
-                </t>
-                <t t-else="">
-                eWallet
-                </t>
+        <xpath expr="//div[@class='payment-buttons d-flex flex-column gap-1']" position="before">
+            <t t-set="_orderTotal" t-value="pos.getOrder().priceIncl" />
+            <t t-set="_eWalletPrograms" t-value="_getEWalletPrograms()" />
+            <t t-set="_eWalletRewards" t-value="_getEWalletRewards(pos.getOrder())" />
+            <button class="button btn btn-secondary btn-lg w-100 lh-lg mb-2" t-att-class="buttonClass" t-on-click="onClickWallet" t-attf-class="{{(_orderTotal lt 0 and _eWalletPrograms.length gte 1) or _eWalletRewards.length gte 1 ? 'highlight text-action': ''}}">
+                <i class="fa fa-credit-card me-1" />
+                <t t-if="_orderTotal lt 0 and _eWalletPrograms.length">eWallet Refund</t>
+                <t t-elif="_eWalletRewards.length">eWallet Pay</t>
+                <t t-else="">eWallet</t>
             </button>
         </xpath>
     </t>

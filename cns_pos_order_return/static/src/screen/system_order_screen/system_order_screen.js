@@ -4,8 +4,8 @@ import { useService } from "@web/core/utils/hooks";
 import { formatDateTime, parseDateTime } from "@web/core/l10n/dates";
 import { _t } from "@web/core/l10n/translation";
 import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
-import { CenteredIcon } from "@point_of_sale/app/generic_components/centered_icon/centered_icon";
-import { usePos } from "@point_of_sale/app/store/pos_hook";
+import { CenteredIcon } from "@point_of_sale/app/components/centered_icon/centered_icon";
+import { usePos } from "@point_of_sale/app/hooks/pos_hook";
 import { RefundOptionsDialog } from '../dialog_return/dialog_return';
 import { SearchBar } from "@point_of_sale/app/screens/ticket_screen/search_bar/search_bar";
 import { Component, onMounted, useState } from "@odoo/owl";
@@ -20,6 +20,7 @@ export class SystemOrdersScreen extends Component {
         SearchBar,
     };
     static props = {}
+    static storeOnOrder = false;
 
     setup() {
         this.pos = usePos();
@@ -78,7 +79,7 @@ export class SystemOrdersScreen extends Component {
     }
 
     closeSystemOrdersScreen() {
-        this.pos.showScreen('ProductScreen');
+        this.pos.navigate('ProductScreen');
     }
 
     async viewOrderDetail(order) {
@@ -98,6 +99,11 @@ export class SystemOrdersScreen extends Component {
             if (ordersInfo.length > 0) {
                 const orderId = ordersInfo[0][0];
                 await this.pos.data.read("pos.order", [orderId]);
+                await this.pos.data.searchRead(
+                    "pos.order.line",
+                    [["order_id", "=", orderId]],
+                    [],
+                );
                 const fullOrderData = this.pos.models["pos.order"].get(orderId);
 
                 if (fullOrderData) {
@@ -143,7 +149,7 @@ export class SystemOrdersScreen extends Component {
     }
 
     getDate(order) {
-        return formatDateTime(parseUTCString(order.date_order));
+        return order.date_order;
     }
 
     getTotal(order) {
@@ -313,4 +319,9 @@ export class SystemOrdersScreen extends Component {
     }
 }
 
-registry.category("pos_screens").add("SystemOrdersScreen", SystemOrdersScreen);
+registry.category("pos_pages").add("SystemOrdersScreen", {
+    name: "SystemOrdersScreen",
+    component: SystemOrdersScreen,
+    route: `/pos/ui/${odoo.pos_config_id}/order_all`,
+    params: {},
+});

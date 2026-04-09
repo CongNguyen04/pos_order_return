@@ -1,5 +1,5 @@
 from odoo import models, fields, api
-from odoo.osv import expression
+# from odoo.osv import expression
 from odoo.exceptions import UserError, ValidationError
 from odoo.http import request
 import logging
@@ -49,11 +49,11 @@ class PosNotification(models.Model):
         pos_ids = user.pos_config_ids.ids
         if user:
             if pos_ids:
-                domain = expression.AND(
+                domain = fields.Domain.AND(
                     [domain or [], [("pos_config_id", "in", pos_ids)]]
                 )
             else:
-                domain = expression.AND([domain or [], []])
+                domain = fields.Domain.AND([domain or [], []])
 
         return super()._search(domain, offset=offset, limit=limit, order=order)
 
@@ -69,7 +69,7 @@ class PosNotification(models.Model):
             pos_ids = user.pos_config_ids.ids
 
             if pos_ids:
-                domain = expression.AND(
+                domain = fields.Domain.AND(
                     [domain or [], [("pos_config_id", "in", pos_ids)]]
                 )
 

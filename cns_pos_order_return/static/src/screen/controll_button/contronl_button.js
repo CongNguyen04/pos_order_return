@@ -5,7 +5,7 @@ import { ControlButtons } from "@point_of_sale/app/screens/product_screen/contro
 
 patch(ControlButtons.prototype, {
     clickAllOrder() {
-        this.pos.showScreen("SystemOrdersScreen");
+        this.pos.navigate("SystemOrdersScreen");
     },
     
     get is_enabled_refund() {

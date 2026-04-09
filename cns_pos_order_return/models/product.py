@@ -16,7 +16,7 @@ class ProductTemplate(models.Model):
 
     @api.model
     def _load_pos_data_fields(self, config_id):
-        params = super()._load_pos_data_fields(config_id)
+        params = super()._load_pos_data_fields(config_id=config_id)
         params += ["is_blocked_return_pos"]
         _logger.info(f"params.: {params}")
         return params
@@ -62,7 +62,7 @@ class ProductProduct(models.Model):
     _inherit = "product.product"
 
     def _load_pos_data_fields(self, config_id):
-        params = super()._load_pos_data_fields(config_id)
+        params = super()._load_pos_data_fields(config=config_id)
         params += ["is_blocked_return_pos"]
         return params
 
@@ -77,7 +77,7 @@ class ProductCategory(models.Model):
 
     @api.model
     def _load_pos_data_fields(self, config_id):
-        fields_list = super()._load_pos_data_fields(config_id=config_id)
+        fields_list = super()._load_pos_data_fields(config=config_id)
         fields_list += ['is_blocked_return_pos']
         return fields_list
 

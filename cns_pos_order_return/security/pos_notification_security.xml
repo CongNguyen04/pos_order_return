@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <odoo>
-    <record id="module_category_pos_notification" model="ir.module.category">
+    <record id="module_category_pos_notification" model="res.groups.privilege">
         <field name="name">POS Notification Refund</field>
         <field name="description">Manage permissions for POS refund notifications</field>
         <field name="sequence">900</field>
@@ -8,19 +8,19 @@
     <record id="group_pos_notification_user" model="res.groups">
         <field name="name">User</field>
         <field name="comment">Can view POS notifications</field>
-        <field name="category_id" ref="module_category_pos_notification"/>
+        <field name="privilege_id" ref="module_category_pos_notification"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
     <record id="group_pos_notification_manager" model="res.groups">
         <field name="name">Supervisor</field>
         <field name="comment">Can view and approve POS notifications</field>
-        <field name="category_id" ref="module_category_pos_notification"/>
+        <field name="privilege_id" ref="module_category_pos_notification"/>
         <field name="implied_ids" eval="[(4, ref('group_pos_notification_user'))]"/>
     </record>
     <record id="group_pos_notification_supper_manager" model="res.groups">
         <field name="name">Manager</field>
         <field name="comment">Has full access to manage POS notifications</field>
-        <field name="category_id" ref="module_category_pos_notification"/>
+        <field name="privilege_id" ref="module_category_pos_notification"/>
         <field name="implied_ids" eval="[(4, ref('group_pos_notification_manager')),(4, ref('group_pos_notification_user'))]"/>
     </record>
 </odoo>

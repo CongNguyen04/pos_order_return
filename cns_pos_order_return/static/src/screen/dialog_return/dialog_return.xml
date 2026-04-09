@@ -68,10 +68,10 @@ Deselect All
                             </tr>
                         </thead>
                         <tbody>
-                            <t t-foreach="refundableLines" t-as="line" t-key="this.getLineId(line)">
+                            <t t-foreach="refundableLines" t-as="line" t-key="line_index">
                                 <tr>
                                     <td>
-                                        <input type="checkbox" t-att-checked="state.selectedLines.has(this.getLineId(line))" t-on-change="(ev) => this.onLineSelect(line, ev.target.checked)" t-att-disabled="this.onCheckDisabledInput(line)" />
+                                        <input type="checkbox" t-att-checked="state.selectedLines.has(getLineId(line))" t-on-change="(ev) => this.onLineSelect(line, ev.target.checked)" t-att-disabled="this.onCheckDisabledInput(line)" />
                                     </td>
                                     <td class="narrow" style="width: 28%;">
                                         <t t-esc="this.getProductName(line)"/>

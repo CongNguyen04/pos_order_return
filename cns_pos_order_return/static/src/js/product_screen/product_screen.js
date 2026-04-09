@@ -21,7 +21,7 @@ patch(ProductScreen.prototype, {
                 const order = this.currentOrder;
                 if (!order) return;
 
-                const total = order.get_total_with_tax();
+                const total = order.getTotalCost();
                 const config_id = this?.env?.services?.pos?.config
                 const company_id = this?.pos?.company
 
@@ -43,7 +43,7 @@ patch(ProductScreen.prototype, {
                 console.log("canPayExchange:", this.canPayExchange.value);
             },
             () => [
-                this.currentOrder?.get_total_with_tax()
+                this.currentOrder?.getTotalCost()
             ]
         );
     },

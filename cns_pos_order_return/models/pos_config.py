@@ -1,5 +1,5 @@
 from odoo import _, api, fields, models
-from odoo.osv import expression
+# from odoo.osv import expression
 from odoo.exceptions import ValidationError, UserError
 import logging
 from markupsafe import Markup
@@ -21,26 +21,26 @@ class PosConfig(models.Model):
     )
 
     @api.model
-    def web_search_read(
-        self,
-        domain=None,
-        specification=None,
-        offset=0,
-        limit=None,
-        order=None,
-        count_limit=None,
-    ):
-        if (
-            not self.env.user.has_group("base.group_system")
-            and self.env.user.pos_config_ids
-        ):
-            domain = expression.AND(
-                [domain or [], [("id", "in", self.env.user.pos_config_ids.ids)]]
-            )
+    # def web_search_read(
+    #     self,
+    #     domain=None,
+    #     specification=None,
+    #     offset=0,
+    #     limit=None,
+    #     order=None,
+    #     count_limit=None,
+    # ):
+    #     if (
+    #         not self.env.user.has_group("base.group_system")
+    #         and self.env.user.pos_config_ids
+    #     ):
+    #         domain = fields.Domain.AND(
+    #             [domain or [], [("id", "in", self.env.user.pos_config_ids.ids)]]
+    #         )
 
-        return super().web_search_read(
-            domain, specification, offset, limit, order, count_limit
-        )
+    #     return super().web_search_read(
+    #         domain, specification, offset, limit, order, count_limit
+    #     )
 
     def send_pos_alert(self, title, message, order_id, employee_id, order_line_ids):
         try:

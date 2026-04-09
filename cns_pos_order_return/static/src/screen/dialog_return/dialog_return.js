@@ -3,10 +3,8 @@ import { Component, useState } from "@odoo/owl";
 import { Dialog } from "@web/core/dialog/dialog";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
-import { usePos } from "@point_of_sale/app/store/pos_hook";
+import { usePos } from "@point_of_sale/app/hooks/pos_hook";
 import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
-import { parseUTCString } from "@point_of_sale/utils";
-import { formatDateTime } from "@web/core/l10n/dates";
 
 export class RefundOptionsDialog extends Component {
     static template = "cns_pos_order_return.RefundOptionsDialog";
@@ -63,8 +61,8 @@ export class RefundOptionsDialog extends Component {
     }
 
     getOrderLines() {
-        if (this.props?.order?.get_orderlines) {
-            return this.props.order?.get_orderlines();
+        if (this.props?.order?.getOrderlines) {
+            return this.props.order?.getOrderlines();
         }
         return [];
     }
@@ -112,12 +110,12 @@ export class RefundOptionsDialog extends Component {
     }
 
     getDate() {
-        return formatDateTime(parseUTCString(this.props.order.date_order));
+        return this.props.order.date_order
     }
 
     getPartnerName() {
-        if (this.props.order.get_partner_name) {
-            return this.props.order.get_partner_name();
+        if (this.props.order.getPartnerName) {
+            return this.props.order.getPartnerName();
         }
         return 'Guest';
     }
@@ -135,7 +133,6 @@ export class RefundOptionsDialog extends Component {
         if (order_lines) {
             // Clone để tránh mutate object gốc
             order_lines = order_lines.map(line => {
-                console.log("Clone line:", line);
                 let price_unit_with_discount = undefined
                 if (config.iface_tax_included === 'total') {
                     price_unit_with_discount = line.get_all_prices_not_round(1).priceWithTaxBeforeDiscount
@@ -146,15 +143,13 @@ export class RefundOptionsDialog extends Component {
                 const price_subtotal_after_discount_percent = line.get_all_prices_not_round(line.qty).priceWithTax
                 const lst_price = line?.product_id.lst_price
                 const program_type = line?.reward_id?.program_id?.program_type
-                return {
-                    ...line,
-                    price_unit_with_discount: price_unit_with_discount,
-                    lst_price: lst_price,
-                    program_type: program_type,
-                    gift_qty: undefined,
-                    price_subtotal_incl_unrounded: price_subtotal_incl_unrounded,
-                    price_subtotal_after_discount_percent: price_subtotal_after_discount_percent,
-                };
+                line.price_unit_with_discount = price_unit_with_discount;
+                line.lst_price = lst_price;
+                line.program_type = program_type;
+                line.gift_qty = undefined;
+                line.price_subtotal_incl_unrounded = price_subtotal_incl_unrounded;
+                line.price_subtotal_after_discount_percent = price_subtotal_after_discount_percent;
+                return line
             });
 
             for (const line of order_lines) {
@@ -480,12 +475,10 @@ export class RefundOptionsDialog extends Component {
                     let price_unit = undefined;
                     const pricelist_id = line.order_id.pricelist_id;
                     if (!!pricelist_id) {
-                        price_unit = line.price_unit;  // Giá GỐC từ pricelist
+                        price_unit = line.price_unit
                     } else {
-                        price_unit = line.lst_price;   // Giá niêm yết
+                        price_unit = line.lst_price;
                     }
-
-                    //QUAN TRỌNG: Tính discount cho REFUND QTY
                     const discount_for_refund = this.computeRefundDiscount(line, refund_qty);
 
                     refundData.push({
@@ -493,8 +486,8 @@ export class RefundOptionsDialog extends Component {
                         line_id: line.id,
                         product_id: line.product_id,
                         qty: refund_qty,
-                        price_unit: price_unit,           // Giá GỐC
-                        discount: discount_for_refund,    // Discount đã tính ĐÚNG
+                        price_unit: price_unit,
+                        discount: discount_for_refund,
                         tax_ids: line.tax_ids || []
                     });
                 }
@@ -514,7 +507,7 @@ export class RefundOptionsDialog extends Component {
 
     async createRefundOrder(refundData, isExchange) {
         const order = this.props?.order;
-        const partner = order?.get_partner();
+        const partner = order?.getPartner();
         const destinationOrder = this.getEmptyOrder(partner);
 
         if (this.props.order.fiscal_position_id) {
@@ -530,28 +523,28 @@ export class RefundOptionsDialog extends Component {
             const originalLine = this.findOriginalOrderLine(refundItem.originalLine);
 
             this.pos.models["pos.order.line"].create({
-                qty: -refundItem.qty,                    // Số lượng âm (refund)
-                price_unit: refundItem.price_unit,       // Giá GỐC từ pricelist/lst_price
+                qty: -refundItem.qty,
+                price_unit: refundItem.price_unit,
                 product_id: refundItem.product_id,
                 order_id: destinationOrder,
-                discount: refundItem.discount,           // Discount tính ĐÚNG logic
+                discount: refundItem.discount,
                 tax_ids: refundItem.tax_ids.map((tax) => ["link", tax]),
-                refunded_orderline_id: originalLine,     // Link về line gốc
+                refunded_orderline_id: originalLine,
                 pack_lot_ids: originalLine?.pack_lot_ids?.map((packLot) => ["link", packLot]) || [],
                 price_type: "automatic",
             });
         }
 
-        if (partner && !destinationOrder.get_partner()) {
-            destinationOrder.set_partner(partner);
+        if (partner && !destinationOrder.getPartner()) {
+            destinationOrder.getPartner(partner);
         }
 
-        if (this.pos.get_order().uuid !== destinationOrder.uuid) {
-            this.pos.set_order(destinationOrder);
+        if (this.pos.getOrder().uuid !== destinationOrder.uuid) {
+            this.pos.getOrder(destinationOrder);
         }
 
         if (isExchange == true) {
-            this.pos.showScreen('ProductScreen', {
+            this.pos.navigate('ProductScreen', {
                 isExchange: true
             });
         } else {
@@ -574,10 +567,10 @@ export class RefundOptionsDialog extends Component {
 
         for (const order of this.pos.models["pos.order"].filter((order) => !order.finalized)) {
             if (order?.lines?.length === 0 && order.payment_ids.length === 0) {
-                if (order.get_partner() === partner) {
+                if (order.getPartner() === partner) {
                     emptyOrderForPartner = order;
                     break;
-                } else if (!order.get_partner() && emptyOrder === null) {
+                } else if (!order.getPartner() && emptyOrder === null) {
                     emptyOrder = order;
                 }
             }

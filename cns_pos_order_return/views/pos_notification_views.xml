@@ -80,7 +80,7 @@
                 <field name="pos_config_id"/>
                 <field name="order_id"/>
 
-                <separator/>
+                <!-- <separator/>
                 <filter string="Today" name="today" domain="[('create_date', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))]"/>
                 <filter string="Last 7 Days" name="last_week" domain="[('create_date', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
                 <filter string="Last 30 Days" name="last_month" domain="[('create_date', '&gt;=', (context_today() - datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
@@ -96,7 +96,7 @@
 
                 <searchpanel>
                     <field name="pos_config_id" icon="fa-desktop" enable_counters="1"/>
-                </searchpanel>
+                </searchpanel> -->
             </search>
         </field>
     </record>

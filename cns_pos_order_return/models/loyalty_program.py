@@ -32,7 +32,7 @@ class LoyaltyProgram(models.Model):
 
     @api.model
     def _load_pos_data_fields(self, config_id):
-        list_field = super()._load_pos_data_fields(config_id=config_id)
+        list_field = super()._load_pos_data_fields(config=config_id)
         new_list_fields = [
             "is_blocked_return_in_pos",
             "is_blocked_product_return_in_pos",

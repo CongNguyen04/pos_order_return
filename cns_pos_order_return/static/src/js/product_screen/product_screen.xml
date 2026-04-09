@@ -3,7 +3,15 @@
 
     <t t-name="cns_pos_order_return_exchange_enhancement.ProductScreen" t-inherit='point_of_sale.ProductScreen' t-inherit-mode='extension'>
         <xpath expr="//ActionpadWidget" position="replace">
-            <ActionpadWidget partner="currentOrder?.get_partner()" onClickMore.bind="displayAllControlPopup" actionName.translate="Payment" actionToTrigger="() => pos.pay()" showActionButton="!currentOrder?.is_empty()" disablePayment="!canPayExchange.value" />
+            <ActionpadWidget 
+            partner="currentOrder?.getPartner()" 
+            onClickMore.bind="displayAllControlPopup" 
+            actionName.translate="Payment" 
+            actionToTrigger="() => pos.pay()" 
+            showActionButton="!currentOrder?.isEmpty()" 
+            fastValidate="(paymentMethod) => this.fastValidate(paymentMethod)"
+            disablePayment="!canPayExchange.value"
+             />
         </xpath>
     </t>
 

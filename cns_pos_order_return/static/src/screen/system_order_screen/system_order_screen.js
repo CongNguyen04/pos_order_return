@@ -149,7 +149,7 @@ export class SystemOrdersScreen extends Component {
     }
 
     getDate(order) {
-        return order.date_order;
+        return order.date_order.toLocaleString();
     }
 
     getTotal(order) {

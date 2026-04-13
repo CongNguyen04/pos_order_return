@@ -20,7 +20,7 @@ class PosConfig(models.Model):
         help="If enabled, refund orders require approval from another user",
     )
 
-    @api.model
+    # @api.model
     # def web_search_read(
     #     self,
     #     domain=None,
@@ -42,7 +42,7 @@ class PosConfig(models.Model):
     #         domain, specification, offset, limit, order, count_limit
     #     )
 
-    def send_pos_alert(self, title, message, order_id, employee_id, order_line_ids):
+    def send_pos_alert(self, **kwags):
         try:
             # Tìm user_id từ employee
             user_ids, list_user_ids = self._get_notify_users()
@@ -53,14 +53,14 @@ class PosConfig(models.Model):
                 .sudo()
                 .create(
                     {
-                        "name": title,
-                        "message": message,
+                        "name": kwags.get("title", ""),
+                        "message": kwags.get("message", ""),
                         "sender_user_id": self.env.user.id,
-                        "sender_employees_id": employee_id,
+                        "sender_employees_id": kwags.get("employee_id", None),
                         "recipient_id": list_user_ids,
                         "pos_config_id": self.id,
-                        "order_id": order_id,
-                        "order_line_ids": order_line_ids,
+                        "order_id": kwags.get("order_id", None),
+                        "order_line_ids": kwags.get("order_line_ids", None),
                         "session_id": self.env["pos.session"]
                         .search(
                             [("config_id", "=", self.id), ("state", "=", "opened")],
@@ -72,8 +72,8 @@ class PosConfig(models.Model):
             )
 
             payload = {
-                "title": title,
-                "message": message,
+                "title": kwags.get("title", ""),
+                "message": kwags.get("message", ""),
                 "notification_id": notification.id,
                 "sender_name": self.env.user.name,
                 "pos_config_name": self.name,
@@ -82,15 +82,15 @@ class PosConfig(models.Model):
             if user_ids_filter:
                 for user in user_ids_filter:
                     user._bus_send("pos_alert", payload)
-            order = self.env["pos.order"].sudo().browse(order_id)
-            if order_id:
+            order = self.env["pos.order"].sudo().browse(kwags.get("order_id", None))
+            if kwags.get("order_id", None):
                 order.write({"refund_send": True})
             # self.send_messages_to_discuss(list_user_ids, notification.id, order)
             return {
                 "success": True,
                 "notification_id": notification.id,
                 "list_user_ids": list_user_ids,
-                "order_id": order_id,
+                "order_id": kwags.get("order_id", None),
             }
         except Exception as e:
             raise UserError(f"Send messages error {e}")
@@ -103,10 +103,10 @@ class PosConfig(models.Model):
         )
         user_supper_manager = self.env.ref(
             "cns_pos_order_return.group_pos_notification_supper_manager"
-        ).users
+        ).user_ids
         user_manager = self.env.ref(
             "cns_pos_order_return.group_pos_notification_manager"
-        ).users
+        ).user_ids
 
         if user_base_and_manager_pos or user_supper_manager or user_manager:
             user_ids.extend(
@@ -161,7 +161,7 @@ class PosConfig(models.Model):
                 channel = (
                     self.env["discuss.channel"]
                     .with_user(sender_user)
-                    .channel_get([sender_user.partner_id.id, partnet_recipient_id.id])
+                    ._get_or_create_chat(partners_to=[partnet_recipient_id.id])
                 )
                 if not channel:
                     raise ValueError("Failed to get or create private chat channel!")

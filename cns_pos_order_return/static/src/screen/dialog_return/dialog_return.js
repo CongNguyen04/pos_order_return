@@ -109,8 +109,8 @@ export class RefundOptionsDialog extends Component {
         return 'Unknown Product';
     }
 
-    getDate() {
-        return this.props.order.date_order
+    getDate(order) {
+        return `${this.pos.getDate(order.date_order)} - ${this.pos.getTime(order.date_order)}`
     }
 
     getPartnerName() {
@@ -829,13 +829,15 @@ export class RefundOptionsDialog extends Component {
         const message = _t(`A return request has been submitted by `) + `${this.env.services.pos.user.name}` + _t(` .At POS `) + `${this.env.services.pos.config.name}`;
         const employee_id = this?.env?.services?.pos?.cashier?.id
         const order_line_ids = this?.props?.order?.lines?.map(line => line?.id)
+        const title = `[Return Request] ` + `${this.env.services.pos.config.name}`
         try {
             const result = await this.orm.call(
                 "pos.config",
                 "send_pos_alert",
                 [[this.env.services.pos.config.id]],
                 {
-                    title: `[Return Request] ` + `${this.env.services.pos.config.name}`,
+                    config_id: this.env.services.pos.config.id,
+                    title: title,
                     message: message,
                     order_id: this?.props?.order?.id,
                     employee_id: employee_id,

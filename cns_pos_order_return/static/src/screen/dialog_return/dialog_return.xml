@@ -14,7 +14,7 @@
                             <t t-esc="props.order.pos_reference"/>
                             <br/>
                             <strong>Date: </strong>
-                            <t t-esc="this.getDate()"/>
+                            <t t-esc="getDate(props.order)"/>
                             <br/>
                             <strong>Cashier: </strong>
                             <t t-esc="props.order.cashier"/>

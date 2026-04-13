@@ -253,7 +253,8 @@ class PosOrder(models.Model):
             "name": order.name,
             "pos_reference": order.pos_reference,
             "date_order": (
-                order.date_order.strftime("%Y-%m-%d %H:%M:%S")
+                # order.date_order.strftime("%Y-%m-%d %H:%M:%S")
+                order.date_order
                 if order.date_order
                 else ""
             ),

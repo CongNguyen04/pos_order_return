@@ -122,57 +122,40 @@ class ResConfigSetting(models.TransientModel):
             _logger.error(f"Error update pos debt {e}")
 
     def _update_product_blocked_status(self):
-        """
-        Method xử lý logic nghiệp vụ:
-        Cập nhật trường is_blocked_return_pos của products dựa trên settings
-        """
         try:
-            # Tìm tất cả products hiện đang bị block
+            # Đọc lại từ company sau khi super() đã save xong
+            company = self.env['res.company'].browse(self.company_id.id)
+            blocked_products = company.blocked_product_return_order_in_pos
+
+            # Reset tất cả products của company này
             all_products = self.env["product.product"].search(
                 [("is_blocked_return_pos", "=", True)]
             )
             all_products.write({"is_blocked_return_pos": False})
-            _logger.info(f"Reset {len(all_products)} products")
 
-            _logger.info(
-                f"ID Products Blocked {self.blocked_product_return_order_in_pos.ids} "
-            )
-            # Set blocked products thành True
-            if self.blocked_product_return_order_in_pos:
-                self.blocked_product_return_order_in_pos.write(
-                    {"is_blocked_return_pos": True}
-                )
-                _logger.info(
-                    f"Blocked {len(self.blocked_product_return_order_in_pos)} products"
-                )
+            # Set lại từ company (đã được save bởi super())
+            if blocked_products:
+                blocked_products.write({"is_blocked_return_pos": True})
 
         except Exception as e:
             _logger.error(f"Error updating product status: {e}")
 
     def _update_category_blocked_status(self):
-        """
-        Method xử lý logic nghiệp vụ:
-        Cập nhật trường is_blocked_return_pos của category dựa trên settings
-        """
         try:
-            # Reset categories
+            # Tương tự - đọc lại từ company
+            company = self.env['res.company'].browse(self.company_id.id)
+            blocked_categories = company.blocked_category_return_order_pos
+
             all_categories = self.env["product.category"].search(
                 [("is_blocked_return_pos", "=", True)]
             )
             all_categories.write({"is_blocked_return_pos": False})
-            _logger.info(f"Reset {len(all_categories)} categories to ALLOW return")
 
-            # Set blocked categories
-            if self.blocked_category_return_order_pos:
-                self.blocked_category_return_order_pos.write(
-                    {"is_blocked_return_pos": True}
-                )
-                _logger.info(
-                    f"Blocked {len(self.blocked_category_return_order_pos)} categories {self.blocked_category_return_order_pos}"
-                )
+            if blocked_categories:
+                blocked_categories.write({"is_blocked_return_pos": True})
 
         except Exception as e:
-            _logger.error(f"Error updating product status: {e}")
+            _logger.error(f"Error updating category status: {e}")
 
     def search_pos_enabled_refund(self, state):
         try:

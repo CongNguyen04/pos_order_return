@@ -43,7 +43,7 @@ class PosNotification(models.Model):
     reject_reason = fields.Char(string="Rejection Reason", readonly=True, tracking=True)
 
     @api.model
-    def _search(self, domain, offset=0, limit=None, order=None):
+    def _search(self, domain, offset=0, limit=None, order=None, active_test=None):
         """Lọc thông báo theo POS mà user quản lý"""
         user = self.env.user
         pos_ids = user.pos_config_ids.ids
@@ -55,7 +55,7 @@ class PosNotification(models.Model):
             else:
                 domain = fields.Domain.AND([domain or [], []])
 
-        return super()._search(domain, offset=offset, limit=limit, order=order)
+        return super()._search(domain, offset=offset, limit=limit, order=order, active_test=active_test)
 
     @api.model
     def read_group(

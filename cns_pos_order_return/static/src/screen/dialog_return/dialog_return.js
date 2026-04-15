@@ -545,7 +545,8 @@ export class RefundOptionsDialog extends Component {
 
         if (isExchange == true) {
             this.pos.navigate('ProductScreen', {
-                isExchange: true
+                isExchange: true,
+                orderUuid:this.pos.getOrder().uuid
             });
         } else {
             this.pos.pay();

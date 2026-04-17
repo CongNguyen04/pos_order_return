@@ -20,27 +20,27 @@ class PosConfig(models.Model):
         help="If enabled, refund orders require approval from another user",
     )
 
-    # @api.model
-    # def web_search_read(
-    #     self,
-    #     domain=None,
-    #     specification=None,
-    #     offset=0,
-    #     limit=None,
-    #     order=None,
-    #     count_limit=None,
-    # ):
-    #     if (
-    #         not self.env.user.has_group("base.group_system")
-    #         and self.env.user.pos_config_ids
-    #     ):
-    #         domain = fields.Domain.AND(
-    #             [domain or [], [("id", "in", self.env.user.pos_config_ids.ids)]]
-    #         )
+    @api.model
+    def web_search_read(
+        self,
+        domain=None,
+        specification=None,
+        offset=0,
+        limit=None,
+        order=None,
+        count_limit=None,
+    ):
+        if (
+            not self.env.user.has_group("base.group_system")
+            and self.env.user.pos_config_ids
+        ):
+            domain = fields.Domain.AND(
+                [domain or [], [("id", "in", self.env.user.pos_config_ids.ids)]]
+            )
 
-    #     return super().web_search_read(
-    #         domain, specification, offset, limit, order, count_limit
-    #     )
+        return super().web_search_read(
+            domain, specification, offset, limit, order, count_limit
+        )
 
     def send_pos_alert(self, **kwags):
         try:

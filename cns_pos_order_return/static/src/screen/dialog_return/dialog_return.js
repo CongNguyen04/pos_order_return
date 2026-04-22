@@ -142,18 +142,18 @@ export class RefundOptionsDialog extends Component {
                 const price_subtotal_incl_unrounded = line.get_all_prices_not_round(line.qty).priceWithTaxBeforeDiscount
                 const price_subtotal_after_discount_percent = line.get_all_prices_not_round(line.qty).priceWithTax
                 const lst_price = line?.product_id.lst_price
-                const program_type = line?.reward_id?.program_id?.program_type
+                // const program_type = line?.reward_id?.program_id?.program_type
                 line.price_unit_with_discount = price_unit_with_discount;
                 line.lst_price = lst_price;
-                line.program_type = program_type;
-                line.gift_qty = undefined;
+                // line.program_type = program_type;
+                // line.gift_qty = undefined;
                 line.price_subtotal_incl_unrounded = price_subtotal_incl_unrounded;
                 line.price_subtotal_after_discount_percent = price_subtotal_after_discount_percent;
                 return line
             });
 
             for (const line of order_lines) {
-                if (line.program_type === 'buy_x_get_y') {
+                if (line?.reward_id?.program_id?.program_type === 'buy_x_get_y') {
                     console.log(line);
                     const reward_product_ids = line.reward_id?.reward_product_ids
                     let product_id = undefined
@@ -166,6 +166,7 @@ export class RefundOptionsDialog extends Component {
                         ) {
                             l.program_type = 'buy_x_get_y'
                             l.gift_qty = line.qty
+                            console.log(1);
                         }
                     }
                 }

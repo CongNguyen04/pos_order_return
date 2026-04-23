@@ -57,7 +57,7 @@ class PosOrder(models.Model):
     user_reject = fields.Many2one("res.users", string="Rejected By User", index=True)
 
     @api.model
-    def _search(self, domain, offset=0, limit=None, order=None, active_test=True,):
+    def _search(self, domain, offset=0, limit=None, order=None, active_test=True,bypass_access=None):
         if (
             not self.env.user.has_group("base.group_system")
             and self.env.user.pos_config_ids
@@ -68,7 +68,7 @@ class PosOrder(models.Model):
                     [("session_id.config_id", "in", self.env.user.pos_config_ids.ids)],
                 ]
             )
-        return super()._search(domain, offset, limit, order, active_test=active_test)
+        return super()._search(domain, offset, limit, order, active_test=active_test, bypass_access=bypass_access)
 
     @api.model
     def read_group(

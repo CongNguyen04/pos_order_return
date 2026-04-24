@@ -137,9 +137,15 @@ class PosOrder(models.Model):
                                             reward_ids
                                         )
                             else:
-                                discount_product_ids_promotion = (
-                                    reward.discount_product_ids.ids
-                                )
+                                discount_product_ids_promotion = None
+                                if reward.reward_id.discount_applicability == 'cheapest':
+                                    discount_product_ids_promotion = (
+                                        reward.discount_product_id.ids
+                                    )
+                                else:
+                                    discount_product_ids_promotion = (
+                                        reward.discount_product_ids.ids
+                                    )
                                 if discount_product_ids_promotion:
                                     product_ids_blocked.extend(
                                         discount_product_ids_promotion

@@ -801,7 +801,7 @@ msgstr "Số lượng tin nhắn cần xử lý"
 #. module: cns_pos_order_return
 #: model:ir.model.fields,help:cns_pos_order_return.field_pos_notification__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr "Số lượng tin nhắn bị lỗi gửi""
+msgstr "Số lượng tin nhắn bị lỗi gửi"
 
 #. module: cns_pos_order_return
 #: model:ir.model.fields,field_description:cns_pos_order_return.field_pos_notification__order_line_ids

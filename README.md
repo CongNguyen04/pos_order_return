@@ -59,7 +59,7 @@ Cho phép kích hoạt chức năng hoàn hàng mới trên toàn bộ POS chỉ
 - Trong cài đặt Point of Sale, thêm tùy chọn bật/tắt
 - Khi **"Cho phép hoàn hàng POS"** được bật: áp dụng cho tất cả cấu hình POS và tự động vô hiệu hóa cơ chế hoàn hàng cũ
 
-![Bật tính năng hoàn hàng toàn hệ thống](description/screen_shots/screen_shots1_mbase.png)
+![Bật tính năng hoàn hàng toàn hệ thống](cns_pos_order_return/static/description/screen_shots/screen_shots1_mbase.png)
 
 **Cấu hình theo từng POS**
 
@@ -68,7 +68,7 @@ Linh hoạt bật hoặc tắt tính năng hoàn hàng cho từng terminal POS r
 - Cho phép cấu hình tùy chỉnh theo từng POS
 - Phù hợp với doanh nghiệp muốn triển khai có chọn lọc thay vì áp dụng toàn hệ thống
 
-![Cấu hình hoàn hàng theo từng POS](screen_shots/screen_shots2_mbase.png)
+![Cấu hình hoàn hàng theo từng POS](cns_pos_order_return/static/description/screen_shots/screen_shots2_mbase.png)
 
 ---
 
@@ -81,7 +81,7 @@ Nhân viên có thể bắt đầu ca bán hàng với chức năng hoàn hàng 
 - Nút **"Hoàn hàng"** hiển thị trực tiếp trên màn hình bán hàng
 - Nhấn Hoàn hàng để truy cập danh sách đơn hàng
 
-![Màn hình POS với nút Hoàn hàng](screen_shots/screen_shots3_mbase.png)
+![Màn hình POS với nút Hoàn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots3_mbase.png)
 
 **Tìm kiếm đơn hàng cần hoàn**
 
@@ -90,7 +90,7 @@ Dễ dàng tìm kiếm và lọc các đơn hàng đủ điều kiện hoàn hà
 - Hiển thị danh sách tất cả đơn hàng trong hệ thống
 - Hỗ trợ tìm kiếm theo: mã đơn hàng, ngày đặt hàng, khách hàng, POS
 
-![Tìm kiếm đơn hàng](screen_shots/screen_shots4_mbase.png)
+![Tìm kiếm đơn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots4_mbase.png)
 
 ---
 
@@ -102,7 +102,7 @@ Hiển thị đầy đủ thông tin đơn hàng trong dialog để đảm bảo
 
 - Nhấn biểu tượng 👁️ để mở dialog chi tiết đơn hàng
 
-![Chi tiết đơn hàng](screen_shots/screen_shots5_mbase.png)
+![Chi tiết đơn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots5_mbase.png)
 
 **Chọn sản phẩm cần hoàn & tính tiền hoàn**
 
@@ -115,7 +115,7 @@ Hiển thị đầy đủ thông tin đơn hàng trong dialog để đảm bảo
 - Nút **"Xác nhận hoàn hàng"** chỉ kích hoạt sau khi đã chọn ít nhất một sản phẩm
 - Chuyển hướng đến màn hình thanh toán
 
-![Chọn sản phẩm và xác nhận hoàn hàng](screen_shots/screen_shots6_mbase.png)
+![Chọn sản phẩm và xác nhận hoàn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots6_mbase.png)
 
 **Thanh toán hoàn hàng — Hỗ trợ eWallet**
 
@@ -125,7 +125,7 @@ Ngoài các phương thức Tiền mặt, Thẻ, Tài khoản khách hàng, hệ
 - Phù hợp với mô hình bán lẻ hiện đại, giảm thiểu xử lý tiền mặt
 - Cho phép xử lý hoàn tiền nhanh chóng, chính xác và dễ quản lý
 
-![Màn hình thanh toán hoàn hàng với eWallet](screen_shots/screen_shot_payment.png)
+![Màn hình thanh toán hoàn hàng với eWallet](cns_pos_order_return/static/description/screen_shots/screen_shot_payment.png)
 
 ---
 
@@ -136,7 +136,7 @@ Ngoài các phương thức Tiền mặt, Thẻ, Tài khoản khách hàng, hệ
 - Trong cài đặt Point of Sale, thêm tùy chọn bật/tắt đổi hàng
 - Khi bật: áp dụng cho tất cả POS và tích hợp tính năng đổi hàng vào chức năng hoàn hàng mới
 
-![Bật tính năng đổi hàng toàn hệ thống](screen_shots/screen_shots_exchange_1.png)
+![Bật tính năng đổi hàng toàn hệ thống](cns_pos_order_return/static/description/screen_shots/screen_shots_exchange_1.png)
 
 **Cấu hình đổi hàng theo từng POS**
 
@@ -144,13 +144,13 @@ Ngoài các phương thức Tiền mặt, Thẻ, Tài khoản khách hàng, hệ
 - Phù hợp với cửa hàng không cần cài đặt đồng nhất
 - Hỗ trợ cả đổi hàng ngang giá và đổi hàng có chênh lệch giá (thu thêm khi cần)
 
-![Cấu hình đổi hàng theo từng POS](screen_shots/screen_shots_exchange_2.png)
+![Cấu hình đổi hàng theo từng POS](cns_pos_order_return/static/description/screen_shots/screen_shots_exchange_2.png)
 
 **Sử dụng tính năng đổi hàng**
 
 - Nút **"Đổi hàng"** hiển thị trực tiếp trong dialog hoàn hàng
 
-![Nút đổi hàng trong dialog hoàn hàng](screen_shots/screen_shots_exchange_3.png)
+![Nút đổi hàng trong dialog hoàn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots_exchange_3.png)
 
 ---
 
@@ -163,9 +163,9 @@ Tối ưu hiệu suất bằng cách chỉ tải đơn hàng khi tìm kiếm, tr
 - Thêm tùy chọn toggle trong cài đặt Point of Sale: **"Chỉ tải đơn hàng khi tìm kiếm"**
 - Khi bật: áp dụng toàn bộ các phiên POS, đơn hàng không được tải sẵn mặc định
 
-![Cài đặt ẩn danh sách đơn hàng](screen_shots/screen_shots_hide_1.png)
+![Cài đặt ẩn danh sách đơn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots_hide_1.png)
 
-![Giao diện khi ẩn danh sách](screen_shots/screen_shots_hide_2.png)
+![Giao diện khi ẩn danh sách](cns_pos_order_return/static/description/screen_shots/screen_shots_hide_2.png)
 
 **Bắt buộc tìm kiếm để lấy đơn hàng**
 
@@ -173,11 +173,11 @@ Tối ưu hiệu suất bằng cách chỉ tải đơn hàng khi tìm kiếm, tr
 - Bắt buộc nhập từ khóa tìm kiếm để hiển thị dữ liệu
 - Hỗ trợ tìm theo: mã đơn hàng, tên đơn, ngày, điểm bán hàng
 
-![Màn hình tìm kiếm bắt buộc](screen_shots/screen_shots_hide_3.png)
+![Màn hình tìm kiếm bắt buộc](cns_pos_order_return/static/description/screen_shots/screen_shots_hide_3.png)
 
 - Sau khi tìm kiếm, hệ thống hiển thị danh sách đơn phù hợp để chọn xử lý hoàn hàng
 
-![Kết quả tìm kiếm](screen_shots/screen_shots_hide_4.png)
+![Kết quả tìm kiếm](cns_pos_order_return/static/description/screen_shots/screen_shots_hide_4.png)
 
 ---
 
@@ -190,18 +190,18 @@ Thiết lập số ngày tối đa được phép hoàn hàng trên toàn hệ t
 - Cấu hình **"Số ngày hoàn hàng tối đa"** trong cài đặt Point of Sale
 - Áp dụng toàn bộ đơn hàng trong hệ thống
 
-![Cài đặt số ngày hoàn hàng](screen_shots/screen_shots_limit_1.png)
+![Cài đặt số ngày hoàn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots_limit_1.png)
 
 **Hiển thị hạn hoàn hàng trong danh sách đơn**
 
 - Thêm cột **"Hạn hoàn hàng"** trong danh sách đơn hàng
 - Hiển thị ngày hết hạn hoàn hàng cụ thể cho từng đơn
 
-![Danh sách đơn với cột hạn hoàn hàng](screen_shots/screen_shots_limit_2.png)
+![Danh sách đơn với cột hạn hoàn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots_limit_2.png)
 
 - Khi mở chi tiết đơn hàng, hiển thị thông báo tình trạng đủ điều kiện hoàn hàng theo thời gian thực
 
-![Thông báo tình trạng hoàn hàng](screen_shots/screen_shots_limit_3.png)
+![Thông báo tình trạng hoàn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots_limit_3.png)
 
 ---
 
@@ -216,9 +216,9 @@ Thiết lập số ngày tối đa được phép hoàn hàng trên toàn hệ t
 - Thêm tùy chọn cấu hình trong cài đặt Point of Sale để định nghĩa sản phẩm không được hoàn
 - Có thể cấu hình trực tiếp từ: form tạo sản phẩm (tab Point of Sale) hoặc trang chi tiết sản phẩm
 
-![Cài đặt sản phẩm không hoàn trong POS Settings](screen_shots/screen_shots_product_1.png)
+![Cài đặt sản phẩm không hoàn trong POS Settings](cns_pos_order_return/static/description/screen_shots/screen_shots_product_1.png)
 
-![Cấu hình trên form sản phẩm](screen_shots/screen_shots_product_2.png)
+![Cấu hình trên form sản phẩm](cns_pos_order_return/static/description/screen_shots/screen_shots_product_2.png)
 
 **Áp dụng khi xử lý hoàn hàng**
 
@@ -226,7 +226,7 @@ Thiết lập số ngày tối đa được phép hoàn hàng trên toàn hệ t
 - Vô hiệu hóa tương tác với dòng sản phẩm trong dialog hoàn hàng
 - Đảm bảo nhân viên không thể chọn sản phẩm này để xử lý hoàn
 
-![Sản phẩm bị chặn trong dialog hoàn hàng](screen_shots/screen_shots_product_3.png)
+![Sản phẩm bị chặn trong dialog hoàn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots_product_3.png)
 
 ---
 
@@ -237,15 +237,15 @@ Thiết lập số ngày tối đa được phép hoàn hàng trên toàn hệ t
 - Thêm tùy chọn cấu hình trong cài đặt Point of Sale để định nghĩa danh mục bị hạn chế
 - Có thể cấu hình từ: form tạo danh mục hoặc trang chi tiết danh mục sản phẩm
 
-![Cài đặt danh mục không hoàn trong POS Settings](screen_shots/screen_shots_category_1.png)
+![Cài đặt danh mục không hoàn trong POS Settings](cns_pos_order_return/static/description/screen_shots/screen_shots_category_1.png)
 
-![Cấu hình trên form danh mục](screen_shots/screen_shots_category_2.png)
+![Cấu hình trên form danh mục](cns_pos_order_return/static/description/screen_shots/screen_shots_category_2.png)
 
 **Áp dụng khi xử lý hoàn hàng**
 
 Sản phẩm thuộc danh mục bị hạn chế không thể hoàn trong POS — hiển thị thông báo, vô hiệu hóa dòng sản phẩm và ngăn nhân viên chọn để xử lý.
 
-![Danh mục bị chặn trong dialog hoàn hàng](screen_shots/screen_shots_category_3.png)
+![Danh mục bị chặn trong dialog hoàn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots_category_3.png)
 
 ---
 
@@ -256,12 +256,12 @@ Sản phẩm thuộc danh mục bị hạn chế không thể hoàn trong POS �
 - Cấu hình trực tiếp trong form **"Chương trình Khuyến mãi"**
 - Áp dụng tự động cho tất cả sản phẩm trong chương trình
 
-![Cài đặt không hoàn trong form Khuyến mãi](screen_shots/screen_shots_discount_1.png)
+![Cài đặt không hoàn trong form Khuyến mãi](cns_pos_order_return/static/description/screen_shots/screen_shots_discount_1.png)
 
 - Hiển thị thông báo khi sản phẩm không được hoàn
 - Tự động vô hiệu hóa dòng sản phẩm trong dialog hoàn hàng
 
-![Sản phẩm khuyến mãi bị chặn hoàn hàng](screen_shots/screen_shots_discount_2.png)
+![Sản phẩm khuyến mãi bị chặn hoàn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots_discount_2.png)
 
 **Chặn hoàn hàng ở cấp độ đơn hàng**
 
@@ -269,11 +269,11 @@ Vô hiệu hóa hoàn hàng cho toàn bộ đơn hàng có chứa chương trìn
 
 - Cấu hình trong cài đặt Chương trình Khuyến mãi, áp dụng ở cấp độ đơn hàng
 
-![Chặn hoàn hàng cấp đơn hàng](screen_shots/screen_shots_discount_3.png)
+![Chặn hoàn hàng cấp đơn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots_discount_3.png)
 
 - Hiển thị thông báo rõ ràng khi đơn hàng bị đánh dấu không được hoàn
 
-![Thông báo đơn hàng không được hoàn](screen_shots/screen_shots_discount_4.png)
+![Thông báo đơn hàng không được hoàn](cns_pos_order_return/static/description/screen_shots/screen_shots_discount_4.png)
 
 ---
 
@@ -283,7 +283,7 @@ Vô hiệu hóa hoàn hàng cho toàn bộ đơn hàng có chứa chương trìn
 
 - Kích hoạt trực tiếp trong cài đặt chương trình Buy X Get Y
 
-![Cài đặt không hoàn quà tặng Buy X Get Y](screen_shots/screen_shots_discount_5.png)
+![Cài đặt không hoàn quà tặng Buy X Get Y](cns_pos_order_return/static/description/screen_shots/screen_shots_discount_5.png)
 
 **Áp dụng khi xử lý hoàn hàng**
 
@@ -291,7 +291,7 @@ Vô hiệu hóa hoàn hàng cho toàn bộ đơn hàng có chứa chương trìn
 - Hiển thị thông báo sản phẩm quà tặng không được hoàn
 - Tự động vô hiệu hóa dòng sản phẩm quà tặng trong dialog hoàn hàng
 
-![Sản phẩm quà tặng bị chặn trong dialog](screen_shots/screen_shots_discount_6.png)
+![Sản phẩm quà tặng bị chặn trong dialog](cns_pos_order_return/static/description/screen_shots/screen_shots_discount_6.png)
 
 **Hoàn hàng có điều kiện cho sản phẩm quà tặng**
 
@@ -300,12 +300,12 @@ Cho phép hoàn hàng với sản phẩm quà tặng nếu khách đã mua thêm
 - Áp dụng cho dòng sản phẩm quà có số lượng vượt mức thưởng miễn phí
 - Phân biệt rõ đơn vị **"Miễn phí"** và đơn vị **"Đã mua"** của cùng một sản phẩm
 
-![Cài đặt hoàn hàng có điều kiện cho quà tặng](screen_shots/screen_shots_discount_7.png)
+![Cài đặt hoàn hàng có điều kiện cho quà tặng](cns_pos_order_return/static/description/screen_shots/screen_shots_discount_7.png)
 
 - Giới hạn số lượng được hoàn chỉ tính phần đơn vị mua thêm
 - Hiển thị ghi chú chi tiết để theo dõi tình trạng và lịch sử hoàn hàng
 
-![Hoàn hàng có điều kiện cho quà tặng](screen_shots/screen_shots_discount_8.png)
+![Hoàn hàng có điều kiện cho quà tặng](cns_pos_order_return/static/description/screen_shots/screen_shots_discount_8.png)
 
 ---
 
@@ -323,7 +323,7 @@ Cho phép hoàn hàng với sản phẩm quà tặng nếu khách đã mua thêm
 - Nếu không cấu hình: người dùng có thể truy cập tất cả terminal
 - Áp dụng toàn bộ quy trình bán hàng và hoàn hàng
 
-![Cấu hình hạn chế POS theo người dùng](screen_shots/screen_shots_approval_1.png)
+![Cấu hình hạn chế POS theo người dùng](cns_pos_order_return/static/description/screen_shots/screen_shots_approval_1.png)
 
 **Phân quyền trong quy trình phê duyệt**
 
@@ -331,11 +331,11 @@ Thiết lập quy trình phê duyệt với phân quyền theo vai trò, kiểm 
 
 - Phân quyền cho phép người dùng: xem yêu cầu hoàn hàng / phê duyệt hoặc từ chối / xem tất cả yêu cầu toàn hệ thống
 
-![Phân quyền phê duyệt](screen_shots/screen_shots_approval_2.png)
+![Phân quyền phê duyệt](cns_pos_order_return/static/description/screen_shots/screen_shots_approval_2.png)
 
 - Hiển thị tab **"Phê duyệt hoàn hàng POS"** mới trong giao diện POS
 
-![Tab phê duyệt hoàn hàng POS](screen_shots/screen_shots_approval_3.png)
+![Tab phê duyệt hoàn hàng POS](cns_pos_order_return/static/description/screen_shots/screen_shots_approval_3.png)
 
 ---
 
@@ -346,14 +346,14 @@ Thiết lập quy trình phê duyệt với phân quyền theo vai trò, kiểm 
 - Thêm tùy chọn trong cài đặt Point of Sale
 - Khi **"Yêu cầu phê duyệt của quản lý"** được bật: áp dụng tất cả POS, bắt buộc gửi yêu cầu phê duyệt trước khi xử lý bất kỳ hoàn hàng nào
 
-![Bật yêu cầu phê duyệt toàn hệ thống](screen_shots/screen_shots_approval_4.png)
+![Bật yêu cầu phê duyệt toàn hệ thống](cns_pos_order_return/static/description/screen_shots/screen_shots_approval_4.png)
 
 **Cấu hình theo từng POS**
 
 - Cho phép bật/tắt linh hoạt theo từng terminal
 - Phù hợp với cửa hàng không cần cài đặt đồng nhất
 
-![Cấu hình phê duyệt theo từng POS](screen_shots/screen_shots_approval_5.png)
+![Cấu hình phê duyệt theo từng POS](cns_pos_order_return/static/description/screen_shots/screen_shots_approval_5.png)
 
 ---
 
@@ -366,14 +366,14 @@ Nhân viên phải gửi yêu cầu phê duyệt trước khi xử lý hoàn hà
 - Trong dialog hoàn hàng, nút **"Xác nhận hoàn hàng"** được thay bằng **"Gửi yêu cầu hoàn hàng"**
 - Áp dụng cho tất cả đơn hàng cần hoàn
 
-![Giao diện gửi yêu cầu hoàn hàng](screen_shots/screen_shots_approval_6.png)
+![Giao diện gửi yêu cầu hoàn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots_approval_6.png)
 
 **Tạo yêu cầu phê duyệt**
 
 - Sau khi chọn sản phẩm, gửi yêu cầu đến người dùng có quyền phê duyệt
 - Hệ thống ghi lại: đơn hàng, sản phẩm, số tiền hoàn
 
-![Tạo yêu cầu phê duyệt](screen_shots/screen_shots_approval_7.png)
+![Tạo yêu cầu phê duyệt](cns_pos_order_return/static/description/screen_shots/screen_shots_approval_7.png)
 
 **Quản lý danh sách yêu cầu**
 
@@ -385,14 +385,14 @@ Nhân viên phải gửi yêu cầu phê duyệt trước khi xử lý hoàn hà
 - Nút hành động: **Phê duyệt hoàn hàng** / **Từ chối hoàn hàng**
 - Khi phê duyệt: cập nhật trạng thái yêu cầu và ghi nhận người phê duyệt
 
-![Phê duyệt hoàn hàng](screen_shots/screen_shots_approval_8.png)
+![Phê duyệt hoàn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots_approval_8.png)
 
 **Từ chối yêu cầu**
 
 - Khi nhấn "Từ chối hoàn hàng": bắt buộc nhập ghi chú lý do từ chối
 - Lý do từ chối được lưu lại trong hệ thống
 
-![Từ chối yêu cầu hoàn hàng](screen_shots/screen_shots_approval_10.png)
+![Từ chối yêu cầu hoàn hàng](cns_pos_order_return/static/description/screen_shots/screen_shots_approval_10.png)
 
 **Đồng bộ trạng thái về POS**
 
@@ -400,11 +400,11 @@ Hiển thị kết quả phê duyệt trực tiếp trong giao diện hoàn hàn
 
 - **Nếu được phê duyệt**: hiển thị thông báo đã duyệt và kích hoạt lại nút "Xác nhận hoàn hàng"
 
-![Thông báo phê duyệt thành công](screen_shots/screen_shots_approval_11.png)
+![Thông báo phê duyệt thành công](cns_pos_order_return/static/description/screen_shots/screen_shots_approval_11.png)
 
 - **Nếu bị từ chối**: hiển thị thông báo từ chối kèm ghi chú lý do và vô hiệu hóa toàn bộ hành động hoàn hàng
 
-![Thông báo từ chối](screen_shots/screen_shots_approval_12.png)
+![Thông báo từ chối](cns_pos_order_return/static/description/screen_shots/screen_shots_approval_12.png)
 
 ---
 

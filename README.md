@@ -59,7 +59,7 @@ Cho phép kích hoạt chức năng hoàn hàng mới trên toàn bộ POS chỉ
 - Trong cài đặt Point of Sale, thêm tùy chọn bật/tắt
 - Khi **"Cho phép hoàn hàng POS"** được bật: áp dụng cho tất cả cấu hình POS và tự động vô hiệu hóa cơ chế hoàn hàng cũ
 
-![Bật tính năng hoàn hàng toàn hệ thống](screen_shots/screen_shots1_mbase.png)
+![Bật tính năng hoàn hàng toàn hệ thống](description/screen_shots/screen_shots1_mbase.png)
 
 **Cấu hình theo từng POS**
 
